@@ -1077,3 +1077,27 @@ Escolhas do dono em 2026-11-27 `[relatado pelo dono]`:
 - A importação de `.json` também ajusta, mas **sem aviso**: o modal lista as builds, não as abre. «Importar e abrir» também não avisa.
 - Medido na simulação `[medido pelo chat, Node]`: 800 builds de `randomBuild` passam sem nenhum ajuste; as 420 propriedades de classe dos amuletos com `classBinding`, no máximo, também; o link de exemplo do README abre com 0 ajustes.
 - Item ou propriedade que o `data.js` não tem continua fora deste conserto (C3/C4 do backlog).
+
+---
+
+## DEC-042 — Toda porta limpa o que não existe ou não vale no lugar
+
+**Data:** 2026-12-01 · **Status:** aceita · **Aplicada pela** `wo0053`
+
+### Contexto
+A `/sondar` de 2026-11-27 achou o C3 e o C4: só o link passava por `dropUnknownIds`, e ele só conferia o item de cada slot, a técnica e a habilidade. Um salvo antigo ou um `.json` com id que o `data.js` não tem mais abria com a escolha fantasma; propriedade, vantagem, Sopro do Ronin e vínculo do amuleto não eram conferidos em porta nenhuma. O dono escolheu esta frente em 2026-12-01 `[relatado pelo dono]`.
+
+### Decisão
+- `deserializeBuild` chama `dropUnknownIds` antes de `clampPropValues` (DEC-041). Como as quatro portas passam por ele, todas limpam igual, e `decodeBuildLink` deixa de limpar à parte.
+- `dropUnknownIds` esvazia, e conta, o que não existe **ou não vale naquele lugar**: item que não existe ou cujo tipo não cabe no slot; propriedade que o item efetivo não tem ou que não vale naquele P; vantagem fora do pool do item efetivo; técnica que não é daquele tier; habilidade da classe; Sopro do Ronin fora do Ronin ou sem a técnica de tier III que o libera.
+- O vínculo do amuleto volta à classe da build **sem contar**: ele é automático (DEC-015), então outro valor não é escolha de ninguém.
+- Abrir um salvo, um código ou um link avisa numa frase só (`openNote`): as escolhas esvaziadas e as propriedades ajustadas.
+
+### Alternativas consideradas
+- **Recusar a build inteira** quando um id não vale: perderia o resto, que abre bem. Escolha vazia com aviso deixa a pessoa completar.
+- **Só os ids que não existem**, como a sondagem pedia ao pé da letra: deixaria passar a técnica de outro tier e a propriedade de P2 no P1, que o cálculo soma sem erro. O custo de conferir era o mesmo laço.
+
+### Consequências
+- **Não conferido:** a restrição de classe do item (`by`) e o perk obrigatório (`REQUIRED_PERKS`) — a regra mora nos dois juntos (DEC-014, DEC-018) e pede conserto próprio.
+- A importação de `.json` limpa em silêncio, como na DEC-041: o modal lista, não abre. O salvo já fica limpo.
+- Medido na simulação `[medido pelo chat, Node]`: 1.200 builds de `randomBuild` passam sem nenhuma mudança e sem aviso; cada um dos onze casos montados à mão conta exatamente 1; o link do README abre com 0.

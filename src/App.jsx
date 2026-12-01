@@ -1466,6 +1466,24 @@ function fixedNote(fixed, lang) {
     : `${fixed} propriedades estavam fora da faixa do item e foram ajustadas`
 }
 
+/**
+ * Aviso completo ao abrir uma build: as escolhas esvaziadas por dropUnknownIds
+ * (DEC-042) e as propriedades ajustadas (DEC-041). As portas que abrem — clique
+ * num salvo, link ou código — usam esta mesma frase.
+ * @param {{ dropped?: number, fixed?: number }} r  resultado de deserializeBuild ou decodeBuildLink
+ * @param {string} lang
+ * @returns {string}  vazio quando nada mudou
+ */
+function openNote(r, lang) {
+  const n = r.dropped || 0
+  const en = lang === 'en'
+  const dropped = !n ? ''
+    : n === 1
+      ? (en ? '1 choice in this build is no longer valid and was cleared' : '1 escolha desta build não vale mais e ficou vazia')
+      : (en ? `${n} choices in this build are no longer valid and were cleared` : `${n} escolhas desta build não valem mais e ficaram vazias`)
+  return [dropped, fixedNote(r.fixed, lang)].filter(Boolean).join(' · ')
+}
+
 // ─── Entrada e saída de builds (Fatia 1, WO B — spec 261117) ──
 // O modal da lista serve aos dois sentidos (importar e exportar), o aviso de
 // rodapé fala pelo App quando a gaveta está fechada, e o arrasto só abre o modal.
@@ -1927,7 +1945,7 @@ function SaveDrawer({ open, onClose, build, lang, buildName, setBuildName, saves
     if (r.ok) {
       // A troca, o nome junto (D1), o Desfazer e a pergunta de alteração não salva
       // são do App (requestOpen, WO C)
-      onOpenBuild(r.build, entry.name || '', fixedNote(r.fixed, lang))
+      onOpenBuild(r.build, entry.name || '', openNote(r, lang))
     } else {
       showFlash(lang === 'en' ? '✗ Error loading' : '✗ Erro ao carregar')
     }
@@ -3983,11 +4001,7 @@ export default function App() {
       showToast(tl('✗ Link ou código inválido', '✗ Invalid link or code'))
       return false
     }
-    const droppedNote = !r.dropped ? ''
-      : r.dropped === 1
-        ? tl('1 item desta build não existe mais e ficou vazio', '1 item of this build no longer exists and was cleared')
-        : tl(`${r.dropped} itens desta build não existem mais e ficaram vazios`, `${r.dropped} items of this build no longer exist and were cleared`)
-    const note = [droppedNote, fixedNote(r.fixed, lang)].filter(Boolean).join(' · ')
+    const note = openNote(r, lang)
     requestOpen(r.build, r.name || '', note)
     return true
   }

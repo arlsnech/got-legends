@@ -7,7 +7,8 @@
 
 ## [Não lançado]
 
-_Nada ainda._
+### Corrigido
+- **Toda build que entra — salvo, `.json`, código ou link — esvazia o que não existe mais ou não vale ali** (DEC-042): item que não existe ou não cabe no slot, propriedade, vantagem, técnica de outro tier, habilidade e Sopro do Ronin. Antes só o link limpava, e só item, técnica e habilidade. Abrir um salvo, um código ou um link avisa quantas escolhas ficaram vazias.
 
 ---
 

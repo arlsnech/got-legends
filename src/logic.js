@@ -3,7 +3,7 @@
 // Motor de cálculo de estatísticas e gerenciamento de estado
 // ============================================================
 
-import { CLASSES, GEAR, CLASS_EXCLUSIVE_CHARM_PROPS, CLASS_EXCLUSIVE_CHARM_PERKS, REQUIRED_PERKS } from './data.js';
+import { CLASSES, GEAR, CLASS_EXCLUSIVE_CHARM_PROPS, CLASS_EXCLUSIVE_CHARM_PERKS, REQUIRED_PERKS, SLOT_TYPES } from './data.js';
 
 /**
  * Retorna o id do perk obrigatório para um item numa determinada classe.
@@ -1118,8 +1118,8 @@ function isPlainObject(v) {
 /**
  * Confere a forma mínima de um build vindo de fora (salvo, arquivo, código).
  * Sem ela, computeStats lança dentro do useMemo do App e a tela inteira cai.
- * NÃO confere se os ids existem em data.js: id desconhecido não quebra o
- * cálculo (medido em 2026-11-16) e o aviso dele é trabalho da Fatia 2 (link).
+ * NÃO confere se os ids existem em data.js: isso é de dropUnknownIds, que
+ * deserializeBuild chama logo depois desta forma mínima (DEC-042).
  * @param {Object} build
  * @returns {boolean}
  */
@@ -1207,7 +1207,9 @@ export function serializeBuild(build, name) {
  * Deserializa um build de um objeto salvo.
  * Valida versão e retorna build state.
  * @param {Object} saved
- * @returns {{ ok: boolean, build?: Object, fixed?: number, error?: string, code?: string }}
+ * @returns {{ ok: boolean, build?: Object, dropped?: number, fixed?: number, error?: string, code?: string }}
+ *   dropped: escolhas que não existem mais ou não valem no lugar, esvaziadas por
+ *   dropUnknownIds (DEC-042), para quem abre avisar.
  *   fixed: propriedades ajustadas por clampPropValues (DEC-041), para quem abre avisar.
  *   code: 'not_got_legends' | 'bad_structure' | 'unknown_class' — estável, para a
  *   interface traduzir (análise 261116, D4); error segue em PT-BR, como antes.
@@ -1224,8 +1226,11 @@ export function deserializeBuild(saved) {
   if (!cls) {
     return { ok: false, error: `Classe desconhecida: ${saved.build.classId}`, code: 'unknown_class' };
   }
-  const { build, fixed } = clampPropValues(normalizeLegendaryProps(saved.build));
-  return { ok: true, build, fixed };
+  // Primeiro o que não existe ou não vale no lugar (DEC-042), depois a faixa
+  // das propriedades que sobraram (DEC-041): as quatro portas passam por aqui.
+  const { build: known, dropped } = dropUnknownIds(saved.build);
+  const { build, fixed } = clampPropValues(normalizeLegendaryProps(known));
+  return { ok: true, build, dropped, fixed };
 }
 
 /**
@@ -1245,7 +1250,7 @@ export function decodeBuild(code) {
     const json = JSON.parse(decodeURIComponent(escape(atob(code))));
     const result = deserializeBuild(json);
     if (!result.ok) return result;
-    return { ok: true, name: json.name, build: result.build, fixed: result.fixed };
+    return { ok: true, name: json.name, build: result.build, dropped: result.dropped, fixed: result.fixed };
   } catch {
     return { ok: false, error: 'Código inválido ou corrompido.', code: 'bad_code' };
   }
@@ -1304,38 +1309,78 @@ export function extractShareCode(text) {
 }
 
 /**
- * Esvazia o que a build cita e o data.js não tem mais — item de um slot,
- * técnica, habilidade — e conta quantos foram. Build de link pode ter sido
- * montada numa versão anterior da ferramenta; slot vazio com aviso é melhor que
- * slot fantasma. NÃO confere propriedade e vantagem de item que existe.
- * @param {Object} build  build já validada por deserializeBuild
+ * Esvazia o que a build cita e não existe mais no data.js, ou existe mas não
+ * vale naquele lugar, e conta quantos foram (DEC-042). Confere todo campo que
+ * guarda id: o item de cada slot (e se o tipo dele cabe no slot), a propriedade
+ * de P1/P2 (no item efetivo, e se vale naquele P), as duas vantagens, a técnica
+ * de cada tier (e se é daquele tier), a habilidade e o Sopro do Ronin. Build de
+ * fora pode ter sido montada numa versão anterior da ferramenta, ou editada à
+ * mão; escolha vazia com aviso é melhor que escolha fantasma.
+ * O vínculo do amuleto passa a ser o da classe da build, em silêncio: ele é
+ * automático (DEC-015), então outro valor não é escolha de ninguém.
+ * NÃO confere restrição de classe do item nem perk obrigatório (REQUIRED_PERKS).
+ * @param {Object} build  build com a forma mínima e classe conhecida
  * @returns {{ build: Object, dropped: number }}
  */
 export function dropUnknownIds(build) {
   const cls = getClass(build.classId);
   let dropped = 0;
+  let changed = false;
   const gear = {};
   for (const [slot, st] of Object.entries(build.gear)) {
-    if (st?.itemId && !getItem(st.itemId)) {
+    const raw = st.itemId ? getItem(st.itemId) : null;
+    if (st.itemId && (!raw || !SLOT_TYPES[slot]?.includes(raw.type))) {
       dropped++;
       gear[slot] = slot === 'charm' ? { ...emptySlot(), linkedClass: build.classId } : emptySlot();
-    } else {
-      gear[slot] = st;
+      continue;
     }
+    let next = st;
+    if (slot === 'charm' && next.linkedClass !== build.classId) {
+      next = { ...next, linkedClass: build.classId };
+      changed = true;
+    }
+    if (raw) {
+      // Amuleto com classBinding: props e perks de classe só existem no item efetivo
+      const item = slot === 'charm' ? getEffectiveCharm(raw.id, next.linkedClass) : raw;
+      for (const ps of ['p1', 'p2']) {
+        const propId = next[ps].propId;
+        const P = ps.toUpperCase();
+        if (propId && !item.props.some(p => p.id === propId && p.sl.includes(P))) {
+          dropped++;
+          next = { ...next, [ps]: { propId: null, value: 0 } };
+        }
+      }
+      for (const pk of ['perk1', 'perk2']) {
+        if (next[pk] && !item.perks.some(p => p.id === next[pk])) {
+          dropped++;
+          next = { ...next, [pk]: null };
+        }
+      }
+    }
+    gear[slot] = next;
   }
   const techs = { ...build.techs };
   for (const tier of Object.keys(techs)) {
-    if (techs[tier] && !cls.techs.some(t => t.id === techs[tier])) { dropped++; techs[tier] = null; }
+    if (techs[tier] && !cls.techs.some(t => t.id === techs[tier] && t.tier === tier)) { dropped++; techs[tier] = null; }
   }
   let abilityId = build.abilityId;
   if (abilityId && !cls.abilities.some(a => a.id === abilityId)) { dropped++; abilityId = null; }
-  return dropped ? { build: { ...build, gear, techs, abilityId }, dropped } : { build, dropped: 0 };
+  // O Sopro só existe no Ronin, e a variante depende da técnica do tier III
+  let roninBreath = build.ronin_breath ?? null;
+  if (roninBreath !== null
+      && !(build.classId === 'ronin' && getBreathVariants({ ...build, techs }).some(b => b.id === roninBreath))) {
+    dropped++;
+    roninBreath = null;
+  }
+  return dropped || changed
+    ? { build: { ...build, gear, techs, abilityId, ronin_breath: roninBreath }, dropped }
+    : { build, dropped: 0 };
 }
 
 /**
  * Lê um link ou código colado. Com o prefixo de versão, o formato novo; sem ele,
  * o código Base64 antigo (decodeBuild), que segue aceito na leitura (DEC-038).
- * Depois de validar, esvazia o que não existe mais (dropUnknownIds).
+ * deserializeBuild já esvazia o que não existe mais (dropUnknownIds, DEC-042).
  * @param {string} text  link inteiro, código novo ou código antigo
  * @returns {Promise<{ ok: boolean, build?: Object, name?: string, dropped?: number, fixed?: number, error?: string, code?: string }>}
  */
@@ -1347,16 +1392,14 @@ export async function decodeBuildLink(text) {
       const bytes = await pipeBytes(fromBase64Url(code.slice(LINK_CODE_V1.length)), new DecompressionStream('deflate-raw'));
       const payload = JSON.parse(new TextDecoder().decode(bytes));
       const r = deserializeBuild({ game: 'got-legends', build: payload?.b });
-      res = r.ok ? { ok: true, build: r.build, name: typeof payload.n === 'string' ? payload.n : '', fixed: r.fixed } : r;
+      res = r.ok ? { ok: true, build: r.build, name: typeof payload.n === 'string' ? payload.n : '', dropped: r.dropped, fixed: r.fixed } : r;
     } catch {
       return { ok: false, error: 'Código inválido ou corrompido.', code: 'bad_code' };
     }
   } else {
     res = decodeBuild(code);
   }
-  if (!res.ok) return res;
-  const { build, dropped } = dropUnknownIds(res.build);
-  return { ...res, build, dropped };
+  return res;
 }
 
 // ─── INFORMAÇÕES DE DISPLAY ───────────────────────────────────
