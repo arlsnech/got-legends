@@ -7,6 +7,14 @@
 
 ## [Não lançado]
 
+_Nada ainda._
+
+---
+
+## [1.1.1] — 2026-12-01
+
+> Consertos, todos conferidos na tela pelo dono: os botões Texto e Imagem mostram ✗ quando falham e os botões da gaveta e das propriedades seguem o tema claro (`wo0047`); salvos ilegíveis não derrubam a tela, valor de propriedade fora da faixa volta à faixa do item ao abrir uma build, P2 repetido sai, e o logo aparece no GitHub Pages (`wo0050`, DEC-041). Tag Git `v1.1.1` no commit desta versão, na `main`.
+
 ### Corrigido
 - **Os botões Texto e Imagem mostram ✗ quando falham.** Antes mostravam ✓ mesmo quando a cópia ou a geração da imagem falhava, e quem colava levava o texto anterior sem saber.
 - **Salvos ilegíveis no navegador não derrubam mais a tela ao abrir a gaveta** (DEC-041). A lista começa vazia, uma cópia do conteúdo fica em `gotlegends_v1_builds_backup` e um aviso diz isso.

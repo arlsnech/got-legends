@@ -9,7 +9,7 @@
 
 ## Versão Atual
 
-**[1.1.0]** — 2026-11-26 — entrada e saída de builds (DEC-038) e nome repetido ao salvar (DEC-040), conferidos na tela pelo dono; tag Git `v1.1.0` na `main`. A anterior, **[1.0.0]** (2026-11-15), fechou F1–F3 do ROADMAP: planejador, exportação em texto e em imagem.
+**[1.1.1]** — 2026-12-01 — consertos conferidos na tela pelo dono: ✗ em Texto e Imagem e o tema claro nos botões (`wo0047`); salvos ilegíveis, faixa das propriedades e P2 repetido na entrada de builds, e o logo no GitHub Pages (`wo0050`, DEC-041); tag Git `v1.1.1` na `main`. A anterior, **[1.1.0]** (2026-11-26), trouxe a entrada e saída de builds (DEC-038) e o nome repetido ao salvar (DEC-040).
 
 ---
 
@@ -66,7 +66,6 @@ _Nada._
 
 ## 📋 Backlog (curto prazo — acionáveis no próximo turno)
 
-- [ ] **Cortar a 1.1.1?** O `[Não lançado]` do CHANGELOG tem só consertos, todos conferidos na tela (`wo0047` e `wo0050`): pela SemVer é versão de correção. Decisão do dono.
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
 - [ ] **C3/C4 — só o link limpa id que não existe** `[medido pelo Code, /sondar de 2026-11-27]`: `dropUnknownIds` roda só em `decodeBuildLink`; o salvo e o `.json` importado não passam por ele. E ele não confere `ronin_breath`, `perk1`/`perk2`, `propId` nem `linkedClass`.
 - [ ] **C6 — o «~530 caracteres» do link não tem comando que o reproduza** `[medido pelo Code: build vazia dá 222]`. Não é defeito: falta o script que mede o link de N builds aleatórias.
@@ -227,3 +226,9 @@ Fatos que só existiam no chat, com a origem:
 - O `meta/STATUS.md` deixou de ter fim de linha misto: agora é todo CRLF (`git ls-files --eol`).
 
 **Pendente:** decidir se corta a 1.1.1 (backlog).
+
+### 2026-12-01 — Versão 1.1.1 (wo0052)
+
+O dono pediu o corte `[relatado pelo dono, 2026-12-01]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.1] — 2026-12-01` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.1; tag anotada `v1.1.1` no commit da versão. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog). Nada pendente de aplicação.
