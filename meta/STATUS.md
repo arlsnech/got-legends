@@ -36,6 +36,7 @@
 - Ícones PNG de técnicas/habilidades (sem filtro — cores originais)
 - `BookmarkTab` (aba lateral) → abre `SaveDrawer`
 - `SaveDrawer`: salvar/carregar/excluir builds, exportar/importar JSON, link de compartilhamento `#b=` (o código Base64 antigo ainda é lido) — toda build que entra passa por `deserializeBuild` (forma mínima), carregar põe o nome da build no campo, e falha de gravação no navegador avisa em vez de mostrar ✓ (DEC-038)
+- Entrada de builds endurecida: salvos ilegíveis no navegador viram lista vazia, com cópia em `gotlegends_v1_builds_backup` e aviso (DEC-041); toda porta — salvo, `.json`, código, link — esvazia o que não existe ou não vale no lugar (DEC-042) e prende a propriedade à faixa do item (DEC-041); abrir avisa numa frase só (`openNote`)
 - Build aleatória (🎲)
 - Troca de classe preservando itens compatíveis e técnicas magistrais equivalentes
 - `SettingsModal`: tema, modo de layout, modo de ícone de gear, código no export, créditos
@@ -142,3 +143,11 @@ Frente escolhida pelo dono `[relatado pelo dono, 2026-12-01]`. As 17 entradas de
 O dono pediu o corte `[relatado pelo dono, 2026-12-03]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.2] — 2026-12-03` aberto; `package.json` e lock em 1.1.2; tag anotada `v1.1.2` no commit da versão. **Fecha o «Pendente» da entrada acima.**
 
 **Pendente:** escolher a próxima frente (backlog), depois da 1.1.2.
+
+### 2026-12-03 — Chat: fecho da conversa de 2026-11-27 a 2026-12-03 (wo0057)
+
+- **Transferência:** a conversa fecha aqui, a pedido do dono `[relatado pelo dono, 2026-12-03]`; a próxima abre pelo `261203-HANDOFF-BRIEF.md` da pasta-pai, que substitui o de 2026-11-26.
+- **`wo0056` aplicada** `[medido pelo Code, relatório 261203-1658]`: commit `289586e`, tag `v1.1.2` no GitHub (objeto `dd99542`).
+- «Funcionando» ganhou a linha da entrada de builds endurecida (DEC-041, DEC-042).
+
+**Pendente:** escolher a próxima frente (backlog), na conversa que abre pelo brief de 2026-12-03. Nada pendente de aplicação.
