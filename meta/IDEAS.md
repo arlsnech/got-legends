@@ -264,7 +264,19 @@ Nos prompts antigos o autor cogitou **remover o modo Estatístico** caso desse t
 
 ---
 
+## 📌 Feedback para o Kit de Contexto — leva de 2026-12-01
+
+- **O STATUS é «rolante», mas a `/wrap` só acrescenta à «Última Sessão».** Ninguém tem a tarefa de tirar: aqui ela foi de 0 a 24 entradas em 16 dias depois da reescrita de 2026-11-15, e a mesma linha de «Pendente» repetida em duas entradas virou âncora ambígua nas WOs. Neste projeto, o chat enxuga a cada ~10 entradas, movendo sem edição para o `STATUS-archive.md` (CEREBRO, «Técnicas específicas»; decisão do dono, 2026-12-01). O kit podia dizer no molde do STATUS, ou na `/wrap`, quem enxuga e quando.
+
+---
+
 ## 🔧 Correções de processo
+
+### 2026-12-01 — Texto novo curto que já existe no arquivo, e linha repetida como âncora
+
+**O texto novo curto.** A Ed. 9 da `wo0053` trocava três linhas por `  return res;`, que já existia em outros pontos do `logic.js`; a conferência de idempotência do Code («o texto novo já está lá?») deu falso positivo e parou. **Regra que fica:** quando o texto novo é curto ou comum, a WO avisa que ele aparece noutros pontos e diz como conferir — a âncora sumiu e a contagem do texto novo subiu um.
+
+**A linha repetida.** O mesmo «**Pendente:** …» em duas entradas do STATUS obrigou âncoras de três linhas nas `wo0053` e `wo0054`. **Regra que fica:** antes de usar uma linha como âncora, conte-a no arquivo; e texto que o chat escreve para virar âncora depois (o «Pendente» de cada entrada) leva algo que o distinga, como a data.
 
 ### 2026-11-26 — Marcador do gerador que sobra na WO, e idempotência por prefixo
 

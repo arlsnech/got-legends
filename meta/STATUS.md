@@ -4,6 +4,7 @@
 > Item resolvido SAI daqui — vai para o CHANGELOG (se foi entrega) e/ou para o log do dia.
 > Médio e longo prazo NÃO ficam aqui — ficam no ROADMAP.
 > **Reescrito em 2026-11-15** (curadoria do chat, DEC-035): de 444 para 83 linhas. As seções do topo que já não descreviam o presente e as entradas de «Última Sessão» de 2026-07-22 a 2026-11-14 foram **movidas sem edição** para `meta/STATUS-archive.md`; «📁 Arquivos Críticos» foi para o `CONTEXT.md`, por ser conhecimento estável. Nada foi apagado.
+> **Enxugado em 2026-12-01** (curadoria do chat, `wo0055`): as entradas de «Última Sessão» de 2026-11-15 a 2026-11-26 (`wo0030` a `wo0047`) foram **movidas sem edição** para o fim do `meta/STATUS-archive.md`, Parte 3. Regra que fica: «Última Sessão» guarda a conversa em curso e a última entrada da anterior; passando de ~10 entradas, o chat move as mais antigas para lá (CEREBRO, «Técnicas específicas»).
 
 ---
 
@@ -69,127 +70,12 @@ _Nada._
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
 - [ ] **C6 — o «~530 caracteres» do link não tem comando que o reproduza** `[medido pelo Code: build vazia dá 222]`. Não é defeito: falta o script que mede o link de N builds aleatórias.
 - A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) teve a primeira área feita: as quatro entradas de dado (`/sondar` de 2026-11-27). Sem achado: o prefixo `1.` não colide com o Base64 antigo, lixo no link sempre dá `bad_code` sem exceção, o link e o código do README abrem. Outras áreas, quando o dono pedir.
-- [ ] **«💬 Última Sessão» voltou a crescer:** 18 entradas desde a reescrita de 2026-11-15 (contando a desta WO) `[medido pelo chat em 2026-11-26]`, contra o «rolante» do cabeçalho. Decidir: a `/wrap` passa a substituir a entrada anterior em vez de acrescentar, ou o chat enxuga a cada N entradas (movendo para `STATUS-archive.md`). Pergunta aberta desde o brief de 2026-11-16, só agora registrada.
 - [ ] **`npm run deploy` no `package.json`:** quebra no Windows (DEC-016) e deixou de ser necessário com o workflow do GitHub Pages (DEC-037); segue no `deny` do `.claude/settings.json`. Remover o script ou mantê-lo — decisão do dono. Aberta desde o brief de 2026-11-16.
 
 
 ---
 
 ## 💬 Última Sessão
-
-### 2026-11-15 — Kit v1.142.0, Fatia 3 (wo0030): CEREBRO e Instruções fundidos pela base do pacote
-
-Fecha o «Pendente: Fatia 3» da entrada acima (o carimbo v1.73.0 do CEREBRO não vale mais: agora é v1.142.0). `meta/CEREBRO.md` e `INSTRUCOES-DO-PROJETO.md` foram gravados pelo chat a partir do pacote, com o transplante do que é deste projeto (DEC-035); a wo0030 conferiu os hashes e registrou DECISIONS, CHANGELOG e IDEAS. Commit `9326145`, empurrado. `GIT_OPTIONAL_LOCKS=0` voltou às regras. Instruções em 6.778 caracteres (teto 6.900).
-
-**Pendente:** demais arquivos do pacote v1.142.0 (skills, `_TEMPLATE.md` de WO, `CLAUDE.md`, `settings.json`, exclusões, `template` de meta/) — próxima fatia; a pasta `../261115-kcm-update-v1.142.0/` fica onde está. Texto da DEC-034 a corrigir (o kit inverteu o «Commit pronto ao final» no modo Code, não o revogou). Reescrita de fundo do STATUS (curadoria do chat).
-
-### 2026-11-15 — Kit v1.142.0, Fatia 4 (wo0031): fecha o update
-
-Os cinco carimbos dizem v1.142.0; skills, `_TEMPLATE.md`, `CLAUDE.md`, `.flatdropignore`, `LOG-TEMPLATE`, CONTEXT e o STATUS reescrito (83 linhas; histórico em `meta/STATUS-archive.md`) foram gravados pelo chat e versionados pela wo0031, que também registrou a correção da DEC-034, «🛌 Adiadas» no IDEAS e a entrada do CHANGELOG. Commit `26b8080`, empurrado. O template-update v1.142.0 está fechado.
-
-**Pendente:** nada. O pacote `261115-kcm-update-v1.142.0` já está em `notas-arquivadas\` (conferido por `ls`). Sem pendência de código.
-
-### 2026-11-15 — Versão 1.0.0 (wo0032): etiqueta
-
-CHANGELOG: `[Não lançado]` esvaziado e `[1.0.0] — 2026-11-15` aberto sem reorganizar as subseções; a lista de junho «Pendente de aplicação» saiu (`Removido do registro`). Commit `180f586` na `v2-planner`, tag anotada `v1.0.0` nele, ambos empurrados. Build verde.
-
-**Pendente:** a `main` e o site publicado não têm a 1.0.0 (ver backlog). Arrumar os títulos repetidos dentro da 1.0.0 do CHANGELOG é curadoria do chat.
-
-### 2026-11-16 — `main` alcança a `v2-planner` (wo0033, DEC-036)
-
-A `main` avançou por fast-forward até `1690156` (49 commits, nenhum próprio dela) e foi empurrada; a `v2-planner` foi apagada local e remotamente (`branch -d`, sem `-D`). A tag `v1.0.0` e o `gh-pages` seguem. O trabalho agora é na `main`. DEC-036 registrada; item de backlog «`main` × `v2-planner`» fechado.
-
-**Fecha o «Pendente» da entrada da wo0032:** a `main` já tem a 1.0.0. **Pendente:** o site (GitHub Pages, `gh-pages`) segue no deploy de 2026-04-21 — publicar é passo à parte e só sob pedido; conferir no painel do Netlify se o push da `main` publicou. Títulos repetidos na 1.0.0 do CHANGELOG continuam sendo curadoria do chat.
-
-### 2026-11-16 — GitHub Pages por workflow (wo0034, DEC-037)
-
-`.github/workflows/deploy-gh-pages.yml` monta a `main` em Linux a cada push, com `VITE_BASE_URL=/got-legends/`, e empurra o `dist/` para a `gh-pages`; `src/icons.js` prefixa os quatro caminhos-base com `import.meta.env.BASE_URL`. Commit `e99edf8`, empurrado. A primeira execução do workflow terminou `completed success` (19s, medido com `gh run list`).
-
-**Fecha o «Pendente» da entrada da wo0033** (site do GitHub Pages parado desde 2026-04-21): o deploy foi feito, falta só a conferência visual. **Pendente:** o dono abrir o site do GitHub Pages e ver se os ícones carregam; depois, `npm run dev` para confirmar que a raiz segue igual.
-
-### 2026-11-16 — Chat: confirmações do dono e transferência de conversa (wo0035)
-
-Fatos que só existiam no chat, registrados com a origem:
-- **GitHub Pages:** workflow verde e ícones carregando em `arlsnech.github.io/got-legends/` — `[relatado pelo dono]`; o verde também `[medido por instrumento]` pelo Code (`gh run list`: success, 19s, run 43879422833). **Fecha o «Pendente» da entrada acima.**
-- **Netlify publicou a 1.0.0** depois do push da `main` — `[relatado pelo dono]`. Vercel (`got-legends.vercel.app`) e Cloudflare Pages (`got-legends.pages.dev`) mostravam a interface nova às 10:24 — `[medido em captura de tela do dono]`.
-- **Texto do Estatístico funciona:** numa aba só, 🎲 → Imagem → Texto → Salvar saiu completo — `[relatado pelo dono]`, com o texto colado como evidência. O primeiro relato de «texto vazio» veio de abas diferentes: o JSON salvo junto estava vazio também, e Texto, Imagem e Salvar leem a mesma `build` (`App.jsx`).
-- **Próxima frente escolhida:** a análise de entrada e saída de builds (backlog). Nenhum código mudou neste turno.
-
-**Pendente:** abrir a análise na conversa nova (ver `../AAMMDD-HANDOFF-BRIEF.md` mais recente na pasta-pai).
-
-### 2026-11-17 — Fatia 0 da entrada de builds (wo0036, DEC-038)
-
-`deserializeBuild` agora exige a forma minima (cinco slots com `p1`/`p2`, e `techs`) e a importacao de `.json` passa por ele; carregar salvo ou codigo poe o nome no campo (antes o Salvar seguinte sobrescrevia outra build); `persist` grava em `try` e avisa se o navegador nao gravar; `exportAll` libera o `objectURL`. Commit `e452ce1`, empurrado. Build verde; prova de vida no Node: `vazia true sem_gear false aleatorias_recusadas 0`. A analise e o molde de `meta/analises/` entraram no mesmo commit.
-
-**Pendente:** o dono conferir na tela — carregar uma salva e ver o nome no campo; importar um `.json` com uma build quebrada (o aviso diz quantas ficaram de fora) e outro sem nenhuma valida (salvos intactos). Saves muito antigos nao foram conferidos contra a nova forma minima. As secoes «Em Progresso» e «Funcionando» do STATUS nao foram reescritas (curadoria do chat).
-
-### 2026-11-17 — Chat: a Fatia 0 conferida na tela (wo0037)
-
-- **Roteiro de tela da `wo0036`, itens 1–7: todos certos** — `[relatado pelo dono]`. O nome acompanha a build carregada (salvo e código), o Salvar seguinte não sobrescreve outra build, a importação do arquivo de teste mostrou «✓ 1 importadas, 1 ignoradas» (e o equivalente em EN) sem chip duplicado, e o Exportar segue baixando. **Fecha o «Pendente» da entrada acima**, menos três casos que o roteiro declarou não testar: armazenamento cheio, `.json` sem nenhuma build válida e id de item inexistente na tela.
-- «Em Progresso» e «Funcionando» atualizados (curadoria do chat).
-- **Correção de registro:** o relatório da `wo0036` disse que `src/` e `meta/` estão em LF; estão em CRLF (`git ls-files --eol`, medido pelo chat). Ver IDEAS, «🔧 Correções de processo».
-
-**Pendente:** a spec da Fatia 1 (próxima conversa ou próximo turno).
-
-### 2026-11-17 — Fatia 1, WO A: a lista de salvos sobe para o App (wo0038, DEC-038)
-
-`useSavedBuilds` (em `src/App.jsx`) passa a ser dono de `saves` e da gravação no `localStorage`; o `SaveDrawer` recebe `saves` e `writeSaves` por prop e só mostra o aviso quando a gravação falha. `deserializeBuild` e `decodeBuild` devolvem `code` estável (`not_got_legends`, `bad_structure`, `unknown_class`, `bad_code`) para a WO B traduzir. A spec `meta/specs/261117-entrada-de-builds-fatia1.md` entrou versionada. Commit `779e3f9`, empurrado. Build verde; prova de vida no Node: `not_got_legends bad_structure unknown_class bad_code true`. Sem mudança visível.
-
-**Pendente:** conferência de tela pelo dono (roteiro do chat): abrir a gaveta, salvar, remover, exportar e importar seguem iguais, e a contagem de salvos persiste após recarregar. Depois, a WO B (modal e arrasto).
-
-### 2026-11-23 — Kit v1.155.0, Fatia 1 (wo0039, DEC-039)
-
-Skills (`apply-wo`, `wrap`, `sondar`), molde de WO, `settings.json` e `meta/GUIA-DO-KIT.md` — gravados pelo chat antes da WO — foram versionados; `sha1sum` dos seis conferido contra a WO. CHANGELOG, DECISIONS (DEC-039), IDEAS e STATUS («Em Progresso», backlog) atualizados. Cinco dos seis carimbos dizem v1.155.0 (o do CEREBRO sobe na Fatia 2). Commit `05b4a2a`, empurrado. Sem código, sem build.
-
-**Pendente:** Fatia 2 do kit (CEREBRO, Instruções, CONTEXT «Build e validação», `meta/SETUP.md`); depois, a WO B da Fatia 1 do produto.
-
-### 2026-11-24 — Kit v1.155.0, Fatia 2 (wo0040, DEC-039): o update fecha
-
-`meta/CEREBRO.md` e `INSTRUCOES-DO-PROJETO.md` foram fundidos pelo chat a partir do pacote, com o transplante aprovado pelo dono; «Build e validação» passou ao `meta/CONTEXT.md` e `meta/SETUP.md` entrou. A wo0040 conferiu os quatro `sha1sum` e registrou CHANGELOG, DECISIONS (DEC-039 «Aplicada pelas wo0039 e wo0040»), STATUS, IDEAS e uma linha da `/wrap` (medir o teto das Instruções com `tr -d '\r'`). Os seis carimbos dizem v1.155.0. Instruções em 6.840 caracteres (teto 6.900). Commit `6aafc82`, empurrado. Sem código, sem build.
-
-**Fecha o «Pendente» da entrada da wo0039** (Fatia 2 do kit). **Pendente:** o dono colar as Instruções no painel (backlog); depois, a WO B da Fatia 1 do produto. O chat move a pasta do pacote depois de conferir o commit.
-
-### 2026-11-24 — Fatia 1, WO B: modal da lista, arrasto e aviso de rodapé (wo0041, DEC-038)
-
-`src/App.jsx` ganhou `BuildListModal` (importar e exportar escolhendo; validade por linha, «Manter as duas»/«Substituir», cópia idêntica desmarcada, «Importar e abrir»), `Toast`, `DropOverlay` e o arrasto de `.json` em qualquer ponto da tela; `exportAll` saiu da gaveta. CHANGELOG («Adicionado») e backlog (botões neutros fora do tema claro) atualizados. `npm run build` com 0 erros (33 módulos); contagens da WO conferidas. Commit `1692ed4`, empurrado.
-
-**Pendente:** conferência de tela pelo dono com `../261124-teste-fatia1-wob.json` (importar, nome repetido, idêntica, arrasto com gaveta aberta e fechada, exportar uma e várias); depois, a WO C.
-
-### 2026-11-25 — Fatia 1, WO C: proteção da build aberta (wo0042, DEC-038)
-
-`src/App.jsx`: porta única `requestOpen` para clique num salvo, «Carregar» código e «Importar e abrir». Sem alteração não salva, troca direto e oferece «Desfazer» por ~8 s (volta build e nome); com alteração, `UnsavedModal` pergunta («Salvar como…», «Abrir sem salvar», «Cancelar», com aviso se o nome já existe). Alteração = `JSON.stringify(build)` difere do retrato (`baselineRef`) tirado ao abrir, salvar ou criar. O Salvar da gaveta passou a `saveCurrent` do `App`. No modal da lista a linha inteira marca/desmarca. Saiu o `window.__loadBuild`. `Toast` agora recebe `{ msg, action }`. Commit `c23c079`, build 0 erros (33 módulos).
-
-**Pendente:** conferência de tela pelo dono; decisão sobre nome repetido ao salvar (IDEAS). Fatia 2 da DEC-038 (link `#b=`) segue no backlog.
-
-### 2026-11-25 — Fatia 1, nome repetido ao salvar (wo0043, DEC-040)
-
-`src/App.jsx`: `NameConflictModal` e `requestSave`. O Salvar da gaveta grava direto com nome novo ou com o nome da build aberta (`openedNameRef`, definido ao abrir, salvar e desfazer); com o nome de outra build salva, pergunta «Substituir» × «Salvar como "Nome (2)"» × «Cancelar». CHANGELOG, DECISIONS (DEC-040) e IDEAS atualizados. Commit `55cace1`, empurrado; `npm run build` com 0 erros (33 módulos).
-
-**Fecha o «Pendente» da entrada da wo0042** (decisão sobre nome repetido). **Pendente:** conferência de tela pelo dono; Fatia 2 da DEC-038 (link `#b=`) segue no backlog.
-
-### 2026-11-25 — Fatia 2: link de compartilhamento (wo0044, DEC-038)
-
-`src/logic.js`: `encodeBuildLink`/`decodeBuildLink` (deflate-raw nativo + base64url, prefixo `1.`), `extractShareCode`, `dropUnknownIds`. `src/App.jsx`: «Copiar link» na gaveta (link montado num `useEffect` quando a build muda, por causa do Safari), `openFromLink` pela porta `requestOpen`, leitura do `#b=` ao carregar e no `hashchange` (a barra é limpa com `replaceState`), texto exportado termina com `Link:`. Código antigo segue aceito na leitura. Commit `dcd5f77`, empurrado; build 0 erros (33 módulos); prova de vida: `1. true true Teste 0 true Velho bad_code`.
-
-**Pendente:** conferência de tela pelo dono. Não conferido: propriedade/vantagem de item que existe (fora de escopo); o ✓ falso do Texto segue no backlog.
-
-### 2026-11-25 — Chat: entrada e saída de builds conferida na tela (wo0045)
-
-Fatos que só existiam no chat, com a origem:
-- **WO B (`wo0041`):** roteiro 1–15 ok — `[relatado pelo dono, 2026-11-24]`.
-- **WO C (`wo0042`):** roteiro 1–14 ok — `[relatado pelo dono, 2026-11-25]`.
-- **WO D (`wo0043`, DEC-040):** roteiro 1–9 ok — `[relatado pelo dono, 2026-11-25]`.
-- **Fatia 2 (`wo0044`):** roteiro 1–10 ok, incluindo Safari e o site publicado; o texto exportado no nível Estatístico, com o link, **coube no limite de 2.000 caracteres do Discord** — `[relatado pelo dono, 2026-11-25]`. Era o item da tabela de Riscos da análise que o chat não conseguira medir.
-- **Instruções no painel:** coladas `[medido pelo chat em 2026-11-24, pela sessão aberta com o texto novo]`. Sai do backlog.
-- A análise `261116` e a spec da Fatia 1 passam a «Implementada». Sem mudança de código.
-
-**Pendente:** escolher a próxima frente (backlog) e decidir se a entrada e saída de builds fecha a versão 1.1.0.
-
-### 2026-11-26 — wo0047: ✗ em Texto/Imagem, botões no tema claro, README
-
-Commit `9b8a42e`, empurrado. Os botões Texto e Imagem mostram ✗ quando a cópia ou a geração falha (antes ✓ falso); `btnSmall` e `btnNeutral` leem o tema por getters e os ▲▼ do `PropInput` espalham o estilo; README (endereço local, árvore, saves, link da build de exemplo) e CHANGELOG atualizados. Os 3 itens correspondentes saíram do backlog. Build 0 erros.
-
-**Pendente:** o dono conferir na tela — tema claro (▲▼, Exportar, Importar, Copiar link) e o ✗ do Texto com a área de transferência negada. O tema claro estava «não conferido na tela» no backlog e segue assim até essa conferência.
 
 ### 2026-11-26 — Chat: a 1.1.0 conferida na tela e a transferência de conversa (wo0048)
 
@@ -244,3 +130,9 @@ Frente escolhida pelo dono `[relatado pelo dono, 2026-12-01]`. `deserializeBuild
 - O conteúdo dos seis arquivos do commit `60f93dc` é igual ao da simulação do chat, linha a linha, sem `\r` `[medido pelo chat, md5]`.
 
 **Pendente:** escolher a próxima frente (backlog), a partir de 2026-12-01.
+
+### 2026-12-01 — Chat: «Última Sessão» enxugada (wo0055)
+
+Frente escolhida pelo dono `[relatado pelo dono, 2026-12-01]`. As 17 entradas de 2026-11-15 a 2026-11-26 (`wo0030` a `wo0047`) foram movidas sem edição para `meta/STATUS-archive.md`, Parte 3; ficaram a última entrada da conversa anterior (`wo0048`) e as desta. Antes de mover, cada «Pendente» das movidas foi conferido: todos estão fechados por uma entrada seguinte ou registrados em DEC (o «saves muito antigos não conferidos» da `wo0036` está nas Consequências da DEC-038). Sai do backlog a pergunta «Última Sessão voltou a crescer»: a regra está no cabeçalho deste arquivo e no CEREBRO. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog), a partir do enxugamento de 2026-12-01.
