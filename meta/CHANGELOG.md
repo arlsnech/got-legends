@@ -7,6 +7,14 @@
 
 ## [Não lançado]
 
+_Nada ainda._
+
+---
+
+## [1.1.2] — 2026-12-03
+
+> Conserto conferido na tela pelo dono: toda build que entra — salvo, `.json`, código ou link — esvazia o que não existe mais ou não vale no lugar, e abrir avisa quantas escolhas ficaram vazias (`wo0053`, DEC-042). Tag Git `v1.1.2` no commit desta versão, na `main`.
+
 ### Corrigido
 - **Toda build que entra — salvo, `.json`, código ou link — esvazia o que não existe mais ou não vale ali** (DEC-042): item que não existe ou não cabe no slot, propriedade, vantagem, técnica de outro tier, habilidade e Sopro do Ronin. Antes só o link limpava, e só item, técnica e habilidade. Abrir um salvo, um código ou um link avisa quantas escolhas ficaram vazias.
 

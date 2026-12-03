@@ -10,7 +10,7 @@
 
 ## Versão Atual
 
-**[1.1.1]** — 2026-12-01 — consertos conferidos na tela pelo dono: ✗ em Texto e Imagem e o tema claro nos botões (`wo0047`); salvos ilegíveis, faixa das propriedades e P2 repetido na entrada de builds, e o logo no GitHub Pages (`wo0050`, DEC-041); tag Git `v1.1.1` na `main`. A anterior, **[1.1.0]** (2026-11-26), trouxe a entrada e saída de builds (DEC-038) e o nome repetido ao salvar (DEC-040).
+**[1.1.2]** — 2026-12-03 — toda porta de entrada limpa o que não existe ou não vale no lugar (`wo0053`, DEC-042), conferido na tela pelo dono; tag Git `v1.1.2` na `main`. Antes: **[1.1.1]** (2026-12-01), consertos da entrada de builds e da tela (`wo0047`, `wo0050`, DEC-041); **[1.1.0]** (2026-11-26), entrada e saída de builds (DEC-038, DEC-040).
 
 ---
 
@@ -136,3 +136,9 @@ Frente escolhida pelo dono `[relatado pelo dono, 2026-12-01]`. `deserializeBuild
 Frente escolhida pelo dono `[relatado pelo dono, 2026-12-01]`. As 17 entradas de 2026-11-15 a 2026-11-26 (`wo0030` a `wo0047`) foram movidas sem edição para `meta/STATUS-archive.md`, Parte 3; ficaram a última entrada da conversa anterior (`wo0048`) e as desta. Antes de mover, cada «Pendente» das movidas foi conferido: todos estão fechados por uma entrada seguinte ou registrados em DEC (o «saves muito antigos não conferidos» da `wo0036` está nas Consequências da DEC-038). Sai do backlog a pergunta «Última Sessão voltou a crescer»: a regra está no cabeçalho deste arquivo e no CEREBRO. **Fecha o «Pendente» da entrada acima.**
 
 **Pendente:** escolher a próxima frente (backlog), a partir do enxugamento de 2026-12-01.
+
+### 2026-12-03 — Versão 1.1.2 (wo0056)
+
+O dono pediu o corte `[relatado pelo dono, 2026-12-03]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.2] — 2026-12-03` aberto; `package.json` e lock em 1.1.2; tag anotada `v1.1.2` no commit da versão. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog), depois da 1.1.2.
