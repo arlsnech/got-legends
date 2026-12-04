@@ -51,7 +51,7 @@
 ## 🔧 Em Progresso
 
 - **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Nada em curso: próxima frente a escolher (ver backlog).
-- **Kit:** template-update v1.172.0 fundido pelo chat (DEC-044), com o **método C** adotado. Fecha quando a `wo0059` publicar (os seis carimbos passam a v1.172.0) e o dono recolar as Instruções no painel.
+- **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
 ---
@@ -64,8 +64,7 @@ _Nada ativo._ (Bug com sintoma observável entra aqui; quando resolvido e se foi
 
 ## ⏳ Pendente de Aplicação
 
-- **`wo0059`** — conferência e publicação do merge do kit v1.172.0 (Claude Code).
-- **Colar o `INSTRUCOES-DO-PROJETO.md` no painel do Projeto** (dono). O painel ainda tem o texto anterior à `wo0058`; o merge só fecha com esta colagem confirmada.
+_Nada._
 
 ---
 
@@ -99,3 +98,11 @@ Frente escolhida pelo dono `[relatado pelo dono, 2026-12-04]`. `scripts/medir-li
 - O dono trouxe o pacote v1.172.0 e decidiu `[relatado pelo dono, 2026-12-04]`: adota o método C, as seis novidades, mantém o vivo no `LOG-TEMPLATE` e na «Última Sessão», e aprova o inventário da fusão. O chat gravou a fusão e o registro; a `wo0059` confere e publica. **Fecha o «Pendente» da entrada acima.**
 
 **Pendente:** a `wo0059` publicar e o dono recolar as Instruções no painel (ver «Pendente de Aplicação»).
+
+### 2026-12-04 — Chat: merge do kit v1.172.0 fechado
+
+- **`wo0059` aplicada** `[medido pelo Code, relatório 261204-1111]`: commit `12ce38b`, empurrado; os 19 arquivos bateram com o inventário (sha1, numstat, fim de linha), diff lido inteiro, seis carimbos em v1.172.0, Instruções em 6.761 caracteres.
+- **Instruções no painel:** coladas pelo dono `[relatado pelo dono, 2026-12-04]` e conferidas pelo chat no texto que chega no contexto.
+- A pasta do pacote e o relatório da `wo0058` foram movidos para `notas-arquivadas\`. Primeiro ciclo no método C sem WO: este registro vai pelo bloco de git. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog). Nada pendente de aplicação.
