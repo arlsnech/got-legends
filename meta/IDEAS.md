@@ -270,6 +270,14 @@ Nos prompts antigos o autor cogitou **remover o modo Estatístico** caso desse t
 
 ---
 
+## 📌 Feedback para o Kit de Contexto — leva de 2026-12-04 (template-update v1.172.0)
+
+- **A `wrap` do pacote ainda mede as Instruções com `wc -m` direto.** Na árvore em CRLF ele conta o `\r`, que o painel não recebe (registrado na leva de 2026-11-23); a v1.172.0 não trouxe o `tr -d '\r'`. Este projeto manteve a sua linha por cima da do pacote (DEC-044).
+- **O `CLAUDE.md` e a skill `apply-wo` se contradiziam aqui sem nenhum merge acusar:** o primeiro mandava fechar o vermelho com «menu numerado», a segunda com `AskUserQuestion`. O `CLAUDE.md` é `template` e o vivo fica, então a linha velha sobrevive a cada update; só a comparação linha a linha a pegou. Sugestão ao kit: o manifesto apontar as regras que existem nos dois arquivos e precisam dizer o mesmo.
+- **O nome da pasta do pacote e o prompt divergiram na data** (`261203-kcm-update-…` na pasta, `261204-…` no prompt colado). A versão batia e o merge seguiu; se a versão também divergisse, o prompt mandaria parar por um motivo que não era o do pacote.
+
+---
+
 ## 🔧 Correções de processo
 
 ### 2026-12-01 — Texto novo curto que já existe no arquivo, e linha repetida como âncora

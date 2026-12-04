@@ -51,7 +51,8 @@
 ## 🔧 Em Progresso
 
 - **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Nada em curso: próxima frente a escolher (ver backlog).
-- **Kit:** template-update v1.155.0 **fechado** (DEC-039) — Fatia 1 na `wo0039`, Fatia 2 na `wo0040`; os seis carimbos dizem v1.155.0. As Instruções novas estão no painel do Projeto `[medido pelo chat em 2026-11-24: a sessão abriu com o texto que começa em «## Ritual de início de turno», com a linha do GIT_OPTIONAL_LOCKS=0]`.
+- **Kit:** template-update v1.172.0 fundido pelo chat (DEC-044), com o **método C** adotado. Fecha quando a `wo0059` publicar (os seis carimbos passam a v1.172.0) e o dono recolar as Instruções no painel.
+- **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
 ---
 
@@ -63,7 +64,8 @@ _Nada ativo._ (Bug com sintoma observável entra aqui; quando resolvido e se foi
 
 ## ⏳ Pendente de Aplicação
 
-_Nada._
+- **`wo0059`** — conferência e publicação do merge do kit v1.172.0 (Claude Code).
+- **Colar o `INSTRUCOES-DO-PROJETO.md` no painel do Projeto** (dono). O painel ainda tem o texto anterior à `wo0058`; o merge só fecha com esta colagem confirmada.
 
 ---
 
@@ -90,3 +92,10 @@ _Nada._
 Frente escolhida pelo dono `[relatado pelo dono, 2026-12-04]`. `scripts/medir-link.mjs` (`npm run medir:link`) mede o código do link `#b=` de 200 builds aleatórias por classe, com semente fixa, e confere a ida e volta de cada uma: é a primeira linha de base reexecutável do projeto (CONTEXT, «Build e validação»). O `npm run deploy` e o pacote `gh-pages` saíram do `package.json` e do lock, e a linha do `deny` saiu do `.claude/settings.json`. Os dois itens saíram do backlog. Antes disso, o chat enxugou esta seção (Parte 4 do `STATUS-archive.md`). **Fecha o «Pendente» da entrada acima.**
 
 **Pendente:** escolher a próxima frente (backlog), depois da `wo0058`. Nada pendente de aplicação.
+
+### 2026-12-04 — Chat: template-update do kit v1.172.0 e método C (wo0059, DEC-044)
+
+- **`wo0058` aplicada** `[medido pelo Code, relatório 261204-0950]`: commit `e7ff263`; `npm run medir:link` com a tabela idêntica à da simulação e 800/800 no Node v24.15.0 da máquina do dono; lock `0/361` (a simulação deu `0/400`, com outro `npm`; o portão só exigia zero acrescentadas).
+- O dono trouxe o pacote v1.172.0 e decidiu `[relatado pelo dono, 2026-12-04]`: adota o método C, as seis novidades, mantém o vivo no `LOG-TEMPLATE` e na «Última Sessão», e aprova o inventário da fusão. O chat gravou a fusão e o registro; a `wo0059` confere e publica. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** a `wo0059` publicar e o dono recolar as Instruções no painel (ver «Pendente de Aplicação»).

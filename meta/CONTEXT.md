@@ -34,7 +34,7 @@ Planejador de builds para **Ghost of Tsushima: Legends** — modo cooperativo do
 - **Rede automática:** **não há suíte de testes.** A rede é o `npm run build` (Vite), que roda antes de commitar qualquer mudança de código. Mudança só em `meta/` não precisa de build: a rede é o `git diff`.
 - **Linha de base:** `npm run medir:link` (`scripts/medir-link.mjs`, DEC-043). Mede o código do link `#b=` de 200 builds aleatórias por classe, com semente fixa — a mesma semente dá os mesmos números —, e confere a ida e volta de cada uma: mesma build, mesmo nome, nada esvaziado nem ajustado. Sai 0 com tudo igual, 1 se uma ida e volta falhou, 2 com argumento inválido ou Node sem `CompressionStream('deflate-raw')`. Rode ao mexer na serialização, no `deserializeBuild`/`dropUnknownIds` ou no `data.js`, e compare a tabela com a da rodada anterior. As provas de vida pontuais de `src/logic.js` pelo Node (`wo0036`, `wo0038`) continuam escritas dentro da WO.
 - **Na tela, pelo dono:** como não há suíte, toda mudança de código sai com a lista do que abrir e olhar — caso feliz, borda, regressão provável —, em forma de roteiro entregue pelo chat no MESMO turno da WO (princípio 18 do CEREBRO).
-- **O que o ambiente do chat não roda:** a interface (React no navegador). O chat simula a WO numa cópia do repositório e roda o build na VM Linux dele; a conferência visual é sempre do dono. O Code também não sobe servidor de preview (encerrar por nome mata todo processo Node).
+- **O que o ambiente do chat não roda:** a interface (React no navegador). O chat roda o build e o `npm run medir:link` numa cópia do HEAD com os arquivos dele por cima, na VM Linux dele, antes de entregar (método C, DEC-044); a conferência visual é sempre do dono. O Code também não sobe servidor de preview (encerrar por nome mata todo processo Node).
 - **Comandos:**
   - `npm run dev` — servidor Vite em `localhost:5173`.
   - `npm run build` — build de produção em `dist/`.
@@ -69,7 +69,7 @@ projeto/
 │   └── analises/     — a análise que precede mudança não-trivial (nasce no primeiro uso)
 ├── logs/             — log do dia (AAAA-MM-DD.md)
 ├── scripts/          — instrumentos de medição: medir-link.mjs (npm run medir:link, DEC-043)
-├── .claude/          — settings.json + skills /apply-wo e /wrap
+├── .claude/          — settings.json + skills /apply-wo, /wrap e /sondar
 ├── CLAUDE.md         — guia raiz lido pelo Claude Code em todo turno
 ├── package.json      — React 18 + Vite 5 + Tailwind
 ├── vite.config.js    — base controlado por VITE_BASE_URL

@@ -53,6 +53,7 @@
 # >>> flatdrop-editor
 logs/*
 meta/workorders/*
+!meta/workorders/_TEMPLATE.md
 src/v1/*
 src/v2/*
 src/v3/*

@@ -13,6 +13,9 @@
 ### Removido
 - **`npm run deploy` e o pacote `gh-pages`** (DEC-043): o script quebrava no Windows (DEC-016), e o GitHub Pages já sai pelo workflow (DEC-037).
 
+### Documentação
+- Template-update do kit v1.172.0 e adoção do **método C** (DEC-044): o chat grava tudo o que entra no commit e a WO só vem quando se paga, na forma «conferência». Sem efeito no produto.
+
 ---
 
 ## [1.1.2] — 2026-12-03

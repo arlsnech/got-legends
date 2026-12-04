@@ -928,7 +928,7 @@ O `StatsPanel` passa a chamar `formatStatValue` e `isStatChanged` como o resto d
 ---
 
 ## DEC-034 — O chat deixa de entregar bloco de commit e arquivo-para-baixar
-**Data:** 2026-11-14 · **Status:** aceita · **Aplicada pela** `wo0029`
+**Data:** 2026-11-14 · **Status:** substituída por DEC-044 · **Aplicada pela** `wo0029`
 
 ### Contexto
 O template-update v1.138.0 trouxe uma seção que a comparação de arquivos não produz: **linhas revogadas** — texto que o kit apagou de propósito e que continua vivo nos projetos, invisível ao merge porque não é algo que falte, é algo que sobra. Duas delas estavam aqui, e as duas descreviam um projeto que este deixou de ser.
@@ -1127,3 +1127,30 @@ O «~530 caracteres» do link `#b=` (análise 261116, M2; comentário de `encode
 - O comentário de `encodeBuildLink` deixa de trazer número e aponta para o script.
 - A versão do Node da máquina do dono passa a sair no relatório da WO, porque o script a imprime.
 - DEC-016 emendada: o script que ela mantinha no `package.json` saiu.
+
+---
+
+## DEC-044 — Template-update do kit v1.172.0 e adoção do método C
+
+**Data:** 2026-12-04 · **Status:** aceita · **Aplicada pela** `wo0059`
+
+### Contexto
+O pacote v1.172.0 (nicho Desenvolvimento) chegou com o projeto em v1.155.0. Os 23 arquivos foram comparados linha a linha. Revogadas: 0 a varrer (os seis carimbos diziam v1.155.0, e a mais nova da tabela é da v1.106.0); modos sem sobra; perfil todo vazio, então vale o do projeto. A novidade de fundo é o **método C** (kit v1.168.0): no canal pasta com o Code, o chat grava tudo e a WO só vem quando se paga. As duas WOs anteriores já eram meio isso — doze arquivos gravados pelo chat e conferidos por hash na Ed. 0 da `wo0058`, mais âncoras para o resto, que o chat escrevia e simulava sobre o que ele mesmo tinha gravado. Decisões do dono `[relatado pelo dono, 2026-12-04]`: adota o método C; adota as seis novidades listadas; mantém o vivo no `LOG-TEMPLATE` e na «Última Sessão»; aprova o inventário da fusão do CEREBRO e das Instruções.
+
+### Decisão
+- **Método C.** O chat grava na pasta tudo o que entra no commit — código e documentos, STATUS, DECISIONS, CHANGELOG, IDEAS e log inclusive —, por troca exata, e roda o build e o `npm run medir:link` numa cópia do HEAD antes de entregar. Sem WO, o fecho traz um bloco de git (`git -C "<pasta>"`, um comando por linha). A WO só vem com um dos quatro motivos do CEREBRO («Desenvolvimento no Claude Code»), na forma «conferência»: o Code confere, gera o build, commita, empurra e relata, sem escrever em doc. **Substitui** a divisão de autoria da DEC-035 (arquivada) e a DEC-034: sem WO, o chat volta a entregar o bloco de commit.
+- **Alarme permanente**, numa linha do STATUS: um erro que chegue a um commit, ou duas WOs seguidas paradas por conteúdo, suspende o método — a seguinte vai na forma «edições» e o dono decide.
+- **CEREBRO e Instruções** fundidos partindo do pacote, com o transplante aprovado: cabeçalho e linhagem; «Técnicas específicas», com três itens ajustados ao método C e quatro novos (medir é simular, a renomeação spec→WO por conversa, as regras de WO deste projeto, o bloco de git com o caminho entre aspas); a regra da DEC-008 e as seis colisões, com a 5 reescrita para as skills novas; «Convenções»; «Ambiente»; a nota da DEC-007. Ficam no GUIA, sem voltar: o «como» da Análise e do Refino e o detalhe de duas regras de higiene. Instruções em 6.761 caracteres (teto 7.600).
+- **Skills** do pacote, com o que é deste repo por cima: na `apply-wo`, o portão do FIX-012, o `npm run build` e a WO versionada; na `wrap`, o `npm run build` com o roteiro de tela e a medição das Instruções sem o `\r`. **GUIA-DO-KIT** e molde de WO trocados inteiros pelos do pacote.
+- **Novidades:** `git pull` no `allow`; no `CLAUDE.md`, a WO de conferência, o vermelho pelo `AskUserQuestion` (dizia «menu numerado», contra a skill) e a auditoria `/doctor prompt-audit` depois de um update; `!meta/workorders/_TEMPLATE.md` no `.flatdropignore`.
+- **Fica o vivo:** o `LOG-TEMPLATE` (só a frase sobre quem cria o log mudou, pelo método) e o título «Última Sessão» do STATUS.
+
+### Alternativas consideradas
+- **Seguir na forma «edições» (DEC-034, DEC-035):** não falhou desde a `wo0050`, mas obrigava o chat a escrever âncoras e simular a aplicação do que ele mesmo já gravava.
+- **Método C só em parte** (o chat grava os docs, o Code segue editando código por âncora): duas formas de WO vivas ao mesmo tempo, e o alarme do kit perde a referência.
+
+### Consequências
+- Sem WO, cada ciclo termina com um bloco de git para o dono colar no CMD. O `push` esquecido fica parado sem aviso; quem pega é a conferência de volta do chat (`git status -sb` sem «ahead»).
+- O hash do commit entra no STATUS pelo turno seguinte, não pelo mesmo.
+- O merge fecha quando o dono recolar as Instruções no painel e confirmar; até lá, a pendência fica no STATUS.
+- A versão do Node da máquina do dono, v24.15.0 `[medido pelo Code, relatório 261204-0950]`, foi para o `SETUP.md`.

@@ -38,11 +38,12 @@ Quatro arquivos carregam tudo: `src/App.jsx` (UI inteira, o maior arquivo), `src
 - Codigo em camelCase ingles; comentarios em PT-BR; secoes marcadas com `// --- Nome ---`.
 - Commits em Conventional Commits (`feat(escopo): descricao`), mensagem **SEM acento**.
 - Toda string de UI existe em PT-BR e EN. Nunca acrescente string monolingue.
-- Edicoes nos meta/ sao **append-only** pelo Code (STATUS, DECISIONS); curadoria que reescreve vem do chat (arquivo inteiro OU WO).
+- **Metodo C (DEC-044):** o chat grava tudo o que entra no commit — codigo, STATUS, DECISIONS, CHANGELOG, IDEAS e log inclusive. Voce nao escreve em doc: confere, gera o build, commita, empurra e relata; o que mereceria virar doc vai no relatorio, para o chat registrar.
 - Antes de INSERIR uma entrada nova num doc (termo, item de backlog, armadilha), procure se ela ja existe no arquivo. A ancora diz onde entra, nao que nao haja duplicata.
 
 ## Work orders (`meta/workorders/`)
 - Nome: `AAMMDD-woNNNN-desc.md`. Aplicadas com `/apply-wo <arquivo>`.
+- WO de **conferencia** («**Forma:** conferencia», metodo C): o chat ja gravou tudo — voce confere (`git status --short`, `sha1sum`, `git diff --numstat`, o diff lido inteiro), roda o build, commita, empurra e relata, sem escrever em doc. A primeira linha dela diz por que ela se paga. As linhas abaixo valem para a forma «edicoes», com ancora.
 - Ache cada ancora EXATAMENTE; se nao achar, **PARE e reporte**. Nao mexa fora das edicoes nomeadas.
 - Se a WO trouxer portao de diagnostico, obedeca ao portao antes de editar. Hipotese nao e permissao para corrigir.
 - `git diff` antes do commit. A WO e versionada: entra no `git add` junto com o efeito dela.
@@ -64,13 +65,17 @@ O que fez, o que encontrou que foge do que a tarefa pedia, os arquivos tocados, 
 
 ## Push e relatório — nesta ordem, sempre
 - **Verde** (validação passou, ou WO só de doc com o `git diff` conferido) → `add`, `commit` e **`push`, sem perguntar.** Não peça permissão para o que já está decidido.
-- **Vermelho** (validação falhou, âncora não encontrada, `git diff` com arquivo fora do previsto) → **não commite e não empurre.** E **não pergunte em prosa** («posso dar push?») — pergunta escrita no meio do texto passa despercebida. Feche com um **menu numerado** de saídas reais, a recomendada em **1** — ex.: `1) corrigir <o quê> e revalidar (recomendado)  2) reverter as edições  3) commitar local, sem push  4) empurrar assim mesmo`.
+- **Vermelho** (validação falhou, âncora não encontrada, `git diff` com arquivo fora do previsto) → **não commite e não empurre.** E **não pergunte em prosa** («posso dar push?») — pergunta escrita no meio do texto passa despercebida. Feche com o **menu de opções pela ferramenta `AskUserQuestion`**, saídas reais, a recomendada em primeiro e marcada `(Recomendado)`; sem a ferramenta, caia no menu numerado em texto e diga que caiu — ex.: `1) corrigir <o quê> e revalidar (recomendado)  2) reverter as edições  3) commitar local, sem push  4) empurrar assim mesmo`.
 - **O relatório é o ÚLTIMO passo** — só depois de resolvido o push. Ele diz o que de fato aconteceu: empurrado (com o hash), não empurrado (com o motivo), ou aguardando a escolha do menu. **Relatório escrito antes da decisão conta metade da história** e vira mentira assim que o push sai; se a escolha chegar depois, **reescreva o relatório**, não deixe a versão velha valendo.
 
 ## Relatório em arquivo (sempre, sem pedir)
 - Ao fechar QUALQUER tarefa (`/apply-wo` ou `/wrap`), grave o MESMO relatório também em `../AAMMDD-HHMM-code-<slug>-<ato>-<alvo>.txt` — pasta-PAI do repo, fora do versionamento. **`<slug>`** = nome curto do projeto (a pasta-pai costuma ser compartilhada por vários repos). **`<ato>`** = vocabulário FECHADO: `apply` · `wrap` · `probe` · `explore` — nada fora desta lista. **`<alvo>`** = a WO (`wo0108`) quando houver uma; senão, duas ou três palavras com hífen sobre o que foi feito (`teto-narrative`). Exemplo: `260903-2011-code-kcm-apply-wo0108.txt`. O nome existe para responder «qual relatório trata do quê» sem abrir nenhum deles.
 - Exige `permissions.additionalDirectories` no `.claude/settings.json`. Se a escrita for negada, DIGA e siga — o relatório no chat continua sendo a entrega.
 - **Para desligar:** apague esta seção. O relatório no chat não muda.
+
+## Auditoria das instruções (depois de um update do kit)
+- Depois de fundir um pacote do KCM, ou de trocar de modelo, rode `/doctor prompt-audit .` (também `/checkup prompt-audit`; Claude Code 2.1.283 ou mais novo). Ele lê este `CLAUDE.md`, as regras, as skills e os comandos, aponta instrução velha, referência a arquivo ou comando que não existe e contradição, e **propõe** a edição sem aplicar: a proposta vira WO como qualquer outra.
+- Ele não lê o `meta/CEREBRO.md` nem o `meta/GUIA-DO-KIT.md`, que não são arquivos do Code: para esses, a rede continua sendo a varredura do merge.
 
 ## Config (modelo x esforco)
 - WO com diff exato ja validado -> **Sonnet**, esforco proporcional (mecanico = baixo/medio).

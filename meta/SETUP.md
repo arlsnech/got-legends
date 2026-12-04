@@ -7,7 +7,7 @@
 ---
 
 ## Pré-requisitos
-- **Node.js e npm.** A versão instalada na máquina do dono **não foi medida** — confira com `node -v`. O build usa Vite 5.4 e React 18.3 (`package.json`). O `npm run medir:link` precisa de `CompressionStream('deflate-raw')` no Node (o Node 22 da VM do chat tem); sem ele, sai com código 2 e diz a versão.
+- **Node.js e npm.** Na máquina do dono: Node v24.15.0 `[medido pelo Code em 2026-12-04, relatório da wo0058]` — confira com `node -v`. O build usa Vite 5.4 e React 18.3 (`package.json`). O `npm run medir:link` precisa de `CompressionStream('deflate-raw')` no Node (o Node 22 da VM do chat tem); sem ele, sai com código 2 e diz a versão.
 - **Git para Windows, com o Git Bash.** O Claude Code roda os comandos por ele.
 - **Acesso SSH ao GitHub pelo alias `github-gametools`**: o `origin` é `git@github-gametools:arlsnech/got-legends.git`. O alias mora no `~/.ssh/config` da máquina, fora do repositório.
 
