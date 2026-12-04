@@ -64,7 +64,8 @@
 
 - **`npm run dev`** — inicia servidor de desenvolvimento Vite em `localhost:5173`
 - **`npm run build`** — gera build de produção em `dist/`
-- **`npm run deploy`** — faz build e chama `gh-pages -d dist`. **Quebra neste ambiente** com `ENAMETOOLONG` (limite de linha de comando do Windows); está no `deny` do `.claude/settings.json`. O site é publicado pelo Netlify a partir do `dist/`. Ver DEC-016.
+- **`npm run deploy`** — **removido em 2026-12-04** (DEC-043). Fazia build e chamava `gh-pages -d dist`, e quebrava no Windows com `ENAMETOOLONG` (DEC-016). Publicar é dar push na `main` (DEC-037).
+- **`npm run medir:link`** — a linha de base do projeto (`scripts/medir-link.mjs`, DEC-043): tamanho do código do link `#b=` de N builds aleatórias por classe, com semente fixa, e a ida e volta de cada uma. Ver CONTEXT, «Build e validação».
 - **`GUIA_CORRECOES_FASE3.md`** — arquivo de guia com 4 correções pendentes + código completo da Fase 3
 - **`GUIA_COMPLETO_v4.md`** — guia da rodada v8, **removido do repositório em 2026-07-25** (DEC-025) por estar superado inteiro pelo `GUIA_CORRECOES_FASE3.md`. Recuperável pelo histórico do Git. As duas cópias soltas fora do repositório continuam no backlog para apagar.
 - **WO (work order)** — arquivo em `meta/workorders/` com o texto exato de uma alteração e a âncora onde ela entra. Diz **como aplicar**. O chat autora, o Claude Code posiciona. Nome: `AAMMDD-woNNNN-desc.md`. É artefato versionado; não se apaga depois de aplicada. Até a `wo0020` estes arquivos se chamavam **spec** e viviam em `meta/specs/`; os nomes antigos foram preservados de propósito (DEC-030).

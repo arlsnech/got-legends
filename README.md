@@ -37,6 +37,8 @@ got-legends/
 ├── netlify.toml · vercel.json · public/_redirects — rota única da SPA em cada host
 ├── .github/workflows/
 │   └── deploy-gh-pages.yml — publica o GitHub Pages a cada push na main
+├── scripts/
+│   └── medir-link.mjs    — tamanho do link de compartilhamento (npm run medir:link)
 ├── public/
 │   └── icons/            — SVGs de classe, equipamento e armas fantasma; PNGs das técnicas
 ├── meta/                 — documentos de contexto do projeto (estado, decisões, changelog)

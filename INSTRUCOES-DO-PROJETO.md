@@ -29,7 +29,7 @@ Princípios universais (definição completa no CEREBRO.md): analisa antes de ac
 - **IDs de domínio em `snake_case` PT-BR**, espelhando `src/data.js` (`ronin_breath`, `gw_kunai`). É a chave que liga `data.js` ↔ `logic.js` ↔ `icons.js`. **Não traduza para inglês.**
 - Código em camelCase inglês; comentários em PT-BR; seções marcadas com `// ─── Nome ───`.
 - **Toda string de UI existe em PT-BR e EN.** Nunca acrescente string monolíngue.
-- Build: `npm run build` antes de commitar código. `npm run deploy` só sob pedido explícito.
+- Build: `npm run build` antes de commitar código.
 - Mudança só em `meta/` não precisa de build; a rede é o `git diff`.
 - Estilo de código: legibilidade primeiro, performance só se medido. Sem linter: a régua é o código existente.
 - **Template do kit é sugestão**, e genérico não substitui vivo refinado. Colisões já julgadas estão na DEC-008: reporte sem ação e siga. Linha que o kit REVOGOU sai, mesmo de arquivo vivo.

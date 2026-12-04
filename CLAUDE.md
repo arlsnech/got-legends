@@ -15,7 +15,8 @@ Quatro arquivos carregam tudo: `src/App.jsx` (UI inteira, o maior arquivo), `src
 ## Build / validacao
 - Build: `npm run build` — rode antes de commitar mudanca de codigo.
 - Dev: `npm run dev` (localhost:5173) · Preview do build: `npm run preview`
-- Deploy: `npm run deploy` (GitHub Pages) — **so sob pedido explicito**; esta no `deny` (DEC-016).
+- Linha de base: `npm run medir:link` — tamanho do link `#b=` e ida e volta de N builds aleatorias; saida diferente de 0 e falha. Rode ao mexer na serializacao, no `deserializeBuild`/`dropUnknownIds` ou no `data.js` (DEC-043).
+- Publicar: nao ha comando; o push na `main` publica nos quatro hosts (DEC-037).
 - **Nao ha suite de testes.** A rede e o build + conferencia visual: ao terminar, diga o que abrir e olhar na tela (caso feliz, borda, regressao provavel).
 - Mudanca so em `meta/` NAO precisa de build; a rede e o `git diff`.
 - **Encerrar o dev server: por PORTA ou por PID, nunca por nome de imagem.** `taskkill /F /IM node.exe /T` mata TODO processo Node da maquina, nao so o Vite — ja aconteceu duas vezes aqui. Use `netstat -ano | findstr :5173` para achar o PID e `taskkill /PID <pid> /F`, ou simplesmente Ctrl+C no processo que voce mesmo subiu.

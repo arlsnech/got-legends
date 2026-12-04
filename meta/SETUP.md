@@ -7,7 +7,7 @@
 ---
 
 ## Pré-requisitos
-- **Node.js e npm.** A versão instalada na máquina do dono **não foi medida** — confira com `node -v`. O build usa Vite 5.4 e React 18.3 (`package.json`).
+- **Node.js e npm.** A versão instalada na máquina do dono **não foi medida** — confira com `node -v`. O build usa Vite 5.4 e React 18.3 (`package.json`). O `npm run medir:link` precisa de `CompressionStream('deflate-raw')` no Node (o Node 22 da VM do chat tem); sem ele, sai com código 2 e diz a versão.
 - **Git para Windows, com o Git Bash.** O Claude Code roda os comandos por ele.
 - **Acesso SSH ao GitHub pelo alias `github-gametools`**: o `origin` é `git@github-gametools:arlsnech/got-legends.git`. O alias mora no `~/.ssh/config` da máquina, fora do repositório.
 
@@ -26,7 +26,7 @@
 - Sem `.env` e sem segredo. A única variável é `VITE_BASE_URL`, que só o build do GitHub Pages usa.
 
 ## Já deu errado (e como saiu)
-- **`npm run deploy` quebra no Windows** — o pacote `gh-pages` falha nesta máquina → publicação pelo Netlify (DEC-016) e, desde 2026-11-16, o GitHub Pages pelo workflow (DEC-037).
+- **`npm run deploy` quebra no Windows** — o pacote `gh-pages` falha nesta máquina → publicação pelo Netlify (DEC-016) e, desde 2026-11-16, o GitHub Pages pelo workflow (DEC-037). O script e o pacote `gh-pages` saíram em 2026-12-04 (DEC-043).
 - **[2026-11-16] O Git Bash transforma `/got-legends/` num caminho do Windows** quando o valor começa com `/` → `MSYS_NO_PATHCONV=1` na frente do comando.
 - **[2026-11-17 / 2026-11-23] Arquivo em CRLF na árvore de trabalho** — a maior parte de `src/` e `meta/` está em CRLF (o `core.autocrlf` converte no checkout). A ferramenta Edit do Code não casa âncora nesses arquivos → o Code aplica as WOs por script, preservando o fim de linha. Fim de linha se mede com `git ls-files --eol <arquivo>`, nunca com contagem de `\r` no shell.
 - **`.git/index.lock` deixado pelo chat** — um `git status` comum grava o lock, e o chat não consegue apagá-lo → o chat roda Git só em leitura, com `GIT_OPTIONAL_LOCKS=0`. Se o lock aparecer, apague `.git/index.lock` à mão, com nenhum Git rodando.

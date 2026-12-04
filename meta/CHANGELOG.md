@@ -7,7 +7,11 @@
 
 ## [Não lançado]
 
-_Nada ainda._
+### Adicionado
+- **`npm run medir:link`** (DEC-043): mede o tamanho do link de compartilhamento de 200 builds aleatórias por classe, com semente fixa, e confere que cada uma volta igual pelo link. É a primeira linha de base reexecutável do projeto.
+
+### Removido
+- **`npm run deploy` e o pacote `gh-pages`** (DEC-043): o script quebrava no Windows (DEC-016), e o GitHub Pages já sai pelo workflow (DEC-037).
 
 ---
 

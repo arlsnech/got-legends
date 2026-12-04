@@ -84,7 +84,7 @@ Comece vazia e escreva quando doer duas vezes: técnica que você precisou expli
 > 1. **IDs de domínio em `snake_case` PT-BR** (`ronin_breath`, `gw_kunai`) × «nomes de variáveis em inglês». Vence o projeto: os IDs são a chave que liga `data.js` ↔ `logic.js` ↔ `icons.js`.
 > 2. **Conventional Commits sem acento** × «imperativo curto em PT-BR». Vence o projeto (DEC-010): o CMD do Windows corrompe acentos.
 > 3. **`.gitignore` de stack** (node_modules, dist, .env, `*.log`) × o template, que só cobre lixo de SO. Vence o projeto — o template é aditivo, nunca substituto.
-> 4. **`.claude/settings.json` com os `npm run` no `allow` e `npm run deploy` no `deny`** × o subconjunto genérico. Vence o projeto (DEC-016).
+> 4. **`.claude/settings.json` com os `npm run` do projeto no `allow`** × o subconjunto genérico. Vence o projeto (DEC-016; o `npm run deploy`, que ficava no `deny`, saiu na DEC-043).
 > 5. **Skills `/apply-wo` e `/wrap` na versão longa deste repo** (com build, push e a cláusula de curadoria) × as versões curtas do template. Vence o projeto.
 > 6. **Toda string de UI existe em PT-BR e EN** — o kit não cobre isso em lugar nenhum; não é colisão, é lacuna do template.
 >

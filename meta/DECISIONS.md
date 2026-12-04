@@ -410,7 +410,7 @@ O seletor saiu. O vínculo segue a classe ativa, sempre, e o campo `linkedClass`
 
 ## DEC-016 — Deploy pelo Netlify porque `npm run deploy` quebra no Windows
 
-**Data do registro:** 2026-07-23 · **Data da decisão:** desconhecida (anterior à adoção do KCM) · **Status:** aceita
+**Data do registro:** 2026-07-23 · **Data da decisão:** desconhecida (anterior à adoção do KCM) · **Status:** aceita — emendada por DEC-043
 
 > **Registro retroativo.** Fonte: `GOT_Build_-_Alex.md`, blocos 4 e 5 — o único trecho do arquivo que não é sobre o produto, e o mais operacional de todos.
 
@@ -1101,3 +1101,29 @@ A `/sondar` de 2026-11-27 achou o C3 e o C4: só o link passava por `dropUnknown
 - **Não conferido:** a restrição de classe do item (`by`) e o perk obrigatório (`REQUIRED_PERKS`) — a regra mora nos dois juntos (DEC-014, DEC-018) e pede conserto próprio.
 - A importação de `.json` limpa em silêncio, como na DEC-041: o modal lista, não abre. O salvo já fica limpo.
 - Medido na simulação `[medido pelo chat, Node]`: 1.200 builds de `randomBuild` passam sem nenhuma mudança e sem aviso; cada um dos onze casos montados à mão conta exatamente 1; o link do README abre com 0.
+
+---
+
+## DEC-043 — Linha de base do link de compartilhamento e saída do `npm run deploy`
+
+**Data:** 2026-12-04 · **Status:** aceita · **Aplicada pela** `wo0058`
+
+### Contexto
+O «~530 caracteres» do link `#b=` (análise 261116, M2; comentário de `encodeBuildLink`) não tinha comando que o reproduzisse: a `/sondar` de 2026-11-27 mediu 222 para a build vazia e não achou como chegar ao número (C6). O CONTEXT dizia que o projeto não tinha nenhuma linha de base reexecutável. À parte, o `npm run deploy` quebrava no Windows (DEC-016) e deixou de ser necessário com o workflow do GitHub Pages (DEC-037). O dono pediu as duas coisas numa WO só `[relatado pelo dono, 2026-12-04]`.
+
+### Decisão
+- **`scripts/medir-link.mjs`, rodado por `npm run medir:link`, é a linha de base do projeto.** Mede o código de `encodeBuildLink` de N builds de `randomBuild` por classe (padrão 200 e o nome «Minha Build de Teste», os mesmos da M2) e confere a ida e volta de cada uma por `decodeBuildLink`: mesma build, mesmo nome, nenhuma escolha esvaziada nem propriedade ajustada. Sai 0 se tudo bate, 1 se uma ida e volta falha, 2 com argumento inválido ou Node sem `CompressionStream('deflate-raw')`.
+- **Semente fixa:** o script troca o `Math.random` por um gerador com semente antes de sortear, então a mesma semente dá os mesmos números e a tabela se compara entre versões.
+- **Saem o `npm run deploy` e o pacote `gh-pages`**, que só ele usava (o workflow publica com `peaceiris/actions-gh-pages`). Sai também a linha dele no `deny` do `.claude/settings.json`; entra a do `medir:link` no `allow`.
+
+### Alternativas consideradas
+- **Medir uma vez e registrar o número**, sem script: fecharia o C6 hoje, mas o número envelheceria na próxima mudança do `data.js` ou da serialização, como o «~530» envelheceu.
+- **Sem semente** (o `Math.random` do Node): mais simples, mas duas rodadas dariam números diferentes, e uma diferença pequena não diria se veio do código ou do sorteio.
+- **Manter o `npm run deploy` no `package.json` e no `deny`:** inofensivo, mas é um comando que não funciona aqui e não faz falta; a linha do `deny` só existia por ele.
+
+### Consequências
+- Medido na simulação `[medido pelo chat, Node v22.23.5, semente 1, 200 por classe, nome «Minha Build de Teste»]`: mínimo 528, mediana 564, p90 580, máximo 597, média 564; build vazia de 240 a 244 por classe; ida e volta 800 de 800. O «~527» da M2 foi medido com o `zlib` do Node, não com o `CompressionStream`, e antes das DEC-041 e DEC-042; a diferença não foi investigada. Vale o número que o script imprime.
+- A ida e volta faz do script também a prova de que `randomBuild` só sorteia o que `deserializeBuild` aceita sem mexer — a conferência da DEC-042, agora reexecutável.
+- O comentário de `encodeBuildLink` deixa de trazer número e aponta para o script.
+- A versão do Node da máquina do dono passa a sair no relatório da WO, porque o script a imprime.
+- DEC-016 emendada: o script que ela mantinha no `package.json` saiu.

@@ -3,6 +3,7 @@
 > **Arquivo morto, congelado.** Lido sob demanda, nunca no ritual. Nada aqui descreve o presente.
 > Origem: `meta/STATUS.md` no commit anterior à `wo0031`, movido **sem edição** quando o STATUS foi reescrito só com o presente (DEC-035, curadoria do chat). Duas partes: as seções do topo como estavam, e as entradas de «Última Sessão» de 2026-07-22 a 2026-11-14. Os relatos usam o vocabulário da época — «sessão» incluído —, e assim ficam: relato datado é fato medido.
 > **Parte 3, acrescentada em 2026-12-01** (`wo0055`): as entradas de «Última Sessão» de 2026-11-15 a 2026-11-26, movidas sem edição do `meta/STATUS.md`. As Partes 1 e 2 seguem como estavam.
+> **Parte 4, acrescentada em 2026-12-04** (`wo0058`): as entradas de «Última Sessão» de 2026-11-26 a 2026-12-03 (`wo0048` a `wo0056`), movidas sem edição do `meta/STATUS.md`. As Partes 1 a 3 seguem como estavam.
 
 ---
 
@@ -559,3 +560,73 @@ Fatos que só existiam no chat, com a origem:
 Commit `9b8a42e`, empurrado. Os botões Texto e Imagem mostram ✗ quando a cópia ou a geração falha (antes ✓ falso); `btnSmall` e `btnNeutral` leem o tema por getters e os ▲▼ do `PropInput` espalham o estilo; README (endereço local, árvore, saves, link da build de exemplo) e CHANGELOG atualizados. Os 3 itens correspondentes saíram do backlog. Build 0 erros.
 
 **Pendente:** o dono conferir na tela — tema claro (▲▼, Exportar, Importar, Copiar link) e o ✗ do Texto com a área de transferência negada. O tema claro estava «não conferido na tela» no backlog e segue assim até essa conferência.
+
+---
+
+# Parte 4 — «Última Sessão», entradas de 2026-11-26 a 2026-12-03 (movidas em 2026-12-04)
+
+### 2026-11-26 — Chat: a 1.1.0 conferida na tela e a transferência de conversa (wo0048)
+
+Fatos que só existiam no chat, com a origem:
+- **Roteiro de tela da `wo0047`, itens 1–6: todos certos** — `[relatado pelo dono, 2026-11-26]`. No tema claro, «Exportar», «Importar» e «Copiar link» da gaveta e os −/+ das propriedades ficam claros, e voltam a escuros ao trocar o tema sem recarregar; «📋 Texto» mostra ✓ na cópia e ✗ na falha; o link do README abre «O Samurai Contra-Ataca» no site; a tag `v1.1.0` aparece no GitHub. **Fecha o «Pendente» da entrada acima.** Não testado: a falha da Imagem (difícil de provocar).
+- **Tag `v1.1.0` no remoto** também `[medido por instrumento]`: `git ls-remote --tags origin v1.1.0` no relatório da `wo0046` (objeto `d399f1e`, apontando para `3cfe99e`).
+- **Defeito do chat na `wo0047`:** o passo 3 da conferência saiu com o marcador `CHECKS` do gerador no lugar das contagens; o Code relatou e seguiu (o build e o `git diff --stat` cobriram). Regra em IDEAS, «🔧 Correções de processo».
+- **Backlog:** contagem do `DECISIONS.md` atualizada; entram as duas perguntas abertas desde o brief de 2026-11-16 (`Última Sessão` crescendo e `npm run deploy`).
+- **Transferência:** a conversa fecha aqui; a próxima abre pelo `261126-HANDOFF-BRIEF.md` da pasta-pai.
+
+**Pendente:** escolher a próxima frente (backlog). Nada pendente de aplicação.
+
+### 2026-11-27 — Chat: o DECISIONS dividido e a /sondar das entradas de dado (wo0049)
+
+- **`meta/DECISIONS.md` dividido** (curadoria do chat, critério por evento do CEREBRO): dez entradas foram movidas sem edição para `meta/DECISIONS-archive.md`, que diz o motivo de cada uma; o vivo passou de 1.293 para 1.052 linhas `[medido pelo chat, wc -l]`. Ficou acima do alarme de ~700 porque o resto está em vigor. **Fecha o item do backlog.**
+- **`/sondar` das quatro entradas de dado** rodada pelo dono no Code `[relatório 261127-1533, pasta-pai]`: o backlog troca o item da passada pelos candidatos C1–C6. O C7 (número velho de linhas no `CLAUDE.md` e no CONTEXT) foi resolvido nesta WO.
+
+**Pendente:** conferir o C1 numa janela anônima; decidir o C2 (descartar ou prender à faixa) e responder o C5.
+
+### 2026-11-27 — C1, C2 e C5 consertados na entrada; logo no GitHub Pages (wo0050, DEC-041)
+
+- **Teste do C1 pelo dono:** «abriu normal» `[relatado pelo dono, com duas capturas]`. Não refuta o C1: a gaveta não renderiza fechada (`if (!open) return null` no `SaveDrawer`), e o roteiro do chat não mandou abri-la — falha do roteiro. As capturas mostram a janela normal, não a anônima; o dono confirmou que não havia saves no `arlsnech.github.io` nesse navegador `[relatado pelo dono]`. Em 2026-11-28 o roteiro rodou no site ainda sem o conserto (a primeira tentativa de aplicar a `wo0050` foi recusada pelo `/apply-wo`) e reproduziu o C1 — tela branca ao abrir a gaveta — e o C2 — +100000000000% no dano `[capturas do dono]`.
+- **Decisões do dono** `[relatado pelo dono, 2026-11-27]`: C1 guarda cópia do ilegível e segue; C2 prende o valor à faixa (o que não é número fica vazio); C5 — o jogo não permite, o P2 repetido sai. Registradas na DEC-041.
+- **Achado das capturas:** o logo da aba da gaveta dava 404 no GitHub Pages — `LOGO_URL` era o único caminho de ícone sem o caminho-base da DEC-037.
+- `src/logic.js` (`clampPropValues`, chamado por `deserializeBuild`), `src/App.jsx` (`readSaves`, cópia em `gotlegends_v1_builds_backup`, avisos ao abrir) e `src/icons.js` (`LOGO_URL`).
+
+**Pendente:** conferência de tela pelo dono (backlog).
+
+### 2026-11-28 — Chat: a wo0050 conferida na tela (wo0051)
+
+- **Roteiro de tela 1–7 da `wo0050`: certo** — `[relatado pelo dono, 2026-11-28, com três capturas]`: o logo aparece na aba da gaveta e o 404 saiu do console; a gaveta abre vazia, sem tela branca; o link «Teste C2» abre com P1 = 12%, P2 vazio e o dano em +12%. **Fecha o «Pendente» da entrada acima.**
+- Antes disso, a primeira tentativa de aplicar a `wo0050` foi recusada (faltava o campo «Âncoras lidas em») e o roteiro rodou no site velho; detalhe e lição no `logs/2026-11-28.md`.
+- O `meta/STATUS.md` deixou de ter fim de linha misto: agora é todo CRLF (`git ls-files --eol`).
+
+**Pendente:** decidir se corta a 1.1.1 (backlog).
+
+### 2026-12-01 — Versão 1.1.1 (wo0052)
+
+O dono pediu o corte `[relatado pelo dono, 2026-12-01]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.1] — 2026-12-01` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.1; tag anotada `v1.1.1` no commit da versão. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog). Nada pendente de aplicação.
+
+### 2026-12-01 — C3/C4: toda porta limpa o que não existe ou não vale no lugar (wo0053, DEC-042)
+
+Frente escolhida pelo dono `[relatado pelo dono, 2026-12-01]`. `deserializeBuild` passa a chamar `dropUnknownIds`, então salvo, `.json`, código antigo e link limpam igual; `dropUnknownIds` passa a conferir também o tipo do item no slot, a propriedade em P1/P2, as duas vantagens, o tier da técnica e o Sopro do Ronin, e devolve o vínculo do amuleto à classe da build. O aviso ao abrir junta as escolhas esvaziadas e as propriedades ajustadas (`openNote`). **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** conferência de tela pelo dono (backlog).
+
+### 2026-12-01 — Chat: a wo0053 conferida na tela (wo0054)
+
+- **Roteiro de tela 1–5 da `wo0053`: certo** — `[relatado pelo dono, 2026-12-01]`: o link «Teste C3 link» abre com «4 escolhas desta build não valem mais e ficaram vazias» (e o equivalente em EN); o `.json` de teste importa limpo e sem nota; o salvo antigo montado no console abre com a nota; o link do README e o «Teste C2» sem regressão. **Fecha o «Pendente» da entrada acima.** O passo 4 trocou os salvos do github.io no navegador do dono, como o roteiro avisava.
+- O conteúdo dos seis arquivos do commit `60f93dc` é igual ao da simulação do chat, linha a linha, sem `\r` `[medido pelo chat, md5]`.
+
+**Pendente:** escolher a próxima frente (backlog), a partir de 2026-12-01.
+
+### 2026-12-01 — Chat: «Última Sessão» enxugada (wo0055)
+
+Frente escolhida pelo dono `[relatado pelo dono, 2026-12-01]`. As 17 entradas de 2026-11-15 a 2026-11-26 (`wo0030` a `wo0047`) foram movidas sem edição para `meta/STATUS-archive.md`, Parte 3; ficaram a última entrada da conversa anterior (`wo0048`) e as desta. Antes de mover, cada «Pendente» das movidas foi conferido: todos estão fechados por uma entrada seguinte ou registrados em DEC (o «saves muito antigos não conferidos» da `wo0036` está nas Consequências da DEC-038). Sai do backlog a pergunta «Última Sessão voltou a crescer»: a regra está no cabeçalho deste arquivo e no CEREBRO. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog), a partir do enxugamento de 2026-12-01.
+
+### 2026-12-03 — Versão 1.1.2 (wo0056)
+
+O dono pediu o corte `[relatado pelo dono, 2026-12-03]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.2] — 2026-12-03` aberto; `package.json` e lock em 1.1.2; tag anotada `v1.1.2` no commit da versão. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog), depois da 1.1.2.

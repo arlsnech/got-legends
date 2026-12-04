@@ -1285,8 +1285,8 @@ async function pipeBytes(bytes, stream) {
 
 /**
  * Codifica a build para o link: build e nome em JSON, deflate-raw nativo e
- * base64url, com prefixo de versão. Medido: ~530 caracteres, contra ~1.480 do
- * código Base64 antigo (análise 261116, M2).
+ * base64url, com prefixo de versão. O tamanho se mede com `npm run medir:link`
+ * (DEC-043); o código Base64 antigo dava ~1.480 (análise 261116, M2).
  * @param {Object} build
  * @param {string} name
  * @returns {Promise<string>}
