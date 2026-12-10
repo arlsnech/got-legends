@@ -64,14 +64,16 @@ _Nada ativo._ (Bug com sintoma observável entra aqui; quando resolvido e se foi
 
 ## ⏳ Pendente de Aplicação
 
-_Nada._
+- **`wo0060`** — conferência dos consertos da exportação e remoção de `src/v1`–`src/v4` (Claude Code).
+- **Roteiro de tela da `wo0060`** (dono), depois do push: está no `logs/2026-12-10.md`.
 
 ---
 
 ## 📋 Backlog (curto prazo — acionáveis no próximo turno)
 
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
-- A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) teve a primeira área feita: as quatro entradas de dado (`/sondar` de 2026-11-27). Sem achado: o prefixo `1.` não colide com o Base64 antigo, lixo no link sempre dá `bad_code` sem exceção, o link e o código do README abrem. Outras áreas, quando o dono pedir.
+- A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). Outras áreas, quando o dono pedir.
+- **Exportação — o que a `/sondar` de 2026-12-10 não mediu:** o tamanho do texto do Estatístico contra o teto de 2.000 caracteres do Discord (análise 261116, M2); a falha do botão Imagem nunca foi conferida na tela. Os candidatos C1–C10 viraram a `wo0060` (DEC-045).
 
 
 ---
@@ -106,3 +108,16 @@ Frente escolhida pelo dono `[relatado pelo dono, 2026-12-04]`. `scripts/medir-li
 - A pasta do pacote e o relatório da `wo0058` foram movidos para `notas-arquivadas\`. Primeiro ciclo no método C sem WO: este registro vai pelo bloco de git. **Fecha o «Pendente» da entrada acima.**
 
 **Pendente:** escolher a próxima frente (backlog). Nada pendente de aplicação.
+
+### 2026-12-10 — Chat: `/sondar` da exportação
+
+- O bloco de git do fecho do merge entrou: `75576aa` = `origin/main`, árvore limpa `[medido pelo chat]`. Primeiro ciclo do método C sem WO; o alarme segue em 0.
+- Frente escolhida pelo dono `[relatado pelo dono, 2026-12-10]`: `/sondar` da exportação de texto e imagem, rodada no Code `[relatório 261210-1113]`. Dez candidatos (C1–C10) foram para o backlog; o C1 o chat confirmou na fonte. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** o dono escolher quais candidatos da exportação viram conserto, e decidir o C7 e o C10.
+
+### 2026-12-10 — Chat: consertos da exportação (wo0060, DEC-045)
+
+Lote escolhido pelo dono `[relatado pelo dono, 2026-12-10]`: C1, C5, C6, C9, C4, C8 e os documentos C2/C3; C7 fica; C10 sai. O chat gravou o código e o registro, rodou o build numa cópia do HEAD (verde) e provou o C1 com o código de produção (0 de 152 antes, 152 de 152 depois). O C5 não monta o link no clique, como o chat tinha proposto: o Safari recusa (análise 261116); o link passa a valer só para a build que o produziu. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** a `wo0060` publicar e o roteiro de tela do dono.

@@ -548,7 +548,9 @@ Não é esquecimento. Na conversa do Alex o próprio autor abriu a porta — *"s
 
 ## DEC-022 — Os três modos de exportação e a regra do que cada um mostra
 
-**Data do registro:** 2026-07-24 · **Status:** aceita, em vigor no texto e válida para a imagem · **Fonte:** `GOT_Build_-_TOhno.md`, blocos 1, 5 e 16
+**Data do registro:** 2026-07-24 · **Status:** aceita — emendada por DEC-045 · **Fonte:** `GOT_Build_-_TOhno.md`, blocos 1, 5 e 16
+
+> **Emendada pela DEC-045 (2026-12-10):** três afirmações abaixo descrevem a exportação de antes e não valem mais — a recarga como acréscimo do Detalhado, o espelho exato entre imagem e texto e o código Base64 no fim do texto. A tabela do que cada nível mostra hoje está na DEC-045. A regra de HP e Determinação sempre presentes continua valendo.
 
 ### Os três modos
 São cumulativos, do mais enxuto ao mais completo — e **os três botões de imagem espelham exatamente os três de texto**, mesmo conteúdo, mesma regra:
@@ -1154,3 +1156,40 @@ O pacote v1.172.0 (nicho Desenvolvimento) chegou com o projeto em v1.155.0. Os 2
 - O hash do commit entra no STATUS pelo turno seguinte, não pelo mesmo.
 - O merge fecha quando o dono recolar as Instruções no painel e confirmar; até lá, a pendência fica no STATUS.
 - A versão do Node da máquina do dono, v24.15.0 `[medido pelo Code, relatório 261204-0950]`, foi para o `SETUP.md`.
+
+---
+
+## DEC-045 — Consertos da exportação a partir da `/sondar` de 2026-12-10
+
+**Data:** 2026-12-10 · **Status:** aceita · **Aplicada pela** `wo0060`
+
+### Contexto
+A `/sondar` da exportação de texto e imagem `[relatório 261210-1113]` devolveu dez candidatos; o chat confirmou o C1 na fonte. O dono escolheu o lote `[relatado pelo dono, 2026-12-10]`: C1, C5, C6, C9, C4, C8 e os documentos C2/C3; o C7 fica como está; o C10 sai.
+
+### Decisão
+- **C1 — o texto lê o amuleto efetivo.** `generateBuildText` passa a usar `getEffectiveCharm` no slot do amuleto, como a imagem (`slotItemForImage`) e a tela já faziam (armadilha 7). Medido na cópia do chat `[medido pelo chat, Node, código de produção empacotado com esbuild]`: dos 152 casos de propriedade P1 ou vantagem exclusiva de classe (8 amuletos com `classBinding`, 32 pares amuleto × classe), o nome aparecia no texto em 0 antes do conserto e em 152 depois.
+- **C5 — o link vale só para a build e o nome para os quais foi montado.** O App guarda o link junto da build e do nome que o produziram; o que não bate conta como «ainda não pronto». Com o link ligado e não pronto, o botão Texto mostra ✗ e não copia nada, como o «Copiar link» da gaveta. **O link continua sendo montado quando a build muda, e não no clique:** o Safari recusa gravar na área de transferência depois de esperar uma promessa (análise 261116, Riscos). A proposta do chat de montar no clique foi descartada por isso, ao ler o comentário do `useEffect`.
+- **C6 — `copyToClipboard`.** Sem `navigator.clipboard` (página fora de contexto seguro), a cópia vira rejeição e mostra ✗, nos dois pontos que copiam (Texto e «Copiar link»).
+- **C9 — nome do PNG** sem acento (decomposição Unicode), sem espaço nas pontas, com `_` único entre palavras, e `build` quando o nome está em branco: «Lâmina Fúria» → `lamina_furia-stats.png`.
+- **C4 — tamanhos de fonte no `IMG_FS`:** chaves `ultName` (13, antes `IMG_FS.stat + 1`) e `sign` (9, a assinatura do rodapé); o padrão do `keycap` passa a `IMG_FS.ultInfo`. **C8:** sai o JSDoc antigo duplicado do `makePainter`.
+- **C7 — os rótulos da imagem continuam diferentes dos do texto, de propósito** («Habilidade» × «Habilidade de Classe», o `★` com dois espaços, «×2 dano»): a imagem tem pouco espaço por cartão, e o texto não.
+- **C10 — saem do Git `src/v1` a `src/v4`** (8 arquivos, versões antigas do App que ninguém importa). Ficam no histórico; o que interessava deles está no HISTORY e no DECISIONS, como o `.flatdropignore` já dizia.
+- **C2/C3 — os documentos seguem o código.** O que cada nível mostra hoje:
+
+| Campo | Texto | Imagem |
+|---|---|---|
+| Recarga da habilidade e das Armas Fantasma | nos três níveis | nos três níveis (selo) |
+| Descrições | Detalhado e Estatístico | Detalhado e Estatístico |
+| Supremo, HP e Determinação | só no Estatístico (bloco de estatísticas) | nos três níveis (cabeçalho) |
+| Contador de Magistrais | — | nos três níveis (cabeçalho) |
+| Tabela de estatísticas | só no Estatístico | só no Estatístico |
+| Link de compartilhamento | opcional, no fim (DEC-038) | — |
+
+### Alternativas consideradas
+- **C5 montando o link no clique:** fecharia o vazio e o atrasado de uma vez, mas quebra a cópia no Safari.
+- **C5 copiando o texto sem o link, com aviso:** o usuário pediu o link; texto sem ele com qualquer sinal que não seja ✗ repete o ✓ falso.
+- **C7 com um mapa único de rótulos:** consistência à custa de cartões apertados na imagem.
+
+### Consequências
+- O ✗ do botão Texto passa a ter duas causas: a área de transferência falhou, ou o link pedido ainda não está pronto. A espera é de milissegundos; tentar de novo resolve.
+- As quatro linhas `src/v*` do `.flatdropignore` ficam sem alvo. Estão dentro do bloco gerado pelo editor do FlatDrop, que não é do chat: ficam até a ferramenta regravar o bloco, sem efeito.

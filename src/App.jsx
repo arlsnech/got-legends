@@ -1980,7 +1980,7 @@ function SaveDrawer({ open, onClose, build, lang, buildName, setBuildName, saves
       return
     }
     setShareCode(shareLink)
-    navigator.clipboard.writeText(shareLink)
+    copyToClipboard(shareLink)
       .then(() => showFlash(lang === 'en' ? '✓ Link copied!' : '✓ Link copiado!'))
       .catch(() => showFlash(lang === 'en' ? '✗ Not copied — the link is in the field' : '✗ Não copiou — o link está no campo'))
   }
@@ -2325,7 +2325,12 @@ function generateBuildText({ build, stats, lang, buildName, mode, includeShareCo
     const slotState = build.gear[slotName]
     if (!slotState?.itemId) continue
 
-    const item = getItem(slotState.itemId)
+    // Amuleto com classBinding: as props e vantagens de classe só existem no item
+    // EFETIVO (armadilha 7). O item cru fazia a linha sumir do texto em silêncio,
+    // enquanto a imagem e a tela a mostravam (C1 da /sondar de 2026-12-10).
+    const item = slotName === 'charm'
+      ? getEffectiveCharm(slotState.itemId, slotState.linkedClass)
+      : getItem(slotState.itemId)
     if (!item) continue
 
     const itemName = L ? (item.nEN || item.nPT) : item.nPT
@@ -2472,6 +2477,8 @@ const IMG_FS = {
   xp:      11,  // texto de sabor do Magistral
   stat:    12,  // linha da tabela de estatísticas
   vital:    9,  // rótulos HP / DET
+  ultName: 13,  // nome do supremo na banda de estatísticas
+  sign:     9,  // assinatura no rodapé
 }
 
 // SINAIS VITAIS — a barra de HP e os círculos de Determinação espelham a
@@ -2621,15 +2628,6 @@ async function loadBuildIcons(build) {
  *
  * Com `draw = false` nada é pintado, mas as alturas devolvidas são idênticas —
  * é o que permite calcular a altura final antes de criar o canvas definitivo.
- *
- * @param {CanvasRenderingContext2D} ctx
- * @param {boolean} draw
- */
-/**
- * Pintor: a mesma interface serve para medir e para desenhar.
- *
- * Com `draw = false` nada é pintado, mas as alturas devolvidas são idênticas —
- * é o que permite calcular a altura final antes de criar o canvas definitivo.
  * A opção `dry` de `text` permite medir uma linha durante a passada de desenho,
  * sem duplicar a lógica de quebra: medir e desenhar continuam sendo o MESMO
  * caminho de código, que é o que impede os dois de divergirem.
@@ -2745,7 +2743,7 @@ function makePainter(ctx, draw) {
      * texto nas descrições de `data.js`.
      * @returns {number} largura ocupada
      */
-    keycap(txt, x, y, { fs = 11, color, border }) {
+    keycap(txt, x, y, { fs = IMG_FS.ultInfo, color, border }) {
       ctx.font = `700 ${fs}px ${IMG_FONT}`
       const padX = 7
       const w = ctx.measureText(String(txt)).width + padX * 2
@@ -3295,7 +3293,7 @@ function paintBuildImage(ctx, draw, { build, stats, lang, buildName, mode, icons
     if (ultLine) {
       const uName = L ? (stats.ultimate.nEN || stats.ultimate.nPT) : stats.ultimate.nPT
       pen.text(`${L ? 'Ultimate' : 'Supremo'}: ${uName}`, IMG_PAD + IMG_CARD_PAD, cy + 12,
-        { font: `700 ${IMG_FS.stat + 1}px ${IMG_FONT}`, color: C.cls, lineH: 0 })
+        { font: `700 ${IMG_FS.ultName}px ${IMG_FONT}`, color: C.cls, lineH: 0 })
       pen.text(ultLine, IMG_PAD + IMG_CARD_PAD, cy + 28,
         { font: `400 ${IMG_FS.stat}px ${IMG_FONT}`, color: C.muted, lineH: 0 })
       cy += ultH
@@ -3360,7 +3358,7 @@ async function generateBuildImage({ build, stats, lang, buildName, mode }) {
   // Assinatura: desenhada por último, na altura já conhecida (D6)
   ctx.save()
   ctx.textAlign = 'center'
-  ctx.font      = `400 9px ${IMG_FONT}`
+  ctx.font      = `400 ${IMG_FS.sign}px ${IMG_FONT}`
   ctx.fillStyle = T.dim
   ctx.fillText('GoT Legends Build Planner • arlsnech', IMG_W / 2, totalH - 11)
   ctx.restore()
@@ -3368,7 +3366,12 @@ async function generateBuildImage({ build, stats, lang, buildName, mode }) {
   // Download via blob — evita a string base64 gigante do toDataURL (D5).
   // A exportação é o único ponto que lança se o canvas estiver contaminado,
   // então é aqui que o try/catch precisa estar, e não no drawImage (D7).
-  const safeName = (buildName || 'build').replace(/[^a-z0-9_-]/gi, '_').toLowerCase()
+  // Nome do arquivo: sem acento («Lâmina» vira «lamina», não «l_mina»), sem
+  // espaço nas pontas, e «build» quando o nome está em branco (C9).
+  const safeName = (buildName || '').trim()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9_-]+/gi, '_').replace(/^_+|_+$/g, '')
+    .toLowerCase() || 'build'
   await new Promise((resolve, reject) => {
     try {
       canvas.toBlob(blob => {
@@ -3386,6 +3389,19 @@ async function generateBuildImage({ build, stats, lang, buildName, mode }) {
     }
   })
 }
+/**
+ * Grava um texto na área de transferência e devolve a promessa. Sem a API
+ * (página fora de contexto seguro, como o Vite aberto pela rede local),
+ * `navigator.clipboard` é undefined e a chamada direta lançava ANTES do
+ * `.catch`: nada de ✗, só um erro no console (C6). Aqui a falta vira rejeição.
+ * @param {string} text
+ * @returns {Promise<void>}
+ */
+function copyToClipboard(text) {
+  if (!navigator.clipboard?.writeText) return Promise.reject(new Error('área de transferência indisponível'))
+  return navigator.clipboard.writeText(text)
+}
+
 // ─── ExportPanel — botões de copiar texto e gerar imagem ─────
 function ExportPanel({ build, stats, lang, buildName, includeShareCode, shareLink }) {
   const [feedback, setFeedback] = useState(null)
@@ -3404,8 +3420,12 @@ function ExportPanel({ build, stats, lang, buildName, includeShareCode, shareLin
   const flash = (key) => { setFeedback(key); setTimeout(() => setFeedback(null), 1500) }
 
   const handleCopyText = () => {
+    // Link pedido e ainda não pronto para ESTA build (compressão em curso, ou
+    // falhou): ✗ e nada copiado, como o «Copiar link» da gaveta. Copiar sem o
+    // link, ou com o da build anterior, mostrando ✓ era o mesmo ✓ falso (C5).
+    if (includeShareCode && !shareLink) { flash('txt-err'); return }
     const text = generateBuildText({ build, stats, lang, buildName, mode, includeShareCode, shareLink })
-    navigator.clipboard.writeText(text)
+    copyToClipboard(text)
       .then(() => flash('txt'))
       // Falha da área de transferência (permissão negada, aba sem foco) mostra ✗: com ✓
       // aqui, quem colava levava o texto ANTERIOR sem saber (backlog de 2026-11-16).
@@ -3811,8 +3831,12 @@ export default function App() {
   // dele é atualizar; por cima de outro nome, pergunta (DEC-040)
   const openedNameRef = useRef(null)
   const [nameConflict, setNameConflict] = useState(null)   // { name, alt } ou null
-  // Link de compartilhamento da build aberta (Fatia 2): montado quando ela muda
-  const [shareLink, setShareLink] = useState('')
+  // Link de compartilhamento da build aberta (Fatia 2): montado quando ela muda.
+  // Guarda para QUAL build e nome foi montado: enquanto a compressão não termina,
+  // a build já mudou e o link guardado é o da anterior — só vale o que bate com
+  // a build e o nome atuais; o resto conta como «ainda não pronto» (C5).
+  const [shareLinkFor, setShareLinkFor] = useState({ url: '', build: null, name: '' })
+  const shareLink = shareLinkFor.build === build && shareLinkFor.name === buildName ? shareLinkFor.url : ''
   const openFromLinkRef = useRef()
 
   // ── Aplica tema ANTES de qualquer render (síncrono, single-thread)
@@ -4013,8 +4037,8 @@ export default function App() {
   useEffect(() => {
     let alive = true
     encodeBuildLink(build, buildName)
-      .then(code => { if (alive) setShareLink(`${window.location.origin}${window.location.pathname}#b=${code}`) })
-      .catch(() => { if (alive) setShareLink('') })
+      .then(code => { if (alive) setShareLinkFor({ url: `${window.location.origin}${window.location.pathname}#b=${code}`, build, name: buildName }) })
+      .catch(() => { if (alive) setShareLinkFor({ url: '', build, name: buildName }) })
     return () => { alive = false }
   }, [build, buildName])
 

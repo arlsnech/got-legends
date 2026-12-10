@@ -156,7 +156,7 @@ Dois tipos de ícones com lógica diferente:
 
 6. **`stat.formatted` não existe** — o objeto retornado por `getStatGroups` tem `value` e `unit`, mas não `formatted`. Formatar manualmente com a função `fmtStatTxt`.
 
-7. **Amuletos magistrais com `classBinding: true`** — as props e perks de classe são injetados em runtime por `resolveCharmClassBinding`. Nunca leia as props do item direto do `GEAR` — sempre use `getEffectiveCharm(itemId, linkedClass)`.
+7. **Amuletos magistrais com `classBinding: true`** — as props e perks de classe são injetados em runtime por `resolveCharmClassBinding`. Nunca leia as props do item direto do `GEAR` — sempre use `getEffectiveCharm(itemId, linkedClass)`. O texto exportado caiu nela até 2026-12-10 (C1, DEC-045): a propriedade exclusiva sumia do texto e aparecia na imagem.
 
 8. **Técnica Magistral não tem flag própria** — é identificada por `tech.fx.some(fx => fx.s === 'legSlots')`, em `countLegBonus`, `checkLegendaryLimit` e `changeClass`. E ela existe **só nos tiers I e III**, nas quatro classes: é dessa simetria que `changeClass` depende para propagar a técnica ao trocar de classe. Acrescentar uma técnica `legSlots` num tier que só uma classe tenha quebra a troca de classe **em silêncio** — sem erro, apenas com um build acima do limite. Ver DEC-013.
 

@@ -12,6 +12,13 @@
 
 ### Removido
 - **`npm run deploy` e o pacote `gh-pages`** (DEC-043): o script quebrava no Windows (DEC-016), e o GitHub Pages já sai pelo workflow (DEC-037).
+- `src/v1` a `src/v4`: versões antigas do App, que ninguém importava (DEC-045). Ficam no histórico do Git.
+
+### Corrigido
+- **O texto exportado mostra a propriedade e a vantagem de classe dos amuletos Magistrais vinculados** (DEC-045). Antes elas sumiam do texto em silêncio, enquanto a imagem e a tela as mostravam.
+- **Com o link ligado, o botão Texto não copia mais sem o link nem com o link da build anterior:** se o link desta build ainda não está pronto, mostra ✗ (DEC-045).
+- **Sem área de transferência disponível, os botões Texto e «Copiar link» mostram ✗** em vez de falhar sem aviso (DEC-045).
+- **O nome do PNG mantém as letras acentuadas sem o acento** («Lâmina» vira `lamina`, não `l_mina`), e um nome em branco vira `build` (DEC-045).
 
 ### Documentação
 - Template-update do kit v1.172.0 e adoção do **método C** (DEC-044): o chat grava tudo o que entra no commit e a WO só vem quando se paga, na forma «conferência». Sem efeito no produto.

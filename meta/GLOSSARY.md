@@ -40,7 +40,7 @@
 - **`THEME_DARK` / `THEME_LIGHT`** — objetos imutáveis com as paletas. Nunca modificados; só copiados para `T`.
 - **`iconFilter` / `iconFilterDim`** — propriedades de `T` com os filtros CSS corretos para ícones SVG no tema ativo. `iconFilter` = 100% visível; `iconFilterDim` = 45% opacidade.
 - **`computeStats(build)`** — função principal de `logic.js` que calcula todas as estatísticas da build. Retorna o objeto `stats`.
-- **`generateBuildText({ build, stats, lang, buildName, mode, includeShareCode })`** — monta o texto de exportação em um dos três modos (`build`, `detailed`, `stats`). Vive no `App.jsx`. HP e Determinação sempre entram no bloco de estatísticas; o resto só se modificado. Ver DEC-022.
+- **`generateBuildText({ build, stats, lang, buildName, mode, includeShareCode, shareLink })`** — monta o texto de exportação em um dos três modos (`build`, `detailed`, `stats`). Vive no `App.jsx`. HP e Determinação sempre entram no bloco de estatísticas; o resto só se modificado. O link vem pronto em `shareLink` e só entra com `includeShareCode`. Ver DEC-022 e DEC-045.
 - **`generateBuildImage({ build, stats, lang, buildName, mode })`** — contrapartida em imagem dos três modos de exportação. Canvas puro, sem dependência externa (DEC-021), renderizado em 2x. Assíncrona: espera os ícones. Ver DEC-026.
 - **`paintBuildImage(ctx, draw, args)`** — o layout da imagem, percorrido **duas vezes**: com `draw = false` mede, com `draw = true` desenha. É o que permite a altura exata. Quem mexer no layout mexe nos dois — é o mesmo código, de propósito.
 - **Banda** — faixa de largura total da imagem gerada (cabeçalho, vantagens, equipamentos, estatísticas). Cada uma distribui seus cartões numa grade própria e independe da altura das outras. Ver DEC-027.
