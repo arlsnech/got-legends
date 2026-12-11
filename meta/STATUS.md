@@ -64,8 +64,7 @@ _Nada ativo._ (Bug com sintoma observável entra aqui; quando resolvido e se foi
 
 ## ⏳ Pendente de Aplicação
 
-- **`wo0060`** — conferência dos consertos da exportação e remoção de `src/v1`–`src/v4` (Claude Code).
-- **Roteiro de tela da `wo0060`** (dono), depois do push: está no `logs/2026-12-10.md`.
+_Nada._
 
 ---
 
@@ -121,3 +120,11 @@ Frente escolhida pelo dono `[relatado pelo dono, 2026-12-04]`. `scripts/medir-li
 Lote escolhido pelo dono `[relatado pelo dono, 2026-12-10]`: C1, C5, C6, C9, C4, C8 e os documentos C2/C3; C7 fica; C10 sai. O chat gravou o código e o registro, rodou o build numa cópia do HEAD (verde) e provou o C1 com o código de produção (0 de 152 antes, 152 de 152 depois). O C5 não monta o link no clique, como o chat tinha proposto: o Safari recusa (análise 261116); o link passa a valer só para a build que o produziu. **Fecha o «Pendente» da entrada acima.**
 
 **Pendente:** a `wo0060` publicar e o roteiro de tela do dono.
+
+### 2026-12-10 — Chat: a wo0060 publicada e conferida na tela
+
+- **`wo0060` aplicada** `[medido pelo Code, relatórios 261210-1147 e 261210-1150]`: commit `9aa5650`, empurrado; 16 arquivos (os 7 do inventário, a WO e as 8 remoções de `src/v1`–`src/v4`), hashes e numstat iguais ao inventário, diff lido inteiro, build verde com o mesmo artefato da cópia do chat (`index-Cadgap0p.js`, 316.18 kB). A primeira sessão parou no passo 5 pelo limite de uso do Code, sem commit; a segunda retomou. Parada por limite, não por conteúdo: o alarme do método C segue em 0.
+- **Roteiro de tela 1–6: certo** `[relatado pelo dono, 2026-12-10]`. **Fecha o «Pendente» da entrada acima.**
+- **Achados do Code:** a `main` não tem upstream configurado, e o `git pull --ff-only` do molde de WO falha (o bloco de git deste turno configura); os relatórios saíram com três slugs, e o `CLAUDE.md` passa a fixar `got`.
+
+**Pendente:** decidir se corta a 1.1.3 (o `[Não lançado]` tem os consertos da exportação, o `medir:link` e as saídas do `deploy` e de `src/v1`–`v4`).
