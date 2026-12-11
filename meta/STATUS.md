@@ -11,7 +11,7 @@
 
 ## Versão Atual
 
-**[1.1.2]** — 2026-12-03 — toda porta de entrada limpa o que não existe ou não vale no lugar (`wo0053`, DEC-042), conferido na tela pelo dono; tag Git `v1.1.2` na `main`. Antes: **[1.1.1]** (2026-12-01), consertos da entrada de builds e da tela (`wo0047`, `wo0050`, DEC-041); **[1.1.0]** (2026-11-26), entrada e saída de builds (DEC-038, DEC-040).
+**[1.1.3]** — 2026-12-11 — consertos da exportação conferidos na tela pelo dono (`wo0060`, DEC-045), a linha de base `npm run medir:link` (DEC-043) e a saída do `npm run deploy` e de `src/v1`–`v4`; tag Git `v1.1.3` na `main`. Antes: **[1.1.2]** (2026-12-03), toda porta de entrada limpa o que não existe ou não vale no lugar (`wo0053`, DEC-042); **[1.1.1]** (2026-12-01), consertos da entrada de builds e da tela (`wo0047`, `wo0050`, DEC-041); **[1.1.0]** (2026-11-26), entrada e saída de builds (DEC-038, DEC-040).
 
 ---
 
@@ -128,3 +128,10 @@ Lote escolhido pelo dono `[relatado pelo dono, 2026-12-10]`: C1, C5, C6, C9, C4,
 - **Achados do Code:** a `main` não tem upstream configurado, e o `git pull --ff-only` do molde de WO falha (o bloco de git deste turno configura); os relatórios saíram com três slugs, e o `CLAUDE.md` passa a fixar `got`.
 
 **Pendente:** decidir se corta a 1.1.3 (o `[Não lançado]` tem os consertos da exportação, o `medir:link` e as saídas do `deploy` e de `src/v1`–`v4`).
+
+### 2026-12-11 — Versão 1.1.3
+
+- O bloco de git anterior entrou: `1672ed3` = `origin/main`, e a `main` passou a acompanhar `origin/main` `[medido pelo chat]`.
+- O dono pediu o corte `[relatado pelo dono, 2026-12-11]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.3] — 2026-12-11` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.3; tag anotada `v1.1.3` no commit da versão, pelo bloco de git. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog).

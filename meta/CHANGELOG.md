@@ -7,6 +7,14 @@
 
 ## [Não lançado]
 
+_Nada ainda._
+
+---
+
+## [1.1.3] — 2026-12-11
+
+> Consertos da exportação, todos conferidos na tela pelo dono: o texto mostra a propriedade e a vantagem de classe dos amuletos vinculados, o link no texto é sempre o da build atual, a cópia sem área de transferência mostra ✗ e o nome do PNG perde só o acento (`wo0060`, DEC-045). Também a primeira linha de base reexecutável, `npm run medir:link` (DEC-043), e a saída do `npm run deploy` e das versões antigas em `src/v1`–`v4`. Tag Git `v1.1.3` no commit desta versão, na `main`.
+
 ### Adicionado
 - **`npm run medir:link`** (DEC-043): mede o tamanho do link de compartilhamento de 200 builds aleatórias por classe, com semente fixa, e confere que cada uma volta igual pelo link. É a primeira linha de base reexecutável do projeto.
 
