@@ -1402,6 +1402,47 @@ export async function decodeBuildLink(text) {
   return res;
 }
 
+// ─── TEXTO EM PARTES (DEC-046) ────────────────────────────────
+// Uma mensagem do Discord aceita 2.000 caracteres; acima disso ela vira anexo
+// (análise 261211). O texto exportado não muda: quando passa do teto, ele é
+// oferecido em partes, uma por clique.
+
+/** Teto de uma mensagem do Discord sem Nitro, em caracteres. */
+export const MESSAGE_MAX = 2000;
+
+/**
+ * Corta um texto em partes de até `max` caracteres. Corta na última quebra de
+ * linha que cabe; uma linha sozinha maior que o teto é cortada no último espaço
+ * e, sem espaço, no próprio teto (sem partir um emoji ao meio). As quebras de
+ * linha do ponto de corte somem das pontas das partes; a indentação das linhas
+ * fica. Texto que cabe volta numa parte só, intacto.
+ * @param {string} text
+ * @param {number} [max=MESSAGE_MAX]  em unidades do `length` do JavaScript
+ * @returns {string[]}
+ */
+export function splitForMessage(text, max = MESSAGE_MAX) {
+  const s = text ?? '';
+  if (s.length <= max) return [s];
+  const parts = [];
+  let rest = s;
+  while (rest.length > max) {
+    let cut = rest.lastIndexOf('\n', max);
+    let skip = 1;                                   // descarta o separador do corte
+    if (cut <= 0) cut = rest.lastIndexOf(' ', max);
+    if (cut <= 0) {
+      cut = max;
+      skip = 0;
+      const c = rest.charCodeAt(cut - 1);
+      if (c >= 0xD800 && c <= 0xDBFF) cut--;        // não separa um par substituto
+    }
+    const part = rest.slice(0, cut).replace(/\n+$/, '');
+    if (part) parts.push(part);
+    rest = rest.slice(cut + skip).replace(/^\n+/, '');
+  }
+  if (rest) parts.push(rest);
+  return parts;
+}
+
 // ─── INFORMAÇÕES DE DISPLAY ───────────────────────────────────
 
 /**

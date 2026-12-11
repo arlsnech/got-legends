@@ -15,6 +15,7 @@ import {
   propValueFromDisplay, formatCd,
   encodeBuildLink, decodeBuildLink, serializeBuild, deserializeBuild,
   changeClass, randomBuild,
+  splitForMessage, MESSAGE_MAX,
   LABELS_PT, LABELS_EN,
 } from './logic.js'
 
@@ -3419,17 +3420,37 @@ function ExportPanel({ build, stats, lang, buildName, includeShareCode, shareLin
 
   const flash = (key) => { setFeedback(key); setTimeout(() => setFeedback(null), 1500) }
 
+  // O texto do nível selecionado, pronto antes do clique: a contagem e as
+  // partes saem dele, e a cópia acontece no próprio clique (Safari, DEC-045).
+  const text = useMemo(
+    () => generateBuildText({ build, stats, lang, buildName, mode, includeShareCode, shareLink }),
+    [build, stats, lang, buildName, mode, includeShareCode, shareLink])
+
+  // Acima de uma mensagem do Discord, o texto é oferecido em partes, uma por
+  // clique (DEC-046). `nextPart` é a próxima a copiar e volta a 0 quando o
+  // texto muda — uma parte velha colada depois de outra nova não faz sentido.
+  const parts = useMemo(() => splitForMessage(text), [text])
+  const [nextPart, setNextPart] = useState(0)
+  useEffect(() => { setNextPart(0) }, [text])
+
   const handleCopyText = () => {
     // Link pedido e ainda não pronto para ESTA build (compressão em curso, ou
     // falhou): ✗ e nada copiado, como o «Copiar link» da gaveta. Copiar sem o
     // link, ou com o da build anterior, mostrando ✓ era o mesmo ✓ falso (C5).
     if (includeShareCode && !shareLink) { flash('txt-err'); return }
-    const text = generateBuildText({ build, stats, lang, buildName, mode, includeShareCode, shareLink })
     copyToClipboard(text)
       .then(() => flash('txt'))
       // Falha da área de transferência (permissão negada, aba sem foco) mostra ✗: com ✓
       // aqui, quem colava levava o texto ANTERIOR sem saber (backlog de 2026-11-16).
       .catch(() => flash('txt-err'))
+  }
+
+  const handleCopyPart = () => {
+    if (includeShareCode && !shareLink) { flash('part-err'); return }
+    const i = nextPart
+    copyToClipboard(parts[i])
+      .then(() => { flash('part'); setNextPart((i + 1) % parts.length) })
+      .catch(() => flash('part-err'))
   }
 
   const handleGenImage = () => {
@@ -3543,7 +3564,8 @@ function ExportPanel({ build, stats, lang, buildName, includeShareCode, shareLin
         </div>
       </div>
 
-      {/* ── Gerar ── */}
+      {/* ── Gerar: botões + contagem do texto ── */}
+      <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, paddingTop: 1 }}>
         <span style={groupLabel}>{L ? 'Generate' : 'Gerar'}</span>
 
@@ -3562,6 +3584,35 @@ function ExportPanel({ build, stats, lang, buildName, includeShareCode, shareLin
             {feedback === 'txt' ? '✓' : feedback === 'txt-err' ? '✗' : `📋 ${L ? 'Text' : 'Texto'}`}
           </button>
         </Tooltip>
+
+        {/* Só aparece quando o texto passa de uma mensagem do Discord (DEC-046).
+            Fica por último: aparecer ou sumir não empurra os outros botões. */}
+        {parts.length > 1 && (
+          <Tooltip text={L
+            ? `Longer than one Discord message (${MESSAGE_MAX.toLocaleString('en-US')} characters): copies one part per click, in order`
+            : `Passa de uma mensagem do Discord (${MESSAGE_MAX.toLocaleString('pt-BR')} caracteres): copia uma parte por clique, na ordem`}>
+            <button onClick={handleCopyPart} style={bGen('part', T.accent)}>
+              {feedback === 'part' ? '✓' : feedback === 'part-err' ? '✗'
+                : `✂️ ${L ? 'Part' : 'Parte'} ${nextPart + 1}/${parts.length}`}
+            </button>
+          </Tooltip>
+        )}
+      </div>
+
+      {/*
+        Contagem do texto no nível selecionado (DEC-046). ALTURA FIXA, como a
+        linha de descrição ao lado: a contagem muda a cada edição da build, e
+        sem altura fixa o aviso de duas linhas empurraria a topbar (armadilha 23).
+      */}
+      <div style={{
+        height: 15, marginTop: 3, paddingLeft: 2,
+        fontSize: 10, color: parts.length > 1 ? T.accent : T.muted,
+        whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+      }}>
+        {L
+          ? `${text.length.toLocaleString('en-US')} characters${parts.length > 1 ? ` — longer than one Discord message (${MESSAGE_MAX.toLocaleString('en-US')})` : ''}`
+          : `${text.length.toLocaleString('pt-BR')} caracteres${parts.length > 1 ? ` — passa de uma mensagem do Discord (${MESSAGE_MAX.toLocaleString('pt-BR')})` : ''}`}
+      </div>
       </div>
 
     </div>

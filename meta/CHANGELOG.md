@@ -7,7 +7,9 @@
 
 ## [Não lançado]
 
-_Nada ainda._
+### Adicionado
+- **Texto que não cabe numa mensagem do Discord sai em partes** (DEC-046): o painel mostra quantos caracteres tem o texto do nível escolhido e, acima de 2.000, oferece «✂️ Parte 1/2», que copia uma parte por clique. O «📋 Texto» continua copiando tudo.
+- **`npm run medir:texto`** (DEC-046): mede o texto exportado contra 2.000 caracteres por mensagem e confere as partes.
 
 ---
 

@@ -32,14 +32,14 @@ Planejador de builds para **Ghost of Tsushima: Legends** — modo cooperativo do
 > *(Veio do CEREBRO, «Build e validação deste projeto», em 2026-11-23 — DEC-039: o kit v1.155.0 declara a rede no CONTEXT, e o CEREBRO guarda só a regra geral, «A rede deste projeto».)*
 
 - **Rede automática:** **não há suíte de testes.** A rede é o `npm run build` (Vite), que roda antes de commitar qualquer mudança de código. Mudança só em `meta/` não precisa de build: a rede é o `git diff`.
-- **Linha de base:** `npm run medir:link` (`scripts/medir-link.mjs`, DEC-043). Mede o código do link `#b=` de 200 builds aleatórias por classe, com semente fixa — a mesma semente dá os mesmos números —, e confere a ida e volta de cada uma: mesma build, mesmo nome, nada esvaziado nem ajustado. Sai 0 com tudo igual, 1 se uma ida e volta falhou, 2 com argumento inválido ou Node sem `CompressionStream('deflate-raw')`. Rode ao mexer na serialização, no `deserializeBuild`/`dropUnknownIds` ou no `data.js`, e compare a tabela com a da rodada anterior. As provas de vida pontuais de `src/logic.js` pelo Node (`wo0036`, `wo0038`) continuam escritas dentro da WO.
+- **Linha de base:** `npm run medir:link` (`scripts/medir-link.mjs`, DEC-043). Mede o código do link `#b=` de 200 builds aleatórias por classe, com semente fixa — a mesma semente dá os mesmos números —, e confere a ida e volta de cada uma: mesma build, mesmo nome, nada esvaziado nem ajustado. Sai 0 com tudo igual, 1 se uma ida e volta falhou, 2 com argumento inválido ou Node sem `CompressionStream('deflate-raw')`. Rode ao mexer na serialização, no `deserializeBuild`/`dropUnknownIds` ou no `data.js`, e compare a tabela com a da rodada anterior. Ao lado dele, `npm run medir:texto` (`scripts/medir-texto.mjs`, DEC-046): o texto exportado pelo `generateBuildText` de produção — empacotado com o esbuild do Vite, sem mudar o `App.jsx` — nos três níveis, PT e EN, com e sem link, contra 2.000 caracteres por mensagem; sai 1 se alguma parte da `splitForMessage` passa do teto ou se um caso montado dela falha. Rode ao mexer no `generateBuildText`, nas descrições do `data.js` ou na `splitForMessage`. As provas de vida pontuais de `src/logic.js` pelo Node (`wo0036`, `wo0038`) continuam escritas dentro da WO.
 - **Na tela, pelo dono:** como não há suíte, toda mudança de código sai com a lista do que abrir e olhar — caso feliz, borda, regressão provável —, em forma de roteiro entregue pelo chat no MESMO turno da WO (princípio 18 do CEREBRO).
-- **O que o ambiente do chat não roda:** a interface (React no navegador). O chat roda o build e o `npm run medir:link` numa cópia do HEAD com os arquivos dele por cima, na VM Linux dele, antes de entregar (método C, DEC-044); a conferência visual é sempre do dono. O Code também não sobe servidor de preview (encerrar por nome mata todo processo Node).
+- **O que o ambiente do chat não roda:** a interface (React no navegador). O chat roda o build e as linhas de base (`medir:link`, `medir:texto`) numa cópia do HEAD com os arquivos dele por cima, na VM Linux dele, antes de entregar (método C, DEC-044); a conferência visual é sempre do dono. O Code também não sobe servidor de preview (encerrar por nome mata todo processo Node).
 - **Comandos:**
   - `npm run dev` — servidor Vite em `localhost:5173`.
   - `npm run build` — build de produção em `dist/`.
   - `npm run preview` — serve o `dist/` gerado, para conferir o build.
-  - `npm run medir:link` — a linha de base acima. Aceita `-- --n 500 --semente 7 --nome "Outra Build"`.
+  - `npm run medir:link` e `npm run medir:texto` — as linhas de base acima. Aceitam `-- --n 500 --semente 7 --nome "Outra Build"`.
   - Não há `npm run deploy`: quebrava no Windows (DEC-016) e saiu em 2026-12-04 (DEC-043); publicar é dar push na `main` (DEC-037).
 
 ---
@@ -68,7 +68,7 @@ projeto/
 │   ├── specs/        — specs de feature: o quê construir e os critérios de aceite (molde: SPEC.md)
 │   └── analises/     — a análise que precede mudança não-trivial (nasce no primeiro uso)
 ├── logs/             — log do dia (AAAA-MM-DD.md)
-├── scripts/          — instrumentos de medição: medir-link.mjs (npm run medir:link, DEC-043)
+├── scripts/          — instrumentos de medição: medir-link.mjs (DEC-043) e medir-texto.mjs (DEC-046)
 ├── .claude/          — settings.json + skills /apply-wo, /wrap e /sondar
 ├── CLAUDE.md         — guia raiz lido pelo Claude Code em todo turno
 ├── package.json      — React 18 + Vite 5 + Tailwind

@@ -43,7 +43,7 @@
 - `SettingsModal`: tema, modo de layout, modo de ícone de gear, código no export, créditos
 - Exportação em texto (`generateBuildText`) nos níveis Build, Detalhado e Estatístico — bilíngue conforme `lang`, inclusive nas estatísticas; recargas reais; HP e DET sempre presentes; link de compartilhamento opcional no fim (interruptor nas Configurações)
 - Exportação em imagem (`generateBuildImage`, Canvas puro, sem dependência): PNG em bandas nos mesmos três níveis, com barra de HP, pips de Determinação, contador de Magistrais e o comando do Supremo (`L1+R1`) no cabeçalho (DEC-026 a DEC-029)
-- `ExportPanel`: controle segmentado de três níveis, escolhido uma vez, e dois botões Gerar (texto e imagem), com uma linha de descrição que reage ao nível e ao cursor (DEC-029)
+- `ExportPanel`: controle segmentado de três níveis, escolhido uma vez, e dois botões Gerar (texto e imagem), com uma linha de descrição que reage ao nível e ao cursor (DEC-029); sob os botões, a contagem de caracteres do texto e, acima de 2.000, o botão «✂️ Parte N/M», que copia o texto em partes do tamanho de uma mensagem do Discord (DEC-046)
 - Painel de estatísticas e exportações com o mesmo formatador (DEC-033)
 
 ---
@@ -64,7 +64,8 @@ _Nada ativo._ (Bug com sintoma observável entra aqui; quando resolvido e se foi
 
 ## ⏳ Pendente de Aplicação
 
-_Nada._
+- **Bloco de git do texto em partes** (dono): commit do código, do instrumento e do registro.
+- **Roteiro de tela do texto em partes** (dono), depois do push: está no `logs/2026-12-11.md`.
 
 ---
 
@@ -72,7 +73,7 @@ _Nada._
 
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
 - A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). Outras áreas, quando o dono pedir.
-- **Exportação — o que a `/sondar` de 2026-12-10 não mediu:** o tamanho do texto do Estatístico contra o teto de 2.000 caracteres do Discord (análise 261116, M2); a falha do botão Imagem nunca foi conferida na tela. Os candidatos C1–C10 viraram a `wo0060` (DEC-045).
+- [ ] **A falha do botão Imagem nunca foi conferida na tela.** Os candidatos C1–C10 da `/sondar` de 2026-12-10 viraram a `wo0060` (DEC-045).
 
 
 ---
@@ -135,3 +136,22 @@ Lote escolhido pelo dono `[relatado pelo dono, 2026-12-10]`: C1, C5, C6, C9, C4,
 - O dono pediu o corte `[relatado pelo dono, 2026-12-11]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.3] — 2026-12-11` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.3; tag anotada `v1.1.3` no commit da versão, pelo bloco de git. **Fecha o «Pendente» da entrada acima.**
 
 **Pendente:** escolher a próxima frente (backlog).
+
+### 2026-12-11 — Chat: o texto do Estatístico medido contra o Discord
+
+- O bloco da 1.1.3 entrou: `aead2ac` = `origin/main`; a tag `v1.1.3` existe no repositório local `[medido pelo chat]` — o remoto não é legível pela VM do chat (SSH bloqueado).
+- Frente escolhida pelo dono `[relatado pelo dono, 2026-12-11]`: medir o texto do Estatístico contra o teto do Discord. Resultado no backlog: passa do teto em quase todas as builds; o Build cabe sempre. Sonda guardada fora do repo, para a comparação antes/depois. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** o dono decidir se o texto exportado muda (análise das opções).
+
+### 2026-12-11 — Chat: análise do texto exportado contra o Discord
+
+`meta/analises/261211-ANALISE-texto-exportado-e-discord.md`, Em discussão. Sete opções, quatro medidas com o gerador de produção: tirar descrições não basta (com o link em PT ainda passa, 184 de 2.000); só dividir em partes cabe em tudo. Recomendação: contagem visível e um botão «Copiar em partes» quando o texto passa de 2.000, com o corte numa função pura em `src/logic.js`. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** o dono responder o ponto de decisão da análise.
+
+### 2026-12-11 — Chat: o texto em partes (DEC-046)
+
+Decisão do dono `[relatado pelo dono, 2026-12-11]`: D com A, nível padrão mantido. O chat gravou a `splitForMessage` no `logic.js`, a contagem e o botão «✂️ Parte N/M» no `ExportPanel`, e promoveu a sonda a `npm run medir:texto`. Na cópia do HEAD: build verde; 0 partes acima de 2.000 em 9.600 textos; `splitForMessage` 7 de 7; `medir:link` igual. A permissão do `medir:texto` no `.claude/settings.json` foi barrada pela verificação de segurança (o chat não muda permissão do executor). Análise passa a «Decidida». **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** o bloco de git e o roteiro de tela.

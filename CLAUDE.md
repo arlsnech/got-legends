@@ -15,7 +15,7 @@ Quatro arquivos carregam tudo: `src/App.jsx` (UI inteira, o maior arquivo), `src
 ## Build / validacao
 - Build: `npm run build` — rode antes de commitar mudanca de codigo.
 - Dev: `npm run dev` (localhost:5173) · Preview do build: `npm run preview`
-- Linha de base: `npm run medir:link` — tamanho do link `#b=` e ida e volta de N builds aleatorias; saida diferente de 0 e falha. Rode ao mexer na serializacao, no `deserializeBuild`/`dropUnknownIds` ou no `data.js` (DEC-043).
+- Linha de base: `npm run medir:link` — tamanho do link `#b=` e ida e volta de N builds aleatorias; saida diferente de 0 e falha. Rode ao mexer na serializacao, no `deserializeBuild`/`dropUnknownIds` ou no `data.js` (DEC-043). Ao lado, `npm run medir:texto`: o texto exportado contra 2.000 por mensagem do Discord; rode ao mexer no `generateBuildText`, nas descricoes do `data.js` ou na `splitForMessage` (DEC-046).
 - Publicar: nao ha comando; o push na `main` publica nos quatro hosts (DEC-037).
 - **Nao ha suite de testes.** A rede e o build + conferencia visual: ao terminar, diga o que abrir e olhar na tela (caso feliz, borda, regressao provavel).
 - Mudanca so em `meta/` NAO precisa de build; a rede e o `git diff`.
