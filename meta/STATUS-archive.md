@@ -4,6 +4,7 @@
 > Origem: `meta/STATUS.md` no commit anterior à `wo0031`, movido **sem edição** quando o STATUS foi reescrito só com o presente (DEC-035, curadoria do chat). Duas partes: as seções do topo como estavam, e as entradas de «Última Sessão» de 2026-07-22 a 2026-11-14. Os relatos usam o vocabulário da época — «sessão» incluído —, e assim ficam: relato datado é fato medido.
 > **Parte 3, acrescentada em 2026-12-01** (`wo0055`): as entradas de «Última Sessão» de 2026-11-15 a 2026-11-26, movidas sem edição do `meta/STATUS.md`. As Partes 1 e 2 seguem como estavam.
 > **Parte 4, acrescentada em 2026-12-04** (`wo0058`): as entradas de «Última Sessão» de 2026-11-26 a 2026-12-03 (`wo0048` a `wo0056`), movidas sem edição do `meta/STATUS.md`. As Partes 1 a 3 seguem como estavam.
+> **Parte 5, acrescentada em 2026-12-11** (fecho da conversa): as entradas de «Última Sessão» de 2026-12-03 a 2026-12-11 (`wo0057` ao texto em partes, DEC-046), movidas sem edição do `meta/STATUS.md`. As Partes 1 a 4 seguem como estavam.
 
 ---
 
@@ -630,3 +631,83 @@ Frente escolhida pelo dono `[relatado pelo dono, 2026-12-01]`. As 17 entradas de
 O dono pediu o corte `[relatado pelo dono, 2026-12-03]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.2] — 2026-12-03` aberto; `package.json` e lock em 1.1.2; tag anotada `v1.1.2` no commit da versão. **Fecha o «Pendente» da entrada acima.**
 
 **Pendente:** escolher a próxima frente (backlog), depois da 1.1.2.
+
+---
+
+# Parte 5 — «Última Sessão», entradas de 2026-12-03 a 2026-12-11 (movidas em 2026-12-11)
+
+### 2026-12-03 — Chat: fecho da conversa de 2026-11-27 a 2026-12-03 (wo0057)
+
+- **Transferência:** a conversa fecha aqui, a pedido do dono `[relatado pelo dono, 2026-12-03]`; a próxima abre pelo `261203-HANDOFF-BRIEF.md` da pasta-pai, que substitui o de 2026-11-26.
+- **`wo0056` aplicada** `[medido pelo Code, relatório 261203-1658]`: commit `289586e`, tag `v1.1.2` no GitHub (objeto `dd99542`).
+- «Funcionando» ganhou a linha da entrada de builds endurecida (DEC-041, DEC-042).
+
+**Pendente:** escolher a próxima frente (backlog), na conversa que abre pelo brief de 2026-12-03. Nada pendente de aplicação.
+
+### 2026-12-04 — Linha de base do link e saída do `npm run deploy` (wo0058, DEC-043)
+
+Frente escolhida pelo dono `[relatado pelo dono, 2026-12-04]`. `scripts/medir-link.mjs` (`npm run medir:link`) mede o código do link `#b=` de 200 builds aleatórias por classe, com semente fixa, e confere a ida e volta de cada uma: é a primeira linha de base reexecutável do projeto (CONTEXT, «Build e validação»). O `npm run deploy` e o pacote `gh-pages` saíram do `package.json` e do lock, e a linha do `deny` saiu do `.claude/settings.json`. Os dois itens saíram do backlog. Antes disso, o chat enxugou esta seção (Parte 4 do `STATUS-archive.md`). **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog), depois da `wo0058`. Nada pendente de aplicação.
+
+### 2026-12-04 — Chat: template-update do kit v1.172.0 e método C (wo0059, DEC-044)
+
+- **`wo0058` aplicada** `[medido pelo Code, relatório 261204-0950]`: commit `e7ff263`; `npm run medir:link` com a tabela idêntica à da simulação e 800/800 no Node v24.15.0 da máquina do dono; lock `0/361` (a simulação deu `0/400`, com outro `npm`; o portão só exigia zero acrescentadas).
+- O dono trouxe o pacote v1.172.0 e decidiu `[relatado pelo dono, 2026-12-04]`: adota o método C, as seis novidades, mantém o vivo no `LOG-TEMPLATE` e na «Última Sessão», e aprova o inventário da fusão. O chat gravou a fusão e o registro; a `wo0059` confere e publica. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** a `wo0059` publicar e o dono recolar as Instruções no painel (ver «Pendente de Aplicação»).
+
+### 2026-12-04 — Chat: merge do kit v1.172.0 fechado
+
+- **`wo0059` aplicada** `[medido pelo Code, relatório 261204-1111]`: commit `12ce38b`, empurrado; os 19 arquivos bateram com o inventário (sha1, numstat, fim de linha), diff lido inteiro, seis carimbos em v1.172.0, Instruções em 6.761 caracteres.
+- **Instruções no painel:** coladas pelo dono `[relatado pelo dono, 2026-12-04]` e conferidas pelo chat no texto que chega no contexto.
+- A pasta do pacote e o relatório da `wo0058` foram movidos para `notas-arquivadas\`. Primeiro ciclo no método C sem WO: este registro vai pelo bloco de git. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog). Nada pendente de aplicação.
+
+### 2026-12-10 — Chat: `/sondar` da exportação
+
+- O bloco de git do fecho do merge entrou: `75576aa` = `origin/main`, árvore limpa `[medido pelo chat]`. Primeiro ciclo do método C sem WO; o alarme segue em 0.
+- Frente escolhida pelo dono `[relatado pelo dono, 2026-12-10]`: `/sondar` da exportação de texto e imagem, rodada no Code `[relatório 261210-1113]`. Dez candidatos (C1–C10) foram para o backlog; o C1 o chat confirmou na fonte. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** o dono escolher quais candidatos da exportação viram conserto, e decidir o C7 e o C10.
+
+### 2026-12-10 — Chat: consertos da exportação (wo0060, DEC-045)
+
+Lote escolhido pelo dono `[relatado pelo dono, 2026-12-10]`: C1, C5, C6, C9, C4, C8 e os documentos C2/C3; C7 fica; C10 sai. O chat gravou o código e o registro, rodou o build numa cópia do HEAD (verde) e provou o C1 com o código de produção (0 de 152 antes, 152 de 152 depois). O C5 não monta o link no clique, como o chat tinha proposto: o Safari recusa (análise 261116); o link passa a valer só para a build que o produziu. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** a `wo0060` publicar e o roteiro de tela do dono.
+
+### 2026-12-10 — Chat: a wo0060 publicada e conferida na tela
+
+- **`wo0060` aplicada** `[medido pelo Code, relatórios 261210-1147 e 261210-1150]`: commit `9aa5650`, empurrado; 16 arquivos (os 7 do inventário, a WO e as 8 remoções de `src/v1`–`src/v4`), hashes e numstat iguais ao inventário, diff lido inteiro, build verde com o mesmo artefato da cópia do chat (`index-Cadgap0p.js`, 316.18 kB). A primeira sessão parou no passo 5 pelo limite de uso do Code, sem commit; a segunda retomou. Parada por limite, não por conteúdo: o alarme do método C segue em 0.
+- **Roteiro de tela 1–6: certo** `[relatado pelo dono, 2026-12-10]`. **Fecha o «Pendente» da entrada acima.**
+- **Achados do Code:** a `main` não tem upstream configurado, e o `git pull --ff-only` do molde de WO falha (o bloco de git deste turno configura); os relatórios saíram com três slugs, e o `CLAUDE.md` passa a fixar `got`.
+
+**Pendente:** decidir se corta a 1.1.3 (o `[Não lançado]` tem os consertos da exportação, o `medir:link` e as saídas do `deploy` e de `src/v1`–`v4`).
+
+### 2026-12-11 — Versão 1.1.3
+
+- O bloco de git anterior entrou: `1672ed3` = `origin/main`, e a `main` passou a acompanhar `origin/main` `[medido pelo chat]`.
+- O dono pediu o corte `[relatado pelo dono, 2026-12-11]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.3] — 2026-12-11` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.3; tag anotada `v1.1.3` no commit da versão, pelo bloco de git. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** escolher a próxima frente (backlog).
+
+### 2026-12-11 — Chat: o texto do Estatístico medido contra o Discord
+
+- O bloco da 1.1.3 entrou: `aead2ac` = `origin/main`; a tag `v1.1.3` existe no repositório local `[medido pelo chat]` — o remoto não é legível pela VM do chat (SSH bloqueado).
+- Frente escolhida pelo dono `[relatado pelo dono, 2026-12-11]`: medir o texto do Estatístico contra o teto do Discord. Resultado no backlog: passa do teto em quase todas as builds; o Build cabe sempre. Sonda guardada fora do repo, para a comparação antes/depois. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** o dono decidir se o texto exportado muda (análise das opções).
+
+### 2026-12-11 — Chat: análise do texto exportado contra o Discord
+
+`meta/analises/261211-ANALISE-texto-exportado-e-discord.md`, Em discussão. Sete opções, quatro medidas com o gerador de produção: tirar descrições não basta (com o link em PT ainda passa, 184 de 2.000); só dividir em partes cabe em tudo. Recomendação: contagem visível e um botão «Copiar em partes» quando o texto passa de 2.000, com o corte numa função pura em `src/logic.js`. **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** o dono responder o ponto de decisão da análise.
+
+### 2026-12-11 — Chat: o texto em partes (DEC-046)
+
+Decisão do dono `[relatado pelo dono, 2026-12-11]`: D com A, nível padrão mantido. O chat gravou a `splitForMessage` no `logic.js`, a contagem e o botão «✂️ Parte N/M» no `ExportPanel`, e promoveu a sonda a `npm run medir:texto`. Na cópia do HEAD: build verde; 0 partes acima de 2.000 em 9.600 textos; `splitForMessage` 7 de 7; `medir:link` igual. A permissão do `medir:texto` no `.claude/settings.json` foi barrada pela verificação de segurança (o chat não muda permissão do executor). Análise passa a «Decidida». **Fecha o «Pendente» da entrada acima.**
+
+**Pendente:** o bloco de git e o roteiro de tela.

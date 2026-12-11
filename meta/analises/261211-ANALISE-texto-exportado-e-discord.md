@@ -1,6 +1,6 @@
 # ANÁLISE — O texto exportado e o teto de uma mensagem do Discord
 
-> **Status:** Decidida — D com A, nível padrão mantido (DEC-046, 2026-12-11); implementação gravada pelo chat no mesmo dia
+> **Status:** Implementada — D com A, nível padrão mantido (DEC-046); publicada em `a1dffa7` e conferida na tela pelo dono em 2026-12-11
 > **Data:** 2026-12-11 (data de criação; não muda depois)
 > **Origem:** pergunta em aberto desde a análise 261116 (M2, «não medi o texto do Estatístico»); medida pelo chat em 2026-12-11 a pedido do dono.
 > **Marcas de origem:** `[medido]` = rodado pelo chat nesta conversa · `[pesquisa]` = fonte externa citada · `[estimativa]` = raciocínio sem medição.

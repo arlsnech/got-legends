@@ -278,7 +278,18 @@ Nos prompts antigos o autor cogitou **remover o modo Estatístico** caso desse t
 
 ---
 
+## 📌 Feedback para o Kit de Contexto — leva de 2026-12-11
+
+- **A verificação de segurança barrou o chat de acrescentar uma permissão ao `.claude/settings.json`** (`Bash(npm run medir:texto:*)` no `allow`), embora o CEREBRO do kit mande o chat gravar esse arquivo inteiro no canal pasta. Na mesma conversa, tirar a linha do `deny` (`wo0058`) e acrescentar `git pull` (merge v1.172.0) passaram. A regra do kit não distingue *conceder* permissão nova — o que a barreira existe para impedir — de ajustar o resto do arquivo. Sugestão: permissão nova no `allow` vai como pedido ao dono, com a linha exata, nunca gravada pelo chat.
+- **A `main` sem upstream quebra o passo 1 da WO de conferência** (`git pull --ff-only`). O molde supõe o upstream configurado; um projeto clonado ou criado sem `-u` não tem. Sugestão: o passo 1 cair para `git fetch` e comparar `HEAD` com `origin/<branch>`, como o Code fez sozinho, ou o kit conferir o upstream ao adotar o método C.
+
+---
+
 ## 🔧 Correções de processo
+
+### 2026-12-10 — Proposta de conserto antes de ler o código que ela muda
+
+Ao triar o C5 da `/sondar` da exportação, o chat propôs ao dono «montar o link na hora do clique» sem ter lido o `useEffect` que monta o link — e o comentário dele dizia por que não: o Safari recusa a área de transferência depois de esperar uma promessa (análise 261116). O dono aprovou a proposta errada; a leitura na hora de gravar a pegou, e o desenho mudou antes de virar código (DEC-045). **Regra que fica:** a recomendação de conserto que vai para o dono decidir nasce da leitura do trecho que ela muda, não do relatório que apontou o defeito.
 
 ### 2026-12-01 — Texto novo curto que já existe no arquivo, e linha repetida como âncora
 
