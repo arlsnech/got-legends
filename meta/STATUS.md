@@ -12,7 +12,7 @@
 
 ## Versão Atual
 
-**[1.1.3]** — 2026-12-11 — consertos da exportação conferidos na tela pelo dono (`wo0060`, DEC-045), a linha de base `npm run medir:link` (DEC-043) e a saída do `npm run deploy` e de `src/v1`–`v4`; tag Git `v1.1.3` na `main`. Antes: **[1.1.2]** (2026-12-03), toda porta de entrada limpa o que não existe ou não vale no lugar (`wo0053`, DEC-042); **[1.1.1]** (2026-12-01), consertos da entrada de builds e da tela (`wo0047`, `wo0050`, DEC-041); **[1.1.0]** (2026-11-26), entrada e saída de builds (DEC-038, DEC-040).
+**[1.1.4]** — 2026-12-11 — o texto exportado sai em partes quando passa de uma mensagem do Discord, conferido na tela pelo dono (DEC-046), e a linha de base `npm run medir:texto`; tag Git `v1.1.4` na `main`. Antes: **[1.1.3]** (2026-12-11), consertos da exportação (`wo0060`, DEC-045), `npm run medir:link` (DEC-043) e a saída do `npm run deploy` e de `src/v1`–`v4`; **[1.1.2]** (2026-12-03), toda porta de entrada limpa o que não existe ou não vale no lugar (`wo0053`, DEC-042); **[1.1.1]** (2026-12-01), consertos da entrada de builds e da tela (`wo0047`, `wo0050`, DEC-041); **[1.1.0]** (2026-11-26), entrada e saída de builds (DEC-038, DEC-040).
 
 ---
 
@@ -51,7 +51,7 @@
 
 ## 🔧 Em Progresso
 
-- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Nada em curso: próxima frente a escolher (ver backlog).
+- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: a `/sondar` do motor de cálculo, entregue pelo chat para o dono rodar no Code; o relatório `…-code-got-explore-motor-de-calculo.txt` volta na pasta-pai.
 - **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
@@ -72,8 +72,7 @@ _Nada._
 ## 📋 Backlog (curto prazo — acionáveis no próximo turno)
 
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
-- A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). Outras áreas, quando o dono pedir.
-- [ ] **Cortar a 1.1.4?** O `[Não lançado]` tem o texto em partes (DEC-046, conferido na tela pelo dono em 2026-12-11) e o `npm run medir:texto`.
+- A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). A terceira, o motor de cálculo, está em «Em Progresso». Outras áreas, quando o dono pedir.
 - [ ] **Permissão do `npm run medir:texto` no `.claude/settings.json`:** a verificação de segurança barrou o chat de acrescentá-la (2026-12-11). Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentar `"Bash(npm run medir:texto:*)"` ao `allow` à mão.
 - [ ] **A falha do botão Imagem nunca foi conferida na tela.** Os candidatos C1–C10 da `/sondar` de 2026-12-10 viraram a `wo0060` (DEC-045).
 
@@ -89,3 +88,11 @@ _Nada._
 - **Transferência:** a conversa fecha aqui, a pedido do dono `[relatado pelo dono, 2026-12-11]`; a próxima abre pelo `261211-HANDOFF-BRIEF.md` da pasta-pai, que substitui o de 2026-12-03. A «Última Sessão» foi enxugada: as 11 entradas de 2026-12-03 a 2026-12-11 foram, sem edição, para a Parte 5 do `meta/STATUS-archive.md`; cada «Pendente» delas está fechado pela entrada seguinte.
 
 **Pendente:** escolher a próxima frente (backlog), e se corta a 1.1.4.
+
+### 2026-12-11 — Chat (conversa nova): versão 1.1.4 e a /sondar do motor de cálculo
+
+- O bloco do fecho entrou: `939122a` = `origin/main`, árvore limpa, sem «ahead» `[medido pelo chat]`.
+- O dono pediu o corte da 1.1.4 e a `/sondar` do motor de cálculo `[relatado pelo dono, 2026-12-11]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.4] — 2026-12-11` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.4, trocados pelo nome do pacote; tag anotada `v1.1.4` pelo bloco de git. O app não lê a versão: sem build. **Fecha o «Pendente» da entrada acima.**
+- Argumento da `/sondar` entregue no chat, só com o material (sem lista de suspeitas, como a skill manda).
+
+**Pendente:** o dono roda a `/sondar` no Code; o chat lê o relatório inteiro e leva os candidatos ao backlog.
