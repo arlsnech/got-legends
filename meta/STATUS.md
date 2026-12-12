@@ -51,7 +51,7 @@
 
 ## 🔧 Em Progresso
 
-- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-12]`: a `/sondar` da tela de edição, com o material em `261212-1621-sondar-tela-de-edicao.md` na pasta-pai; o relatório volta na pasta-pai. Antes: o motor de cálculo, fechado na 1.1.5 e na limpeza C4/C5.
+- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-12]`: a tela de edição. A `/sondar` rodou `[relatório 261212-1631]` e deu sete candidatos (E1–E7, backlog); falta o dono escolher quais viram conserto.
 - **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
@@ -74,7 +74,14 @@ _Nada._
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
 - A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). A terceira, o motor de cálculo (`/sondar` de 2026-12-11), tem candidatos abaixo. Outras áreas, quando o dono pedir.
 - [ ] **Permissão do `npm run medir:texto` no `.claude/settings.json`:** a verificação de segurança barrou o chat de acrescentá-la (2026-12-11). Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentar `"Bash(npm run medir:texto:*)"` ao `allow` à mão.
-- [ ] **A falha do botão Imagem nunca foi conferida na tela.** Roteiro entregue em 2026-12-12 (log do dia): a única falha que o botão trata é o `toBlob` não devolver o PNG, e ela se provoca pelo console do navegador. Espera a conferência do dono.
+- [ ] **Candidatos da `/sondar` da tela de edição** (relatório `261212-1631`, em `notas-arquivadas\`). São hipóteses; E1, E2, E3 e E6 conferidos pelo chat na fonte.
+  - **E1** — trocar de classe pode deixar a mesma vantagem duas vezes: o `changeClass` põe o perk obrigatório da classe nova no `perk1` e mantém o `perk2` como estava, mesmo quando é o mesmo (ex.: Caçadora com arco longo e «Versátil» no `perk2`, trocando para Samurai).
+  - **E2** — trocar de classe mantém no amuleto Magistral vinculado a propriedade e a vantagem exclusivas da classe antiga, que não existem no item efetivo da nova (o `<select>` fica com valor fora das opções; o link e o salvo carregam o id). O `dropUnknownIds` já sabe limpar isso; o `changeClass` não o chama.
+  - **E3** — clicar na classe já ativa zera a habilidade e as técnicas (o botão não tem guarda; `changeClass` para a mesma classe cria build vazia). **Pergunta ao dono:** é de propósito?
+  - **E4** — o `PerkRow` mostra o perk obrigatório travado mesmo quando o estado guarda outro; só build de fora alcança isso, porque o `dropUnknownIds` declara que não confere perk obrigatório (decisão da DEC-042).
+  - **E5** — as funções de seleção do `logic.js` não guardam o que a tela já guarda (limite de Magistrais, `sl` da propriedade, `clamp=false` morto); inalcançável pela tela hoje.
+  - **E6** — o `changeClass` cria a chave `linkedClass: undefined` em slots que não são amuleto; o JSON a descarta.
+  - **E7** — `TechRow` declarado dentro do `TechniquesPanel`: o React o remonta a cada render. Sem bug visível medido.
 - A passada do motor de cálculo (`/sondar` de 2026-12-11) está fechada: C1, C2, C3, C6 e C7 na 1.1.5; C4 e C5 limpos em 2026-12-12 (`[Não lançado]`). O que ficou sem resposta no C3 está no IDEAS.
 
 
@@ -136,3 +143,11 @@ _Nada._
 - **Botão Imagem:** roteiro no log de 2026-12-12; a falha se provoca trocando o `toBlob` pelo console do navegador.
 
 **Pendente:** o dono cola o bloco, roda a `/sondar` no Code e confere o roteiro do C4/C5 e do botão Imagem.
+
+### 2026-12-12 — Chat: o relatório da /sondar da tela de edição, e a falha do botão Imagem conferida
+
+- O bloco entrou: `4bb8c61` = `origin/main` `[medido pelo chat]`. **Roteiro 1–7 certo** `[relatado pelo dono, 2026-12-12]`, com capturas na pasta-pai: o ✗ e o erro no console com o `toBlob` trocado (passos 4 e 5), e a imagem gerada sem o ícone bloqueado (passo 7, com `class_samurai.svg`). **A falha do botão Imagem está conferida na tela** — sai do backlog. **Fecha o «Pendente» da entrada acima.**
+- Relatório `261212-1631` lido inteiro: sete candidatos (E1–E7) no backlog. Nada achado nos dados (`GEAR`, `REQUIRED_PERKS`, exclusivos de amuleto, técnicas por tier) nem em 3.000 `randomBuild`; os achados estão todos na troca de classe e nas guardas.
+- Relatório, material da `/sondar` e as capturas do roteiro movidos para `notas-arquivadas\`.
+
+**Pendente:** o dono escolhe quais candidatos viram conserto e responde ao E3.
