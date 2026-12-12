@@ -31,7 +31,7 @@ Quatro arquivos carregam tudo: `src/App.jsx` (UI inteira, o maior arquivo), `src
 - Amuleto magistral com `classBinding`: leia sempre por `getEffectiveCharm(itemId, linkedClass)`, nunca do `GEAR` direto.
 - Tamanho de fonte da imagem gerada mora em `IMG_FS`. Nunca literal.
 - `★` e de Magistral; `●` e de Determinacao, sempre repetido (`●●●`). Um significado por caractere.
-- Lista completa (23 itens) em `meta/CONTEXT.md` > "Armadilhas Conhecidas".
+- Lista completa em `meta/CONTEXT.md` > "Armadilhas Conhecidas".
 
 ## Convencoes
 - IDs de dominio em `snake_case` PT-BR espelhando `data.js` (`ronin_breath`, `gw_kunai`). **Nao traduza para ingles.**

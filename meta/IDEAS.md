@@ -49,6 +49,9 @@ Ordenar por nome (alfabético), por data de criação ou de edição; agrupar po
 
 ## 🤖 Ideias Ativas — Assistente
 
+### 2026-12-12 — Tirar o `TechRow` de dentro do `TechniquesPanel`
+O `TechRow` é declarado dentro do corpo do `TechniquesPanel` (`App.jsx`), então a cada render ele é um componente novo para o React, que desmonta e remonta todas as linhas de técnica e os `Tooltip` delas (E7 da `/sondar` da tela de edição). Nenhum defeito visível foi medido. **Gatilho:** um tooltip que pisca ou perde estado ao clicar numa técnica, ou a próxima mudança que tocar o `TechniquesPanel`. O conserto é levar o `TechRow` para fora e passar por props o que ele lê do painel (`lang`, `cls`, `layoutMode`).
+
 ### 2026-12-12 — Compor o ×2 do Ofuscado com o Dano Supremo
 Hoje o cartão do Supremo do Assassino mostra «×2» e «+20%» lado a lado, sem juntar os dois num número: a pesquisa na comunidade (C3 da `/sondar` do motor) não achou se os dois somam (+120%) ou multiplicam (×2,4). **Gatilho:** uma fonte que diga a regra — teste de dano medido por jogador, nota de patch ou guia. Aí o cartão e o texto podem mostrar o dano composto.
 

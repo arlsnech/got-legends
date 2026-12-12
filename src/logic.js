@@ -917,6 +917,9 @@ export function selectRoninBreath(build, breathId) {
  * @returns {Object} novo build
  */
 export function changeClass(build, newClassId) {
+  // A classe já ativa não muda nada: antes, o clique zerava habilidade e
+  // técnicas (E3 da /sondar da tela de edição, 2026-12-12).
+  if (newClassId === build.classId) return build;
   const newBuild = createEmptyBuild(newClassId);
   // Preserva itens de gear que sejam válidos para a nova classe
   ['katana', 'ranged', 'charm', 'gw1', 'gw2'].forEach(slotName => {
@@ -932,11 +935,14 @@ export function changeClass(build, newClassId) {
       const preservedPerk1 = newRequiredPerk
         ? newRequiredPerk
         : (slot.perk1 === oldRequiredPerk ? null : slot.perk1);
-      newBuild.gear[slotName] = {
-        ...slot,
-        linkedClass: slotName === 'charm' ? newClassId : undefined,
-        perk1: preservedPerk1,
-      };
+      // O perk obrigatório novo pode ser o que já estava no perk2: o perk2
+      // sai, senão a mesma vantagem fica duas vezes (E1).
+      const preservedPerk2 = preservedPerk1 && slot.perk2 === preservedPerk1 ? null : slot.perk2;
+      const next = { ...slot, perk1: preservedPerk1, perk2: preservedPerk2 };
+      // Só o amuleto tem vínculo de classe; nos outros slots a chave não existe (E6)
+      if (slotName === 'charm') next.linkedClass = newClassId;
+      else delete next.linkedClass;
+      newBuild.gear[slotName] = next;
     }
   });
 
@@ -967,7 +973,10 @@ export function changeClass(build, newClassId) {
     });
   }
 
-  return newBuild;
+  // O amuleto Magistral vinculado troca de classe e, com ela, de propriedades
+  // e vantagens exclusivas: as da classe antiga não existem no item efetivo
+  // novo. É a mesma limpeza das portas de entrada (DEC-042) (E2).
+  return dropUnknownIds(newBuild).build;
 }
 
 // ─── BUILD ALEATÓRIO ──────────────────────────────────────────

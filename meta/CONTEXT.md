@@ -189,6 +189,7 @@ Dois tipos de ícones com lógica diferente:
 22. **O nível de detalhe é um só para os dois formatos.** Build, Detalhado e Estatístico significam a mesma coisa em imagem e em texto (DEC-022), e o painel de exportação escolhe o nível **uma vez**, num controle segmentado, e o formato separado. Acrescentar um formato novo é acrescentar um botão de Gerar — **não** um triplo novo de níveis. Ver DEC-029.
 
 23. **Texto que muda com o cursor precisa de altura fixa.** A linha de descrição do seletor de detalhe troca a cada hover; sem altura fixa, uma descrição de duas linhas empurra a topbar inteira a cada passada do cursor. É o FIX-011 por outro caminho, e a mesma regra do aviso de "salvo" na gaveta de builds.
+24. **As funções de seleção do `logic.js` confiam em quem as chama.** `selectItem` não confere o limite de Magistrais nem a classe do item; `selectProp` não confere se a propriedade vale naquele P1/P2; `setPropValue(…, clamp = false)` deixa passar qualquer número. As guardas moram na tela — `GearSlotCard` (limite de Magistrais), `getAvailableProps`/`getAvailablePerks` (o que o `<select>` oferece), `PropInput` (sempre com `clamp = true`) — e nas portas de entrada (`deserializeBuild`). Chamar uma função de seleção por outro caminho (um botão novo, um script, um atalho) exige trazer a guarda junto. Ver o E5 da `/sondar` da tela de edição (2026-12-12).
 
 ### Onde ficam as larguras das colunas
 

@@ -7,6 +7,11 @@
 
 ## [Não lançado]
 
+### Corrigido
+- **Trocar de classe não deixa mais a mesma vantagem duas vezes** num item cujo perk obrigatório da classe nova já estava na Vantagem II (E1 da `/sondar` da tela de edição).
+- **Trocar de classe limpa do amuleto Magistral vinculado a propriedade e a vantagem exclusivas da classe antiga**, que não existem para a nova (E2).
+- **Clicar na classe já ativa não apaga mais a habilidade e as técnicas** (E3).
+
 ### Removido
 - Código e dados que nada usava no motor de cálculo, e a base de HP e de Determinação escrita num lugar só (C4 e C5 da `/sondar` do motor). Sem efeito no produto: 6.000 builds dão o mesmo resultado antes e depois.
 

@@ -51,7 +51,7 @@
 
 ## 🔧 Em Progresso
 
-- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-12]`: a tela de edição. A `/sondar` rodou `[relatório 261212-1631]` e deu sete candidatos (E1–E7, backlog); falta o dono escolher quais viram conserto.
+- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-12]`: a tela de edição. A `/sondar` rodou `[relatório 261212-1631]`; E1, E2, E3 e E6 consertados pelo chat em 2026-12-12, a conferir na tela; E4 fica, E5 virou armadilha, E7 foi para o IDEAS.
 - **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
@@ -74,14 +74,9 @@ _Nada._
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
 - A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). A terceira, o motor de cálculo (`/sondar` de 2026-12-11), tem candidatos abaixo. Outras áreas, quando o dono pedir.
 - [ ] **Permissão do `npm run medir:texto` no `.claude/settings.json`:** a verificação de segurança barrou o chat de acrescentá-la (2026-12-11). Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentar `"Bash(npm run medir:texto:*)"` ao `allow` à mão.
-- [ ] **Candidatos da `/sondar` da tela de edição** (relatório `261212-1631`, em `notas-arquivadas\`). São hipóteses; E1, E2, E3 e E6 conferidos pelo chat na fonte.
-  - **E1** — trocar de classe pode deixar a mesma vantagem duas vezes: o `changeClass` põe o perk obrigatório da classe nova no `perk1` e mantém o `perk2` como estava, mesmo quando é o mesmo (ex.: Caçadora com arco longo e «Versátil» no `perk2`, trocando para Samurai).
-  - **E2** — trocar de classe mantém no amuleto Magistral vinculado a propriedade e a vantagem exclusivas da classe antiga, que não existem no item efetivo da nova (o `<select>` fica com valor fora das opções; o link e o salvo carregam o id). O `dropUnknownIds` já sabe limpar isso; o `changeClass` não o chama.
-  - **E3** — clicar na classe já ativa zera a habilidade e as técnicas (o botão não tem guarda; `changeClass` para a mesma classe cria build vazia). **Pergunta ao dono:** é de propósito?
-  - **E4** — o `PerkRow` mostra o perk obrigatório travado mesmo quando o estado guarda outro; só build de fora alcança isso, porque o `dropUnknownIds` declara que não confere perk obrigatório (decisão da DEC-042).
-  - **E5** — as funções de seleção do `logic.js` não guardam o que a tela já guarda (limite de Magistrais, `sl` da propriedade, `clamp=false` morto); inalcançável pela tela hoje.
-  - **E6** — o `changeClass` cria a chave `linkedClass: undefined` em slots que não são amuleto; o JSON a descarta.
-  - **E7** — `TechRow` declarado dentro do `TechniquesPanel`: o React o remonta a cada render. Sem bug visível medido.
+- [ ] **Candidatos da `/sondar` da tela de edição** (relatório `261212-1631`, em `notas-arquivadas\`).
+  - **E1, E2, E3 e E6:** consertados em 2026-12-12 (CHANGELOG, `[Não lançado]`); falta a conferência na tela. **E5:** armadilha 24 do CONTEXT. **E7:** no IDEAS, com gatilho.
+  - **E4** — o `PerkRow` mostra o perk obrigatório travado mesmo quando o estado guarda outro; só build de fora alcança isso, porque o `dropUnknownIds` declara que não confere perk obrigatório (decisão da DEC-042). Fica como está, por decisão do dono `[relatado pelo dono, 2026-12-12]`.
 - A passada do motor de cálculo (`/sondar` de 2026-12-11) está fechada: C1, C2, C3, C6 e C7 na 1.1.5; C4 e C5 limpos em 2026-12-12 (`[Não lançado]`). O que ficou sem resposta no C3 está no IDEAS.
 
 
@@ -151,3 +146,11 @@ _Nada._
 - Relatório, material da `/sondar` e as capturas do roteiro movidos para `notas-arquivadas\`.
 
 **Pendente:** o dono escolhe quais candidatos viram conserto e responde ao E3.
+
+### 2026-12-12 — Chat: E1, E2, E3 e E6 consertados no `changeClass`; E5 armadilha, E7 no IDEAS
+
+- O dono escolheu o lote `[relatado pelo dono, 2026-12-12]`: E1, E2, E6 e a guarda do E3 (então não era de propósito); E5 como armadilha; E7 no IDEAS. **Fecha o «Pendente» da entrada acima.**
+- **O `push` do bloco anterior não saiu:** `a9293bb` existe só no local (`git status -sb`: `ahead 1`) `[medido pelo chat]`. O bloco deste turno empurra os dois.
+- Gravado pelo chat: no `changeClass`, a classe já ativa devolve a mesma build (E3), o `perk2` sai quando é o perk obrigatório novo (E1), `linkedClass` só no amuleto (E6), e o resultado passa pelo `dropUnknownIds` (E2). Armadilha 24 no CONTEXT; o `CLAUDE.md` e as Instruções deixaram de dizer quantas armadilhas há. Na cópia do HEAD: build verde, `medir:link` e `medir:texto` iguais, prova pelo Node com 9.000 trocas de classe sem vantagem dupla, sem propriedade ou vantagem fora do item efetivo e sem `linkedClass` fora do amuleto.
+
+**Pendente:** a conferência na tela (roteiro no log de 2026-12-12) e colar as Instruções no painel do Projeto.

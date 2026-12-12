@@ -35,7 +35,7 @@ Princípios universais (definição completa no CEREBRO.md): analisa antes de ac
 - **Template do kit é sugestão**, e genérico não substitui vivo refinado. Colisões já julgadas estão na DEC-008: reporte sem ação e siga. Linha que o kit REVOGOU sai, mesmo de arquivo vivo.
 
 ## Armadilhas que já morderam
-`getStatGroups(stats, classId, lang)`: `classId` obrigatório · `<select>` não vai dentro de `<Tooltip>` · nada de filtro CSS em ícone PNG de técnica (o canvas não herda) · `T` é objeto mutável de módulo, nunca `const T` em componente filho · amuleto com `classBinding`: `getEffectiveCharm(itemId, linkedClass)`, nunca o `GEAR` · `★` é Magistral, `●` é Determinação, repetido. As 23 em CONTEXT.md.
+`getStatGroups(stats, classId, lang)`: `classId` obrigatório · `<select>` não vai dentro de `<Tooltip>` · nada de filtro CSS em ícone PNG de técnica (o canvas não herda) · `T` é objeto mutável de módulo, nunca `const T` em componente filho · amuleto com `classBinding`: `getEffectiveCharm(itemId, linkedClass)`, nunca o `GEAR` · `★` é Magistral, `●` é Determinação, repetido. A lista inteira está no CONTEXT.md.
 
 ## Arquivos de contexto
 - **CEREBRO.md** — o comportamento completo do assistente.
