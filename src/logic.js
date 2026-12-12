@@ -706,23 +706,14 @@ export function checkLegendaryLimit(build) {
   const cls = getClass(build.classId);
   if (!cls) return { limit: 1, used: 0, canAdd: false };
 
-  let techLegBonus = 0;
-  ['I', 'II', 'III'].forEach(tier => {
-    const techId = build.techs[tier];
-    if (!techId) return;
-    const tech = cls.techs.find(t => t.id === techId);
-    if (!tech) return;
-    tech.fx.forEach(fx => { if (fx.s === 'legSlots') techLegBonus += fx.v; });
-  });
-
-  const limit = BASE_LEG_SLOTS + techLegBonus;
+  // O bônus das técnicas sai de countLegBonus, a mesma conta do randomBuild,
+  // e o slot é lido pelo item efetivo (isLegendarySlot → getEffectiveCharm
+  // no amuleto), como manda a armadilha 7 do CONTEXT.
+  const limit = BASE_LEG_SLOTS + countLegBonus(build, cls);
 
   let used = 0;
   ['katana', 'ranged', 'charm', 'gw1', 'gw2'].forEach(slotName => {
-    const slot = build.gear[slotName];
-    if (!slot.itemId) return;
-    const item = getItem(slot.itemId);
-    if (item?.leg) used++;
+    if (isLegendarySlot(build, slotName)) used++;
   });
 
   return { limit, used, canAdd: used < limit };
@@ -742,13 +733,22 @@ export function checkLegendaryLimit(build) {
  */
 export function selectTech(build, tier, techId) {
   const current = build.techs[tier];
-  return {
+  const next = {
     ...build,
     techs: {
       ...build.techs,
       [tier]: current === techId ? null : techId,
     },
   };
+  // A variante do Sopro (Ronin) depende da técnica do tier III: a que deixou
+  // de existir sai, senão o cartão do Supremo fica sem variante destacada e a
+  // escolha velha volta sozinha ao re-selecionar a técnica. É a mesma regra
+  // que o dropUnknownIds aplica ao carregar.
+  if (next.ronin_breath != null
+      && !getBreathVariants(next).some(b => b.id === next.ronin_breath)) {
+    next.ronin_breath = null;
+  }
+  return next;
 }
 
 /**
@@ -1588,6 +1588,9 @@ export function getStatGroups(stats, classId, lang) {
   return groups.filter(g => {
     const ALWAYS_SHOW = ['survival','resolve','leg'];
     if (ALWAYS_SHOW.includes(g.groupId)) return true;
+    // Os cartões de recarga das Armas Fantasma moram no grupo de recargas
+    // (StatsPanel): com AF equipada ele aparece mesmo sem abilityCDR.
+    if (g.groupId === 'cooldowns' && (g.gw1 || g.gw2)) return true;
     // Mostra se ao menos um stat tem valor > base
     return g.stats && g.stats.some(s => s.value !== s.base);
   });

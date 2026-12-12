@@ -7,7 +7,10 @@
 
 ## [Não lançado]
 
-_Nada ainda._
+### Corrigido
+- **Os cartões de recarga das Armas Fantasma aparecem no painel mesmo sem redução da recarga da habilidade.** Antes, sem ela, o grupo de recargas sumia e levava os cartões junto, enquanto o texto exportado os mostrava (C1 da `/sondar` do motor de cálculo).
+- **Trocar ou desmarcar a técnica do tier III do Ronin limpa a variante do Sopro que deixou de existir.** Antes, o cartão do Supremo ficava sem variante destacada, e a escolha antiga voltava sozinha ao re-selecionar a técnica (C2).
+- **O limite de Magistrais é contado num lugar só e lê o amuleto pelo item efetivo** (`checkLegendaryLimit`, usado também pela trava de troca de técnica). Sem efeito visível hoje (C6).
 
 ---
 

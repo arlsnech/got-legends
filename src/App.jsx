@@ -784,16 +784,15 @@ function TechniquesPanel({ build, setBuild, lang, layoutMode }) {
       .filter(f => f.s === 'legSlots')
       .reduce((a, f) => a + f.v, 0) ?? 0
     if (legSlotsLost === 0) return true
-    // How many legendary items are currently equipped?
-    const legUsed = Object.values(build.gear)
-      .filter(s => s.itemId && getItem(s.itemId)?.leg).length
+    // Quantos magistrais estão equipados e o limite atual: uma conta só,
+    // a do checkLegendaryLimit (lê o amuleto pelo item efetivo)
+    const { used: legUsed, limit: currentLimit } = checkLegendaryLimit(build)
     // What would the new limit be?
     const newTech = incomingId && incomingId !== currentId
       ? cls.techs.find(t => t.id === incomingId) : null
     const legSlotsGained = newTech?.fx
       .filter(f => f.s === 'legSlots')
       .reduce((a, f) => a + f.v, 0) ?? 0
-    const currentLimit = checkLegendaryLimit(build).limit
     const newLimit = currentLimit - legSlotsLost + legSlotsGained
     return legUsed <= newLimit
   }

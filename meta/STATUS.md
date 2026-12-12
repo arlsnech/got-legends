@@ -51,7 +51,7 @@
 
 ## 🔧 Em Progresso
 
-- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: o motor de cálculo. A `/sondar` rodou `[relatório 261211-1808]` e deu sete candidatos (backlog); falta o dono escolher quais viram conserto.
+- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: o motor de cálculo. A `/sondar` rodou `[relatório 261211-1808]` e deu sete candidatos; C1, C2 e C6 consertados pelo chat em 2026-12-12, a conferir na tela pelo dono. C3 e C7 pesquisados na comunidade, com proposta (backlog).
 - **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
@@ -76,13 +76,11 @@ _Nada._
 - [ ] **Permissão do `npm run medir:texto` no `.claude/settings.json`:** a verificação de segurança barrou o chat de acrescentá-la (2026-12-11). Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentar `"Bash(npm run medir:texto:*)"` ao `allow` à mão.
 - [ ] **A falha do botão Imagem nunca foi conferida na tela.** Os candidatos C1–C10 da `/sondar` de 2026-12-10 viraram a `wo0060` (DEC-045).
 - [ ] **Candidatos da `/sondar` do motor de cálculo** (relatório `261211-1808`, em `notas-arquivadas\`). São hipóteses: nenhum foi conferido na tela.
-  - **C1** — os cartões de recarga das Armas Fantasma somem do painel quando a build não reduz a recarga da habilidade: o grupo `cooldowns` do `getStatGroups` só entra se `abilityCDR` muda, e os cartões moram dentro dele (`StatsPanel`). O texto exportado os mostra. Confirmado na fonte pelo chat.
-  - **C2** — a variante do Sopro (Ronin) fica velha ao trocar a técnica do tier III: `selectTech` não mexe em `ronin_breath`; o cartão do Supremo fica sem variante destacada e a escolha antiga volta sozinha. O `dropUnknownIds` já limpa isso ao carregar. Confirmado na fonte pelo chat.
-  - **C3** — o bônus de Dano Supremo some do cartão do Supremo na Fúria do Samurai (o ramo `rage300` do `computeUltimate` não o devolve); com o Ofuscado do Assassino, a tela mostra só «×2» e o texto mostra «×2» e «+20%». **Pergunta de regra do jogo ao dono:** o bônus soma com o ×2?
+  - **C1, C2 e C6:** consertados em 2026-12-12 (CHANGELOG, `[Não lançado]`); falta a conferência na tela.
+  - **C3** — o bônus de Dano Supremo some do cartão do Supremo na Fúria do Samurai (o ramo `rage300` do `computeUltimate` não o devolve); com o Ofuscado do Assassino, a tela mostra só «×2» e o texto mostra «×2» e «+20%». **Pesquisa na comunidade (2026-12-12):** o Dano Supremo aumenta o dano da Fúria de Hachiman (LaggyGaming), e a Fúria 300% é a mesma Fúria com dois golpes; nenhuma fonte achada diz como o +100% do Ofuscado se combina com o Dano Supremo (soma ou multiplica). **Proposta** `[proposto pelo assistente]`: o ramo `rage300` devolve o bônus como os outros, e o cartão do Supremo mostra «×2» e «+20%» lado a lado, como o texto já faz, sem compor os dois num número.
   - **C4** — a base de HP (100) e de Determinação (3) declarada em três lugares, mais literais `?? 100`/`?? 3` no `App.jsx`. Concordam hoje.
   - **C5** — código morto na cadeia: `applyPropSlot` e `applyPerkFx` (as vivas são as `…WithItem`), `propStep`, quatro funções do `data.js`, `filterStats` (identidade), o valor de `SK_TYPE` nunca lido, o `strikes` do Ronin.
-  - **C6** — o limite de Magistrais calculado em quatro lugares (a armadilha 8 do CONTEXT cita três; falta o `canChangeTech` do `App.jsx`), dois deles lendo o amuleto por `getItem` e não por `getEffectiveCharm`. Dão o mesmo resultado hoje.
-  - **C7** — o «Ao abater» do cartão da Arma Fantasma soma o −3s das Mãos Habilidosas, que fala de assassinato. **Pergunta de regra do jogo ao dono.**
+  - **C7** — o «Ao abater» do cartão da Arma Fantasma soma o −3s das Mãos Habilidosas. **Pesquisa na comunidade (2026-12-12):** a técnica dispara com Golpes Críticos e Assassinatos, não com abate (a descrição do jogo, a do próprio `data.js` e a LaggyGaming dizem o mesmo; um jogador no ResetEra relata que crítico em inimigo caído também conta). O cartão soma duas coisas que disparam por eventos diferentes. **Proposta** `[proposto pelo assistente]`: o cartão mostra uma linha «Ao abater: −Ns» só com o CDR por abate e outra «Crítico ou assassinato: −3s» para as Mãos Habilidosas, nos dois idiomas, e o texto exportado segue a tela.
 
 
 ---
@@ -112,3 +110,11 @@ _Nada._
 - O argumento da `/sondar`, que o chat entregou na conversa, voltou como arquivo criado à mão pelo dono na raiz do repo (`261211-1805.txt`): correção de processo no IDEAS. Ele e o relatório foram movidos para `notas-arquivadas\`, com o relatório da `wo0060`.
 
 **Pendente:** o dono escolhe quais candidatos viram conserto e responde às duas perguntas de regra do jogo (C3, C7).
+
+### 2026-12-12 — Chat: consertos C1, C2 e C6 do motor, e a pesquisa do C3 e do C7
+
+- O bloco anterior entrou: `582fe5a` = `origin/main` `[medido pelo chat]`.
+- O dono pediu os consertos C1, C2 e o alinhamento do C6, e a pesquisa das regras do C3 e do C7 na comunidade `[relatado pelo dono, 2026-12-12]`. **Fecha o «Pendente» da entrada acima**, menos a decisão do C3 e do C7, que volta com proposta.
+- Gravado pelo chat: `getStatGroups` (C1), `selectTech` (C2), `checkLegendaryLimit` e `canChangeTech` (C6), a armadilha 8 do CONTEXT, CHANGELOG. Na cópia do HEAD: build verde, `medir:link` com a mesma tabela, `medir:texto` sem parte acima de 2.000, prova pelo Node 8/8.
+
+**Pendente:** a conferência na tela de C1, C2 e C6 (roteiro no log de 2026-12-12) e a decisão das propostas do C3 e do C7.
