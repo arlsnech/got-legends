@@ -7,6 +7,14 @@
 
 ## [Não lançado]
 
+_Nada ainda._
+
+---
+
+## [1.1.6] — 2026-12-12
+
+> Consertos da troca de classe achados pela `/sondar` da tela de edição, conferidos na tela pelo dono: sem vantagem dupla, sem propriedade ou vantagem fantasma no amuleto Magistral, e clicar na classe já ativa não apaga mais a build (E1, E2, E3). Também a limpeza interna do motor (C4 e C5), sem efeito no produto. Tag Git `v1.1.6` no commit desta versão, na `main`.
+
 ### Corrigido
 - **Trocar de classe não deixa mais a mesma vantagem duas vezes** num item cujo perk obrigatório da classe nova já estava na Vantagem II (E1 da `/sondar` da tela de edição).
 - **Trocar de classe limpa do amuleto Magistral vinculado a propriedade e a vantagem exclusivas da classe antiga**, que não existem para a nova (E2).

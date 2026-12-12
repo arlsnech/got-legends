@@ -12,7 +12,7 @@
 
 ## Versão Atual
 
-**[1.1.5]** — 2026-12-12 — consertos do motor de cálculo da `/sondar` de 2026-12-11 (C1, C2, C3, C6, C7), conferidos na tela pelo dono; tag Git `v1.1.5` na `main`. Antes: **[1.1.4]** (2026-12-11), o texto exportado em partes (DEC-046) e o `npm run medir:texto`; **[1.1.3]** (2026-12-11), consertos da exportação (`wo0060`, DEC-045), `npm run medir:link` (DEC-043) e a saída do `npm run deploy` e de `src/v1`–`v4`; **[1.1.2]** (2026-12-03), toda porta de entrada limpa o que não existe ou não vale no lugar (`wo0053`, DEC-042); **[1.1.1]** (2026-12-01), consertos da entrada de builds e da tela (`wo0047`, `wo0050`, DEC-041); **[1.1.0]** (2026-11-26), entrada e saída de builds (DEC-038, DEC-040).
+**[1.1.6]** — 2026-12-12 — consertos da troca de classe da `/sondar` da tela de edição (E1, E2, E3), conferidos na tela pelo dono, e a limpeza interna do motor (C4, C5); tag Git `v1.1.6` na `main`. Antes: **[1.1.5]** (2026-12-12), consertos do motor de cálculo (C1, C2, C3, C6, C7); **[1.1.4]** (2026-12-11), o texto exportado em partes (DEC-046) e o `npm run medir:texto`; **[1.1.3]** (2026-12-11), consertos da exportação (`wo0060`, DEC-045), `npm run medir:link` (DEC-043) e a saída do `npm run deploy` e de `src/v1`–`v4`; **[1.1.2]** (2026-12-03), toda porta de entrada limpa o que não existe ou não vale no lugar (`wo0053`, DEC-042); **[1.1.1]** (2026-12-01), consertos da entrada de builds e da tela (`wo0047`, `wo0050`, DEC-041); **[1.1.0]** (2026-11-26), entrada e saída de builds (DEC-038, DEC-040).
 
 ---
 
@@ -51,7 +51,7 @@
 
 ## 🔧 Em Progresso
 
-- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-12]`: a tela de edição. A `/sondar` rodou `[relatório 261212-1631]`; E1, E2, E3 e E6 consertados pelo chat em 2026-12-12, a conferir na tela; E4 fica, E5 virou armadilha, E7 foi para o IDEAS.
+- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Nada em curso: as passadas do motor de cálculo e da tela de edição estão fechadas e lançadas (1.1.5 e 1.1.6). Próxima frente a escolher (backlog).
 - **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
@@ -72,12 +72,10 @@ _Nada._
 ## 📋 Backlog (curto prazo — acionáveis no próximo turno)
 
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
-- A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). A terceira, o motor de cálculo (`/sondar` de 2026-12-11), tem candidatos abaixo. Outras áreas, quando o dono pedir.
+- A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem quatro áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27), a exportação de texto e imagem (2026-12-10, `wo0060`), o motor de cálculo (2026-12-11, 1.1.5) e a tela de edição (2026-12-12, 1.1.6). Outras áreas, quando o dono pedir.
 - [ ] **Permissão do `npm run medir:texto` no `.claude/settings.json`:** a verificação de segurança barrou o chat de acrescentá-la (2026-12-11). Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentar `"Bash(npm run medir:texto:*)"` ao `allow` à mão.
-- [ ] **Candidatos da `/sondar` da tela de edição** (relatório `261212-1631`, em `notas-arquivadas\`).
-  - **E1, E2, E3 e E6:** consertados em 2026-12-12 (CHANGELOG, `[Não lançado]`); falta a conferência na tela. **E5:** armadilha 24 do CONTEXT. **E7:** no IDEAS, com gatilho.
-  - **E4** — o `PerkRow` mostra o perk obrigatório travado mesmo quando o estado guarda outro; só build de fora alcança isso, porque o `dropUnknownIds` declara que não confere perk obrigatório (decisão da DEC-042). Fica como está, por decisão do dono `[relatado pelo dono, 2026-12-12]`.
-- A passada do motor de cálculo (`/sondar` de 2026-12-11) está fechada: C1, C2, C3, C6 e C7 na 1.1.5; C4 e C5 limpos em 2026-12-12 (`[Não lançado]`). O que ficou sem resposta no C3 está no IDEAS.
+- A passada da tela de edição (`/sondar` de 2026-12-12) está fechada: E1, E2, E3 e E6 na 1.1.6; E5 é a armadilha 24 do CONTEXT; E7 está no IDEAS. Fica aberto só o **E4** — o `PerkRow` mostra o perk obrigatório travado mesmo quando o estado guarda outro; só build de fora alcança isso, porque o `dropUnknownIds` declara que não confere perk obrigatório (decisão da DEC-042). Fica como está, por decisão do dono `[relatado pelo dono, 2026-12-12]`.
+- A passada do motor de cálculo (`/sondar` de 2026-12-11) está fechada: C1, C2, C3, C6 e C7 na 1.1.5; C4 e C5 limpos na 1.1.6. O que ficou sem resposta no C3 está no IDEAS.
 
 
 ---
@@ -154,3 +152,10 @@ _Nada._
 - Gravado pelo chat: no `changeClass`, a classe já ativa devolve a mesma build (E3), o `perk2` sai quando é o perk obrigatório novo (E1), `linkedClass` só no amuleto (E6), e o resultado passa pelo `dropUnknownIds` (E2). Armadilha 24 no CONTEXT; o `CLAUDE.md` e as Instruções deixaram de dizer quantas armadilhas há. Na cópia do HEAD: build verde, `medir:link` e `medir:texto` iguais, prova pelo Node com 9.000 trocas de classe sem vantagem dupla, sem propriedade ou vantagem fora do item efetivo e sem `linkedClass` fora do amuleto.
 
 **Pendente:** a conferência na tela (roteiro no log de 2026-12-12) e colar as Instruções no painel do Projeto.
+
+### 2026-12-12 — Chat: versão 1.1.6
+
+- O bloco anterior entrou: `7035e28` = `origin/main`, junto com o `a9293bb` que tinha ficado só no local `[medido pelo chat]`. **Roteiro 1–4 da troca de classe: certo**, e as Instruções foram coladas no painel `[relatado pelo dono, 2026-12-12]` (o texto do painel no contexto já diz «A lista inteira está no CONTEXT.md» `[medido pelo chat]`). O dono pediu o corte da 1.1.6 `[relatado pelo dono]`. **Fecha o «Pendente» da entrada acima.**
+- CHANGELOG: `[Não lançado]` esvaziado e `[1.1.6] — 2026-12-12` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.6, trocados pelo nome do pacote; tag anotada `v1.1.6` pelo bloco de git. O app não lê a versão: sem build.
+
+**Pendente:** escolher a próxima frente (backlog).
