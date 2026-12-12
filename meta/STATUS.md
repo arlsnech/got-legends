@@ -51,7 +51,7 @@
 
 ## 🔧 Em Progresso
 
-- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: a `/sondar` do motor de cálculo, entregue pelo chat para o dono rodar no Code; o relatório `…-code-got-explore-motor-de-calculo.txt` volta na pasta-pai.
+- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: o motor de cálculo. A `/sondar` rodou `[relatório 261211-1808]` e deu sete candidatos (backlog); falta o dono escolher quais viram conserto.
 - **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
@@ -72,9 +72,17 @@ _Nada._
 ## 📋 Backlog (curto prazo — acionáveis no próximo turno)
 
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
-- A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). A terceira, o motor de cálculo, está em «Em Progresso». Outras áreas, quando o dono pedir.
+- A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). A terceira, o motor de cálculo (`/sondar` de 2026-12-11), tem candidatos abaixo. Outras áreas, quando o dono pedir.
 - [ ] **Permissão do `npm run medir:texto` no `.claude/settings.json`:** a verificação de segurança barrou o chat de acrescentá-la (2026-12-11). Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentar `"Bash(npm run medir:texto:*)"` ao `allow` à mão.
 - [ ] **A falha do botão Imagem nunca foi conferida na tela.** Os candidatos C1–C10 da `/sondar` de 2026-12-10 viraram a `wo0060` (DEC-045).
+- [ ] **Candidatos da `/sondar` do motor de cálculo** (relatório `261211-1808`, em `notas-arquivadas\`). São hipóteses: nenhum foi conferido na tela.
+  - **C1** — os cartões de recarga das Armas Fantasma somem do painel quando a build não reduz a recarga da habilidade: o grupo `cooldowns` do `getStatGroups` só entra se `abilityCDR` muda, e os cartões moram dentro dele (`StatsPanel`). O texto exportado os mostra. Confirmado na fonte pelo chat.
+  - **C2** — a variante do Sopro (Ronin) fica velha ao trocar a técnica do tier III: `selectTech` não mexe em `ronin_breath`; o cartão do Supremo fica sem variante destacada e a escolha antiga volta sozinha. O `dropUnknownIds` já limpa isso ao carregar. Confirmado na fonte pelo chat.
+  - **C3** — o bônus de Dano Supremo some do cartão do Supremo na Fúria do Samurai (o ramo `rage300` do `computeUltimate` não o devolve); com o Ofuscado do Assassino, a tela mostra só «×2» e o texto mostra «×2» e «+20%». **Pergunta de regra do jogo ao dono:** o bônus soma com o ×2?
+  - **C4** — a base de HP (100) e de Determinação (3) declarada em três lugares, mais literais `?? 100`/`?? 3` no `App.jsx`. Concordam hoje.
+  - **C5** — código morto na cadeia: `applyPropSlot` e `applyPerkFx` (as vivas são as `…WithItem`), `propStep`, quatro funções do `data.js`, `filterStats` (identidade), o valor de `SK_TYPE` nunca lido, o `strikes` do Ronin.
+  - **C6** — o limite de Magistrais calculado em quatro lugares (a armadilha 8 do CONTEXT cita três; falta o `canChangeTech` do `App.jsx`), dois deles lendo o amuleto por `getItem` e não por `getEffectiveCharm`. Dão o mesmo resultado hoje.
+  - **C7** — o «Ao abater» do cartão da Arma Fantasma soma o −3s das Mãos Habilidosas, que fala de assassinato. **Pergunta de regra do jogo ao dono.**
 
 
 ---
@@ -96,3 +104,11 @@ _Nada._
 - Argumento da `/sondar` entregue no chat, só com o material (sem lista de suspeitas, como a skill manda).
 
 **Pendente:** o dono roda a `/sondar` no Code; o chat lê o relatório inteiro e leva os candidatos ao backlog.
+
+### 2026-12-12 — Chat: o relatório da /sondar do motor de cálculo
+
+- O bloco da 1.1.4 entrou: `d32b560` = `origin/main`, tag `v1.1.4` `[medido pelo chat]`. A `/sondar` rodou `[relatório 261211-1808]`. **Fecha o «Pendente» da entrada acima.**
+- Relatório lido inteiro: sete candidatos (C1–C7) no backlog; C1 e C2 confirmados pelo chat na fonte. O que a passada olhou e não achou: 405 props, 81 fx e 12.000 builds de fuzz sem NaN, sem limite de Magistrais violado, sem unidade ou escala trocada.
+- O argumento da `/sondar`, que o chat entregou na conversa, voltou como arquivo criado à mão pelo dono na raiz do repo (`261211-1805.txt`): correção de processo no IDEAS. Ele e o relatório foram movidos para `notas-arquivadas\`, com o relatório da `wo0060`.
+
+**Pendente:** o dono escolhe quais candidatos viram conserto e responde às duas perguntas de regra do jogo (C3, C7).

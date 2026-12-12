@@ -287,6 +287,10 @@ Nos prompts antigos o autor cogitou **remover o modo Estatístico** caso desse t
 
 ## 🔧 Correções de processo
 
+### 2026-12-12 — O argumento da /sondar entregue colado, e não como arquivo
+
+Em 2026-12-11 o chat entregou o argumento da `/sondar` do motor de cálculo (874 caracteres) num bloco para colar no Code. O dono o salvou à mão num arquivo, `261211-1805.txt`, na raiz do repositório, e passou o arquivo ao Code. O CEREBRO já dizia, em «Ao final da conversa»: o pedido de medição é um arquivo, e se o dono precisou criá-lo à mão, o pedido estava errado. **Regra que fica:** argumento de `/sondar` que passe de uma linha curta vai gravado pelo chat num arquivo da pasta-pai (`AAMMDD-HHMM-sondar-<alvo>.md`), e o bloco entregue ao dono é só `/sondar <caminho do arquivo>`.
+
 ### 2026-12-10 — Proposta de conserto antes de ler o código que ela muda
 
 Ao triar o C5 da `/sondar` da exportação, o chat propôs ao dono «montar o link na hora do clique» sem ter lido o `useEffect` que monta o link — e o comentário dele dizia por que não: o Safari recusa a área de transferência depois de esperar uma promessa (análise 261116). O dono aprovou a proposta errada; a leitura na hora de gravar a pegou, e o desenho mudou antes de virar código (DEC-045). **Regra que fica:** a recomendação de conserto que vai para o dono decidir nasce da leitura do trecho que ela muda, não do relatório que apontou o defeito.
