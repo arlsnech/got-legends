@@ -301,26 +301,6 @@ function applyFx(acc, fx) {
 }
 
 /**
- * Lê o valor de uma prop de um slot do gear e adiciona ao acumulador.
- * @param {Object} acc  acumulador
- * @param {Object} slot slotState { itemId, p1, p2, perk1, perk2 }
- * @param {string} slotName 'p1' | 'p2'
- */
-function applyPropSlot(acc, slot, slotName) {
-  const propState = slot[slotName];
-  if (!propState || !propState.propId || propState.value === 0) return;
-  const item = getItem(slot.itemId);
-  if (!item) return;
-  const propDef = item.props.find(p => p.id === propState.propId);
-  if (!propDef) return;
-  const sk = propDef.sk;
-  if (!SK_TYPE[sk]) return;
-  // Para props de GW: distinguir gw1 vs gw2 baseado no tipo do item
-  const resolvedSk = resolveGWSk(sk, item.type);
-  acc[resolvedSk] = (acc[resolvedSk] ?? 0) + propState.value;
-}
-
-/**
  * Resolve a sk de uma prop de Arma Fantasma para o canal correto.
  * Props de GW no próprio item: 'gw1CDR' / 'gw1CDRonKill' para gw1,
  * 'gw2CDR' / 'gw2CDRonKill' para gw2.
@@ -336,19 +316,6 @@ function resolveGWSk(sk, itemType) {
     if (sk === 'gw2CDRonKill') return 'gw2CDRonKill';
   }
   return sk;
-}
-
-/**
- * Aplica os efeitos estáticos de um perk (fx[]) ao acumulador.
- * Perks sem fx[] são informativos — não contribuem para stats numéricos.
- */
-function applyPerkFx(acc, perkId, itemId, charmEffective) {
-  // O item pode ser o charm efetivo (com classBinding resolvido)
-  const item = charmEffective ?? getItem(itemId);
-  if (!item) return;
-  const perk = item.perks.find(p => p.id === perkId);
-  if (!perk || !perk.fx) return;
-  perk.fx.forEach(fx => applyFx(acc, fx));
 }
 
 // ─── COMPUTESTATS — FUNÇÃO PRINCIPAL ─────────────────────────
@@ -1501,7 +1468,7 @@ export function getStatGroups(stats, classId, lang) {
     {
       groupId: 'melee',
       label:   t.grp_melee,
-      stats: filterStats([
+      stats: [
         { key: 'meleeDamage',        label: t.meleeDamage,        value: stats.meleeDamage,        unit: '%', base: 0 },
         { key: 'meleeStaggerDamage', label: t.meleeStaggerDamage, value: stats.meleeStaggerDamage, unit: '%', base: 0 },
         { key: 'parryWindow',        label: t.parryWindow,        value: stats.parryWindow,        unit: '%', base: 0 },
@@ -1510,24 +1477,24 @@ export function getStatGroups(stats, classId, lang) {
         { key: 'assassinDamage',     label: t.assassinDamage,     value: stats.assassinDamage,     unit: '%', base: 0 },
         { key: 'assassinOnStagger',  label: t.assassinOnStagger,  value: stats.assassinOnStagger,  unit: '%', base: 0 },
         { key: 'assassinFromAbove',  label: t.assassinFromAbove,  value: stats.assassinFromAbove,  unit: '%', base: 0 },
-      ]),
+      ],
     },
     {
       groupId: 'ranged',
       label:   t.grp_ranged,
-      stats: filterStats([
+      stats: [
         { key: 'rangedDamage',    label: t.rangedDamage,    value: stats.rangedDamage,    unit: '%', base: 0 },
         { key: 'headshotDamage',  label: t.headshotDamage,  value: stats.headshotDamage,  unit: '%', base: 0 },
         { key: 'headshotDmgClose',label: t.headshotDmgClose,value: stats.headshotDmgClose,unit: '%', base: 0 },
         { key: 'drawSpeed',       label: t.drawSpeed,       value: stats.drawSpeed,       unit: '%', base: 0 },
         { key: 'reloadSpeed',     label: t.reloadSpeed,     value: stats.reloadSpeed,     unit: '%', base: 0 },
         { key: 'projectileSpeed', label: t.projectileSpeed, value: stats.projectileSpeed, unit: '%', base: 0 },
-      ]),
+      ],
     },
     {
       groupId: 'special',
       label:   t.grp_special,
-      stats: filterStats([
+      stats: [
         { key: 'ghostWeaponDamage',label: t.ghostWeaponDamage,value: stats.ghostWeaponDamage,unit: '%', base: 0 },
         { key: 'ultimateDamage',   label: t.ultimateDamage,   value: stats.ultimateDamage,   unit: '%', base: 0 },
         { key: 'fireDamage',       label: t.fireDamage,       value: stats.fireDamage,       unit: '%', base: 0 },
@@ -1536,14 +1503,14 @@ export function getStatGroups(stats, classId, lang) {
         { key: 'oniDamage',        label: t.oniDamage,        value: stats.oniDamage,        unit: '%', base: 0 },
         { key: 'staggeredDamage',  label: t.staggeredDamage,  value: stats.staggeredDamage,  unit: '%', base: 0 },
         { key: 'blastRadius',      label: t.blastRadius,      value: stats.blastRadius,      unit: '%', base: 0 },
-      ]),
+      ],
     },
     {
       groupId: 'cooldowns',
       label:   t.grp_cooldowns,
-      stats: filterStats([
+      stats: [
         { key: 'abilityCDR', label: t.abilityCDR, value: stats.abilityCDR, unit: '%', base: 0 },
-      ]),
+      ],
       // GW1 e GW2 são exibidos como sub-cards separados pelo App.jsx
       gw1: stats.gw1,
       gw2: stats.gw2,
@@ -1552,43 +1519,43 @@ export function getStatGroups(stats, classId, lang) {
     {
       groupId: 'stealth',
       label:   t.grp_stealth,
-      stats: filterStats([
+      stats: [
         { key: 'stealth', label: t.stealth, value: stats.stealth, unit: 'pts', base: 0 },
-      ]),
+      ],
     },
     // Específicos de classe — exibidos somente quando relevante
     ...(classId === 'samurai' ? [{
       groupId: 'samurai_class',
       label:   t.grp_class_specific,
-      stats: filterStats([
+      stats: [
         { key: 'spiritPullTargets',    label: t.spiritPullTargets,    value: stats.spiritPullTargets,    unit: '',  base: 0 },
         { key: 'explosiveBladeRadius', label: t.explosiveBladeRadius, value: stats.explosiveBladeRadius, unit: '%', base: 0 },
-      ]),
+      ],
     }] : []),
     ...(classId === 'hunter' ? [{
       groupId: 'hunter_class',
       label:   t.grp_class_specific,
-      stats: filterStats([
+      stats: [
         { key: 'hunterAbilityRadius', label: t.hunterAbilityRadius, value: stats.hunterAbilityRadius, unit: '%', base: 0 },
-      ]),
+      ],
     }] : []),
     ...(classId === 'ronin' ? [{
       groupId: 'ronin_class',
       label:   t.grp_class_specific,
-      stats: filterStats([
+      stats: [
         { key: 'aromaticoRadius',    label: t.aromaticoRadius,    value: stats.aromaticoRadius,    unit: '%', base: 0 },
         { key: 'aromaticoDuration',  label: t.aromaticoDuration,  value: stats.aromaticoDuration,  unit: '%', base: 0 },
         { key: 'healingSpiritRadius',label: t.healingSpiritRadius,value: stats.healingSpiritRadius,unit: '%', base: 0 },
         { key: 'weakeningBurstRadius',label:t.weakeningBurstRadius,value:stats.weakeningBurstRadius,unit:'%', base: 0 },
-      ]),
+      ],
     }] : []),
     ...(classId === 'assassin' ? [{
       groupId: 'assassin_class',
       label:   t.grp_class_specific,
-      stats: filterStats([
+      stats: [
         { key: 'toxicVanishRadius', label: t.toxicVanishRadius, value: stats.toxicVanishRadius, unit: '%', base: 0 },
         { key: 'vanishDuration',    label: t.vanishDuration,    value: stats.vanishDuration,    unit: '%', base: 0 },
-      ]),
+      ],
     }] : []),
   ];
 
@@ -1604,10 +1571,6 @@ export function getStatGroups(stats, classId, lang) {
   });
 }
 
-/** Filtra stats que tem valor 0 (não alterados) para omissão nos grupos secundários. */
-function filterStats(stats) {
-  return stats; // Deixa todos — App.jsx decide qual destacar
-}
 
 // ─── LABELS PT/EN ─────────────────────────────────────────────
 
@@ -1829,15 +1792,4 @@ export function propValueForDisplay(value, unit) {
 export function propValueFromDisplay(displayValue, unit) {
   if (unit === '%') return displayValue / 100;
   return displayValue;
-}
-
-/**
- * Retorna o step de incremento para uma prop (para botões ▲▼).
- * @param {Object} prop
- * @returns {number}
- */
-export function propStep(prop) {
-  if (!prop) return 1;
-  if (prop.u === '%') return 0.01;  // 1% de cada vez
-  return 1;                          // pts/s: 1 de cada vez
 }

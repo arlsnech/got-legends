@@ -7,7 +7,8 @@
 
 ## [Não lançado]
 
-_Nada ainda._
+### Removido
+- Código e dados que nada usava no motor de cálculo, e a base de HP e de Determinação escrita num lugar só (C4 e C5 da `/sondar` do motor). Sem efeito no produto: 6.000 builds dão o mesmo resultado antes e depois.
 
 ---
 

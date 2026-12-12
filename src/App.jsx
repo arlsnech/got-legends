@@ -15,6 +15,7 @@ import {
   propValueFromDisplay, formatCd,
   encodeBuildLink, decodeBuildLink, serializeBuild, deserializeBuild,
   changeClass, randomBuild,
+  BASE_HP, BASE_RESOLVE,
   splitForMessage, MESSAGE_MAX,
   LABELS_PT, LABELS_EN,
 } from './logic.js'
@@ -134,19 +135,17 @@ const DET_CIRCLE_SIZE = 12    // px — diâmetro dos círculos de Determinaçã
 function HpResolveBar({ stats, lang }) {
   if (!stats) return null
 
-  const hp      = stats.maxHP     ?? 100
-  const resolve = stats.maxResolve ?? 3
+  const hp      = stats.maxHP     ?? BASE_HP
+  const resolve = stats.maxResolve ?? BASE_RESOLVE
 
   // ── HP — representa SOMENTE o bônus acima da base ───────────
   // Bônus máx possível = 25 (técnica Defensor nível máx)
-  const BASE_HP_VAL  = 100
-  const hpBonus      = Math.max(0, hp - BASE_HP_VAL)
+  const hpBonus      = Math.max(0, hp - BASE_HP)
   const hasBonus     = hpBonus > 0
   const bonusWidth   = hpBonus * HP_BONUS_SCALE  // largura extra em px, sem teto
 
   // ── DETERMINAÇÃO — mostra SOMENTE os círculos ativos ────────
   // 1–3 = dourado (base), 4+ = verde (bônus de técnica)
-  const BASE_RESOLVE_VAL = 3
   const totalCircles = resolve
 
   return (
@@ -162,7 +161,7 @@ function HpResolveBar({ stats, lang }) {
           {lang === 'en' ? 'RES' : 'DET'}
         </span>
         {Array.from({ length: totalCircles }).map((_, i) => {
-          const isBonus = i >= BASE_RESOLVE_VAL
+          const isBonus = i >= BASE_RESOLVE
           return (
             <div key={i} style={{
               width:  DET_CIRCLE_SIZE,
@@ -2413,8 +2412,8 @@ function generateBuildText({ build, stats, lang, buildName, mode, includeShareCo
     lines.push(L ? '**Statistics:**' : '**Estatísticas:**')
 
     // HP e DET sempre aparecem (conforme solicitado)
-    const hp = stats.maxHP ?? 100
-    const resolve = stats.maxResolve ?? 3
+    const hp = stats.maxHP ?? BASE_HP
+    const resolve = stats.maxResolve ?? BASE_RESOLVE
     lines.push(`  HP: ${hp}`)
     lines.push(`  ${L ? 'Resolve' : 'Determinação'}: ${resolve}`)
 
@@ -2945,8 +2944,8 @@ function paintHeader(pen, { build, stats, cls, L, buildName, icons, C }) {
   }
 
   const leg     = checkLegendaryLimit(build)
-  const hp      = stats?.maxHP ?? 100
-  const resolve = stats?.maxResolve ?? 3
+  const hp      = stats?.maxHP ?? BASE_HP
+  const resolve = stats?.maxResolve ?? BASE_RESOLVE
   const vitalFt = `700 ${IMG_FS.vital}px ${IMG_FONT}`
   const labelW  = 26
 
@@ -3285,8 +3284,8 @@ function paintBuildImage(ctx, draw, { build, stats, lang, buildName, mode, icons
       // HP e Determinação SEMPRE, mesmo no valor base (DEC-022). Aparecem
       // também na faixa do cabeçalho, de propósito: lá são sinais vitais em
       // todos os modos, aqui são linha da tabela.
-      { label: 'HP', value: String(stats.maxHP ?? 100) },
-      { label: L ? 'Resolve' : 'Determinação', value: String(stats.maxResolve ?? 3) },
+      { label: 'HP', value: String(stats.maxHP ?? BASE_HP) },
+      { label: L ? 'Resolve' : 'Determinação', value: String(stats.maxResolve ?? BASE_RESOLVE) },
     ]
     for (const group of getStatGroups(stats, build.classId, lang)) {
       for (const s of group.stats) {

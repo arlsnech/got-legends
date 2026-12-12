@@ -51,7 +51,7 @@
 
 ## 🔧 Em Progresso
 
-- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: o motor de cálculo. A `/sondar` rodou `[relatório 261211-1808]` e deu sete candidatos; C1, C2, C3, C6 e C7 consertados, conferidos na tela pelo dono e lançados na 1.1.5 (2026-12-12). Restam C4 e C5 no backlog, sem efeito visível.
+- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-12]`: a `/sondar` da tela de edição, com o material em `261212-1621-sondar-tela-de-edicao.md` na pasta-pai; o relatório volta na pasta-pai. Antes: o motor de cálculo, fechado na 1.1.5 e na limpeza C4/C5.
 - **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
@@ -74,11 +74,8 @@ _Nada._
 - [ ] **Cópias soltas de `GUIA_COMPLETO*.md`** em `notas-arquivadas\` (pasta-pai): as duas têm o mesmo md5 (`7fa3bda4…`) que `meta/legacy/GUIA_COMPLETO_v4.md` no Git, antes de `c232da3` — que a tirou da árvore. O conteúdo está salvo no histórico; apagar ou manter é decisão do dono.
 - A passada de defeitos e segurança por área (pedido do dono, 2026-11-16) tem duas áreas feitas: as quatro entradas de dado (`/sondar` de 2026-11-27, sem achado pendente) e a exportação de texto e imagem (`/sondar` de 2026-12-10, candidatos abaixo). A terceira, o motor de cálculo (`/sondar` de 2026-12-11), tem candidatos abaixo. Outras áreas, quando o dono pedir.
 - [ ] **Permissão do `npm run medir:texto` no `.claude/settings.json`:** a verificação de segurança barrou o chat de acrescentá-la (2026-12-11). Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentar `"Bash(npm run medir:texto:*)"` ao `allow` à mão.
-- [ ] **A falha do botão Imagem nunca foi conferida na tela.** Os candidatos C1–C10 da `/sondar` de 2026-12-10 viraram a `wo0060` (DEC-045).
-- [ ] **Candidatos da `/sondar` do motor de cálculo** (relatório `261211-1808`, em `notas-arquivadas\`). São hipóteses: nenhum foi conferido na tela.
-  - **C1, C2, C3, C6 e C7:** consertados, conferidos na tela pelo dono e lançados na 1.1.5. O que ficou sem resposta no C3 (se o ×2 do Ofuscado e o Dano Supremo somam ou multiplicam) está no IDEAS.
-  - **C4** — a base de HP (100) e de Determinação (3) declarada em três lugares, mais literais `?? 100`/`?? 3` no `App.jsx`. Concordam hoje.
-  - **C5** — código morto na cadeia: `applyPropSlot` e `applyPerkFx` (as vivas são as `…WithItem`), `propStep`, quatro funções do `data.js`, `filterStats` (identidade), o valor de `SK_TYPE` nunca lido, o `strikes` do Ronin.
+- [ ] **A falha do botão Imagem nunca foi conferida na tela.** Roteiro entregue em 2026-12-12 (log do dia): a única falha que o botão trata é o `toBlob` não devolver o PNG, e ela se provoca pelo console do navegador. Espera a conferência do dono.
+- A passada do motor de cálculo (`/sondar` de 2026-12-11) está fechada: C1, C2, C3, C6 e C7 na 1.1.5; C4 e C5 limpos em 2026-12-12 (`[Não lançado]`). O que ficou sem resposta no C3 está no IDEAS.
 
 
 ---
@@ -130,3 +127,12 @@ _Nada._
 - CHANGELOG: `[Não lançado]` esvaziado e `[1.1.5] — 2026-12-12` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.5, trocados pelo nome do pacote; tag anotada `v1.1.5` pelo bloco de git. O app não lê a versão: sem build.
 
 **Pendente:** escolher a próxima frente (backlog).
+
+### 2026-12-12 — Chat: a /sondar da tela de edição preparada, C4 e C5 limpos, e o roteiro da falha do botão Imagem
+
+- O bloco da 1.1.5 entrou: `de8fbff` = `origin/main`, tag `v1.1.5` `[medido pelo chat]`. **Fecha o «Pendente» da entrada acima:** o dono escolheu, nesta ordem, a `/sondar` da tela de edição, a limpeza do C4 e do C5 e a conferência da falha do botão Imagem `[relatado pelo dono, 2026-12-12]`.
+- **`/sondar`:** o material foi gravado num arquivo da pasta-pai (`261212-1621-sondar-tela-de-edicao.md`), como manda a correção de processo de 2026-12-12; o bloco do dono é só `/sondar <arquivo>`.
+- **C4 e C5:** gravados pelo chat. O `App.jsx` importa `BASE_HP` e `BASE_RESOLVE` do `logic.js` no lugar dos literais; saem o `hp`/`res` das classes e o `strikes` do Ronin no `data.js`, as quatro funções de consulta do `data.js`, `applyPropSlot`, `applyPerkFx`, `propStep` e `filterStats`. O valor do `SK_TYPE` (`flat`/`add`) fica: documenta o tipo e concorda com o `fx.t`. Prova de equivalência: 6.000 builds de semente fixa dão o mesmo hash (`computeStats`, `getStatGroups` PT e EN, `checkLegendaryLimit`) no código antigo e no novo; build verde; `medir:link` e `medir:texto` iguais.
+- **Botão Imagem:** roteiro no log de 2026-12-12; a falha se provoca trocando o `toBlob` pelo console do navegador.
+
+**Pendente:** o dono cola o bloco, roda a `/sondar` no Code e confere o roteiro do C4/C5 e do botão Imagem.

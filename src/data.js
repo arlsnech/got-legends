@@ -11,7 +11,6 @@ export const CLASSES = [
     id: "samurai",
     nPT: "Samurai", nEN: "Samurai",
     col: "#C0392B",
-    hp: 100, res: 3,
     ult: {
       id: "furia_de_hachiman",
       nPT: "Fúria de Hachiman", nEN: "Hachiman's Fury",
@@ -73,7 +72,6 @@ export const CLASSES = [
     id: "hunter",
     nPT: "Caçadora", nEN: "Hunter",
     col: "#2475AD",
-    hp: 100, res: 3,
     ult: {
       id: "olho_de_uchitsune",
       cmd: "L1+R1",
@@ -134,12 +132,11 @@ export const CLASSES = [
     id: "ronin",
     nPT: "Ronin", nEN: "Ronin",
     col: "#8E44AD",
-    hp: 100, res: 3,
     ult: {
       id: "sopro_de_izanami",
       cmd: "L1+R1",
       nPT: "Sopro de Izanami", nEN: "Breath of Izanami",
-      cost: 3, strikes: 1,
+      cost: 3,
       dPT: "Revive todos os aliados incapacitados. Custa 3 Determinação.",
       dEN: "Revive all downed allies. Costs 3 Resolve."
     },
@@ -192,7 +189,6 @@ export const CLASSES = [
     id: "assassin",
     nPT: "Assassino", nEN: "Assassin",
     col: "#27AE60",
-    hp: 100, res: 3,
     ult: {
       id: "golpe_sombrio",
       cmd: "L1+R1",
@@ -1018,35 +1014,6 @@ export const GEAR = [
     ]
   }
 ];
-
-// ─── HELPERS DE CONSULTA ─────────────────────────────────────
-
-/** Retorna todos os itens de um tipo para uma classe */
-export function getGearForClass(type, classId) {
-  return GEAR.filter(g => {
-    if (g.type !== type) return false;
-    if (!g.by) return true;              // sem restrição = qualquer classe
-    return g.by.includes(classId);
-  });
-}
-
-/** Resolve props de P1 ou P2 para um item */
-export function getPropsForSlot(itemId, slot) {
-  const item = GEAR.find(g => g.id === itemId);
-  if (!item) return [];
-  return item.props.filter(p => p.sl.includes(slot));
-}
-
-/** Retorna os perks disponíveis para um item */
-export function getPerks(itemId) {
-  const item = GEAR.find(g => g.id === itemId);
-  return item ? item.perks : [];
-}
-
-/** Verifica se dois props são iguais (para bloquear P1 = P2) */
-export function sameStatKey(propA, propB) {
-  return propA && propB && propA.sk === propB.sk;
-}
 
 // ─── MAPEAMENTO: slot de equipamento → tipos de gear ────────
 export const SLOT_TYPES = {
