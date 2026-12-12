@@ -291,6 +291,14 @@ Nos prompts antigos o autor cogitou **remover o modo Estatístico** caso desse t
 
 ---
 
+## 📌 Feedback para o Kit de Contexto — leva de 2026-12-12
+
+- **Bloco de git colado não garante o push.** O dono colou o bloco e o `push` não saiu; só o `ahead 1` do `git status -sb` no turno seguinte mostrou. O ritual do kit pede `git status --short`, que não mostra isso. Sugestão: o ritual de turno usar `git status -sb` (mostra `ahead`/`behind` na primeira linha) em vez de `--short`.
+- **Argumento longo de skill do Code vai em arquivo, não colado:** a regra já estava no CEREBRO («Ao final da conversa», sobre medição), mas não se aplicava explicitamente ao argumento de `/sondar`. Sugestão: a skill `/sondar` aceitar um caminho de arquivo como material e o CEREBRO dizer isso na seção de sonda e exploração.
+- **O terminal do chat tem teto de ~3 min por chamada:** `npm ci` junto de outro passo passou do teto e a saída se perdeu. Sugestão: o GUIA, no método C, mandar instalar dependências numa chamada própria.
+
+---
+
 ## 🔧 Correções de processo
 
 ### 2026-12-12 — O argumento da /sondar entregue colado, e não como arquivo

@@ -711,3 +711,85 @@ Lote escolhido pelo dono `[relatado pelo dono, 2026-12-10]`: C1, C5, C6, C9, C4,
 Decisão do dono `[relatado pelo dono, 2026-12-11]`: D com A, nível padrão mantido. O chat gravou a `splitForMessage` no `logic.js`, a contagem e o botão «✂️ Parte N/M» no `ExportPanel`, e promoveu a sonda a `npm run medir:texto`. Na cópia do HEAD: build verde; 0 partes acima de 2.000 em 9.600 textos; `splitForMessage` 7 de 7; `medir:link` igual. A permissão do `medir:texto` no `.claude/settings.json` foi barrada pela verificação de segurança (o chat não muda permissão do executor). Análise passa a «Decidida». **Fecha o «Pendente» da entrada acima.**
 
 **Pendente:** o bloco de git e o roteiro de tela.
+
+---
+
+# Parte 6 — «Última Sessão», entradas de 2026-12-11 a 2026-12-12 (movidas em 2026-12-12)
+
+### 2026-12-11 — Chat: o texto em partes conferido na tela, e o fecho da conversa de 2026-12-03 a 2026-12-11
+
+- O bloco de git do texto em partes entrou: `a1dffa7` = `origin/main`, árvore limpa `[medido pelo chat]`.
+- **Roteiro de tela 1–7 do texto em partes: certo** `[relatado pelo dono, 2026-12-11]`. A análise 261211 passa a «Implementada». Fecha o «Pendente» da última entrada movida («o bloco de git e o roteiro de tela»).
+- **Transferência:** a conversa fecha aqui, a pedido do dono `[relatado pelo dono, 2026-12-11]`; a próxima abre pelo `261211-HANDOFF-BRIEF.md` da pasta-pai, que substitui o de 2026-12-03. A «Última Sessão» foi enxugada: as 11 entradas de 2026-12-03 a 2026-12-11 foram, sem edição, para a Parte 5 do `meta/STATUS-archive.md`; cada «Pendente» delas está fechado pela entrada seguinte.
+
+**Pendente:** escolher a próxima frente (backlog), e se corta a 1.1.4.
+
+### 2026-12-11 — Chat (conversa nova): versão 1.1.4 e a /sondar do motor de cálculo
+
+- O bloco do fecho entrou: `939122a` = `origin/main`, árvore limpa, sem «ahead» `[medido pelo chat]`.
+- O dono pediu o corte da 1.1.4 e a `/sondar` do motor de cálculo `[relatado pelo dono, 2026-12-11]`. CHANGELOG: `[Não lançado]` esvaziado e `[1.1.4] — 2026-12-11` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.4, trocados pelo nome do pacote; tag anotada `v1.1.4` pelo bloco de git. O app não lê a versão: sem build. **Fecha o «Pendente» da entrada acima.**
+- Argumento da `/sondar` entregue no chat, só com o material (sem lista de suspeitas, como a skill manda).
+
+**Pendente:** o dono roda a `/sondar` no Code; o chat lê o relatório inteiro e leva os candidatos ao backlog.
+
+### 2026-12-12 — Chat: o relatório da /sondar do motor de cálculo
+
+- O bloco da 1.1.4 entrou: `d32b560` = `origin/main`, tag `v1.1.4` `[medido pelo chat]`. A `/sondar` rodou `[relatório 261211-1808]`. **Fecha o «Pendente» da entrada acima.**
+- Relatório lido inteiro: sete candidatos (C1–C7) no backlog; C1 e C2 confirmados pelo chat na fonte. O que a passada olhou e não achou: 405 props, 81 fx e 12.000 builds de fuzz sem NaN, sem limite de Magistrais violado, sem unidade ou escala trocada.
+- O argumento da `/sondar`, que o chat entregou na conversa, voltou como arquivo criado à mão pelo dono na raiz do repo (`261211-1805.txt`): correção de processo no IDEAS. Ele e o relatório foram movidos para `notas-arquivadas\`, com o relatório da `wo0060`.
+
+**Pendente:** o dono escolhe quais candidatos viram conserto e responde às duas perguntas de regra do jogo (C3, C7).
+
+### 2026-12-12 — Chat: consertos C1, C2 e C6 do motor, e a pesquisa do C3 e do C7
+
+- O bloco anterior entrou: `582fe5a` = `origin/main` `[medido pelo chat]`.
+- O dono pediu os consertos C1, C2 e o alinhamento do C6, e a pesquisa das regras do C3 e do C7 na comunidade `[relatado pelo dono, 2026-12-12]`. **Fecha o «Pendente» da entrada acima**, menos a decisão do C3 e do C7, que volta com proposta.
+- Gravado pelo chat: `getStatGroups` (C1), `selectTech` (C2), `checkLegendaryLimit` e `canChangeTech` (C6), a armadilha 8 do CONTEXT, CHANGELOG. Na cópia do HEAD: build verde, `medir:link` com a mesma tabela, `medir:texto` sem parte acima de 2.000, prova pelo Node 8/8.
+
+**Pendente:** a conferência na tela de C1, C2 e C6 (roteiro no log de 2026-12-12) e a decisão das propostas do C3 e do C7.
+
+### 2026-12-12 — Chat: as propostas do C3 e do C7 aplicadas
+
+- O bloco anterior entrou: `213afd7` = `origin/main` `[medido pelo chat]`. **Roteiro 1–6 de C1, C2 e C6: certo** `[relatado pelo dono, 2026-12-12]`. O dono aprovou as duas propostas `[relatado pelo dono]`. **Fecha o «Pendente» da entrada acima.**
+- Gravado pelo chat: no `computeUltimate`, a Fúria 300% devolve o Dano Supremo; no `UltimateCard`, o bônus aparece na Fúria 300% e ao lado do ×2 do Ofuscado; no `computeGWCooldown`, as Mãos Habilidosas saem do `killCDR` para um `critCDR` próprio, com linha própria nos dois cartões de Arma Fantasma. Na cópia do HEAD: build verde, `medir:link` com a mesma tabela, `medir:texto` sem parte acima de 2.000, prova pelo Node 6/6.
+
+**Pendente:** a conferência na tela do C3 e do C7 (roteiro no log de 2026-12-12). Depois, cortar a 1.1.5 com os consertos do motor, se o dono quiser.
+
+### 2026-12-12 — Chat: versão 1.1.5
+
+- O bloco anterior entrou: `5007a4e` = `origin/main` `[medido pelo chat]`. **Roteiro 1–6 do C3 e do C7: certo** `[relatado pelo dono, 2026-12-12]`. O dono pediu o corte da 1.1.5 `[relatado pelo dono]`. **Fecha o «Pendente» da entrada acima.**
+- CHANGELOG: `[Não lançado]` esvaziado e `[1.1.5] — 2026-12-12` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.5, trocados pelo nome do pacote; tag anotada `v1.1.5` pelo bloco de git. O app não lê a versão: sem build.
+
+**Pendente:** escolher a próxima frente (backlog).
+
+### 2026-12-12 — Chat: a /sondar da tela de edição preparada, C4 e C5 limpos, e o roteiro da falha do botão Imagem
+
+- O bloco da 1.1.5 entrou: `de8fbff` = `origin/main`, tag `v1.1.5` `[medido pelo chat]`. **Fecha o «Pendente» da entrada acima:** o dono escolheu, nesta ordem, a `/sondar` da tela de edição, a limpeza do C4 e do C5 e a conferência da falha do botão Imagem `[relatado pelo dono, 2026-12-12]`.
+- **`/sondar`:** o material foi gravado num arquivo da pasta-pai (`261212-1621-sondar-tela-de-edicao.md`), como manda a correção de processo de 2026-12-12; o bloco do dono é só `/sondar <arquivo>`.
+- **C4 e C5:** gravados pelo chat. O `App.jsx` importa `BASE_HP` e `BASE_RESOLVE` do `logic.js` no lugar dos literais; saem o `hp`/`res` das classes e o `strikes` do Ronin no `data.js`, as quatro funções de consulta do `data.js`, `applyPropSlot`, `applyPerkFx`, `propStep` e `filterStats`. O valor do `SK_TYPE` (`flat`/`add`) fica: documenta o tipo e concorda com o `fx.t`. Prova de equivalência: 6.000 builds de semente fixa dão o mesmo hash (`computeStats`, `getStatGroups` PT e EN, `checkLegendaryLimit`) no código antigo e no novo; build verde; `medir:link` e `medir:texto` iguais.
+- **Botão Imagem:** roteiro no log de 2026-12-12; a falha se provoca trocando o `toBlob` pelo console do navegador.
+
+**Pendente:** o dono cola o bloco, roda a `/sondar` no Code e confere o roteiro do C4/C5 e do botão Imagem.
+
+### 2026-12-12 — Chat: o relatório da /sondar da tela de edição, e a falha do botão Imagem conferida
+
+- O bloco entrou: `4bb8c61` = `origin/main` `[medido pelo chat]`. **Roteiro 1–7 certo** `[relatado pelo dono, 2026-12-12]`, com capturas na pasta-pai: o ✗ e o erro no console com o `toBlob` trocado (passos 4 e 5), e a imagem gerada sem o ícone bloqueado (passo 7, com `class_samurai.svg`). **A falha do botão Imagem está conferida na tela** — sai do backlog. **Fecha o «Pendente» da entrada acima.**
+- Relatório `261212-1631` lido inteiro: sete candidatos (E1–E7) no backlog. Nada achado nos dados (`GEAR`, `REQUIRED_PERKS`, exclusivos de amuleto, técnicas por tier) nem em 3.000 `randomBuild`; os achados estão todos na troca de classe e nas guardas.
+- Relatório, material da `/sondar` e as capturas do roteiro movidos para `notas-arquivadas\`.
+
+**Pendente:** o dono escolhe quais candidatos viram conserto e responde ao E3.
+
+### 2026-12-12 — Chat: E1, E2, E3 e E6 consertados no `changeClass`; E5 armadilha, E7 no IDEAS
+
+- O dono escolheu o lote `[relatado pelo dono, 2026-12-12]`: E1, E2, E6 e a guarda do E3 (então não era de propósito); E5 como armadilha; E7 no IDEAS. **Fecha o «Pendente» da entrada acima.**
+- **O `push` do bloco anterior não saiu:** `a9293bb` existe só no local (`git status -sb`: `ahead 1`) `[medido pelo chat]`. O bloco deste turno empurra os dois.
+- Gravado pelo chat: no `changeClass`, a classe já ativa devolve a mesma build (E3), o `perk2` sai quando é o perk obrigatório novo (E1), `linkedClass` só no amuleto (E6), e o resultado passa pelo `dropUnknownIds` (E2). Armadilha 24 no CONTEXT; o `CLAUDE.md` e as Instruções deixaram de dizer quantas armadilhas há. Na cópia do HEAD: build verde, `medir:link` e `medir:texto` iguais, prova pelo Node com 9.000 trocas de classe sem vantagem dupla, sem propriedade ou vantagem fora do item efetivo e sem `linkedClass` fora do amuleto.
+
+**Pendente:** a conferência na tela (roteiro no log de 2026-12-12) e colar as Instruções no painel do Projeto.
+
+### 2026-12-12 — Chat: versão 1.1.6
+
+- O bloco anterior entrou: `7035e28` = `origin/main`, junto com o `a9293bb` que tinha ficado só no local `[medido pelo chat]`. **Roteiro 1–4 da troca de classe: certo**, e as Instruções foram coladas no painel `[relatado pelo dono, 2026-12-12]` (o texto do painel no contexto já diz «A lista inteira está no CONTEXT.md» `[medido pelo chat]`). O dono pediu o corte da 1.1.6 `[relatado pelo dono]`. **Fecha o «Pendente» da entrada acima.**
+- CHANGELOG: `[Não lançado]` esvaziado e `[1.1.6] — 2026-12-12` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.6, trocados pelo nome do pacote; tag anotada `v1.1.6` pelo bloco de git. O app não lê a versão: sem build.
+
+**Pendente:** escolher a próxima frente (backlog).

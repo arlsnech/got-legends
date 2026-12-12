@@ -1217,3 +1217,31 @@ As sete da análise (A a G); B e C (tirar descrições) e F (só o link) foram d
 - Medido na cópia do chat `[medido pelo chat, Node v22.23.5, npm run medir:texto, 200 por classe, semente 1]`: 9.600 textos, até 3.090 caracteres e até 2 partes; **0 partes acima de 2.000**; `splitForMessage` 7 de 7 casos. Com um nome de build de 3.000 caracteres (`--nome`), até 6.018 caracteres e 4 partes, 0 acima do teto. O `npm run medir:link` dá a mesma tabela de antes.
 - A permissão do `npm run medir:texto` no `.claude/settings.json` não entrou: a verificação de segurança barrou o chat de mudar as permissões do executor. Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentá-la à mão.
 - O esbuild que o instrumento usa vem com o Vite (dependência transitiva): se um dia sair, o script sai com código 2 e diz por quê.
+
+---
+
+## DEC-047 — Consertos das `/sondar` do motor de cálculo e da tela de edição
+
+**Data:** 2026-12-12 · **Status:** aceita
+
+### Contexto
+Duas passadas de defeitos por área (pedido do dono, 2026-11-16): a do motor de cálculo (relatório `261211-1808`, candidatos C1–C7) e a da tela de edição (relatório `261212-1631`, candidatos E1–E7), as duas em `notas-arquivadas\` na pasta-pai. Dois candidatos dependiam de regra do jogo, que o dono mandou pesquisar na comunidade `[relatado pelo dono, 2026-12-12]`.
+
+### Decisão
+- **Motor (1.1.5):** os cartões de recarga das Armas Fantasma aparecem com AF equipada mesmo sem `abilityCDR` (C1); `selectTech` limpa a variante do Sopro que deixou de existir (C2); o limite de Magistrais tem uma conta só, no `checkLegendaryLimit`, lendo o amuleto pelo item efetivo (C6).
+- **Dano Supremo (C3):** a Fúria 300% devolve o bônus como o modo normal — a LaggyGaming diz que o Dano Supremo aumenta a Fúria de Hachiman, e a Fúria 300% é a mesma Fúria com dois golpes `[pesquisa do chat, 2026-12-12]`. Com o Ofuscado, o cartão mostra o ×2 e o bônus **lado a lado, sem compor**: nenhuma fonte achada diz se somam ou multiplicam (IDEAS, com gatilho).
+- **Mãos Habilidosas (C7):** disparam com Golpe Crítico e Assassinato, não com abate — descrição do jogo, `data.js` e LaggyGaming concordam; um jogador no ResetEra relata que crítico em inimigo caído também conta `[pesquisa do chat, 2026-12-12]`. O `computeGWCooldown` devolve `critCDR` separado do `killCDR`, com linha própria nos dois cartões de AF.
+- **Limpeza (C4, C5):** a base de HP e de Determinação mora só no `logic.js` (`BASE_HP`, `BASE_RESOLVE`); saem o código e os dados que nada usava. O valor do `SK_TYPE` fica, porque documenta o tipo.
+- **Troca de classe (1.1.6):** clicar na classe ativa não faz nada (E3 — o dono confirmou que zerar a build não era de propósito); o `perk2` sai quando é o perk obrigatório novo (E1); `linkedClass` só no amuleto (E6); o resultado do `changeClass` passa pelo `dropUnknownIds` (E2).
+- **Guardas (E5):** as funções de seleção do `logic.js` confiam em quem as chama; as guardas moram na tela e nas portas de entrada. Registrado como armadilha 24 do CONTEXT, sem mudar código.
+- **Fica como está:** E4 (perk obrigatório na entrada de builds — mantém o escopo da DEC-042) e E7 (o `TechRow` dentro do `TechniquesPanel`, no IDEAS com gatilho), por decisão do dono `[relatado pelo dono, 2026-12-12]`.
+
+### Alternativas consideradas
+- **C3, compor o ×2 com o bônus num número só:** descartada enquanto a regra não tiver fonte; um número composto errado parece autoridade.
+- **E5, guardar nas funções de seleção:** descartada por ora; a tela é o único chamador e já guarda, e a armadilha avisa quem abrir outro caminho.
+- **E4, conferir o perk obrigatório na entrada:** reabriria o escopo da DEC-042 por um caso que a tela não produz.
+
+### Consequências
+- Medido na cópia do chat, a cada leva: `npm run build` verde; `npm run medir:link` com a mesma tabela (800/800 iguais); `npm run medir:texto` sem parte acima de 2.000; provas pelo Node escritas no log de 2026-12-12 — inclusive a equivalência da limpeza (6.000 builds de semente fixa, mesmo sha1 antes e depois) e 9.000 trocas de classe sem vantagem dupla, sem propriedade ou vantagem fora do item efetivo e sem `linkedClass` fora do amuleto.
+- Conferido na tela pelo dono a cada leva `[relatado pelo dono, 2026-12-12]`, inclusive a falha do botão Imagem, provocada pelo console.
+- Versões 1.1.5 e 1.1.6.
