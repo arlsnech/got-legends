@@ -7,6 +7,14 @@
 
 ## [Não lançado]
 
+_Nada ainda._
+
+---
+
+## [1.1.5] — 2026-12-12
+
+> Consertos do motor de cálculo achados pela `/sondar` de 2026-12-11, todos conferidos na tela pelo dono: os cartões de recarga das Armas Fantasma, a variante do Sopro do Ronin, o Dano Supremo na Fúria 300% e no Ofuscado, as Mãos Habilidosas separadas do abate (regras do C3 e do C7 pesquisadas na comunidade) e a contagem de Magistrais num lugar só. Tag Git `v1.1.5` no commit desta versão, na `main`.
+
 ### Corrigido
 - **Os cartões de recarga das Armas Fantasma aparecem no painel mesmo sem redução da recarga da habilidade.** Antes, sem ela, o grupo de recargas sumia e levava os cartões junto, enquanto o texto exportado os mostrava (C1 da `/sondar` do motor de cálculo).
 - **Trocar ou desmarcar a técnica do tier III do Ronin limpa a variante do Sopro que deixou de existir.** Antes, o cartão do Supremo ficava sem variante destacada, e a escolha antiga voltava sozinha ao re-selecionar a técnica (C2).

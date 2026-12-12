@@ -12,7 +12,7 @@
 
 ## Versão Atual
 
-**[1.1.4]** — 2026-12-11 — o texto exportado sai em partes quando passa de uma mensagem do Discord, conferido na tela pelo dono (DEC-046), e a linha de base `npm run medir:texto`; tag Git `v1.1.4` na `main`. Antes: **[1.1.3]** (2026-12-11), consertos da exportação (`wo0060`, DEC-045), `npm run medir:link` (DEC-043) e a saída do `npm run deploy` e de `src/v1`–`v4`; **[1.1.2]** (2026-12-03), toda porta de entrada limpa o que não existe ou não vale no lugar (`wo0053`, DEC-042); **[1.1.1]** (2026-12-01), consertos da entrada de builds e da tela (`wo0047`, `wo0050`, DEC-041); **[1.1.0]** (2026-11-26), entrada e saída de builds (DEC-038, DEC-040).
+**[1.1.5]** — 2026-12-12 — consertos do motor de cálculo da `/sondar` de 2026-12-11 (C1, C2, C3, C6, C7), conferidos na tela pelo dono; tag Git `v1.1.5` na `main`. Antes: **[1.1.4]** (2026-12-11), o texto exportado em partes (DEC-046) e o `npm run medir:texto`; **[1.1.3]** (2026-12-11), consertos da exportação (`wo0060`, DEC-045), `npm run medir:link` (DEC-043) e a saída do `npm run deploy` e de `src/v1`–`v4`; **[1.1.2]** (2026-12-03), toda porta de entrada limpa o que não existe ou não vale no lugar (`wo0053`, DEC-042); **[1.1.1]** (2026-12-01), consertos da entrada de builds e da tela (`wo0047`, `wo0050`, DEC-041); **[1.1.0]** (2026-11-26), entrada e saída de builds (DEC-038, DEC-040).
 
 ---
 
@@ -51,7 +51,7 @@
 
 ## 🔧 Em Progresso
 
-- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: o motor de cálculo. A `/sondar` rodou `[relatório 261211-1808]` e deu sete candidatos; C1, C2 e C6 consertados e conferidos na tela pelo dono em 2026-12-12; C3 e C7 aplicados pelo chat no mesmo dia, a conferir na tela. Restam C4 e C5 no backlog.
+- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: o motor de cálculo. A `/sondar` rodou `[relatório 261211-1808]` e deu sete candidatos; C1, C2, C3, C6 e C7 consertados, conferidos na tela pelo dono e lançados na 1.1.5 (2026-12-12). Restam C4 e C5 no backlog, sem efeito visível.
 - **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
@@ -76,8 +76,7 @@ _Nada._
 - [ ] **Permissão do `npm run medir:texto` no `.claude/settings.json`:** a verificação de segurança barrou o chat de acrescentá-la (2026-12-11). Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentar `"Bash(npm run medir:texto:*)"` ao `allow` à mão.
 - [ ] **A falha do botão Imagem nunca foi conferida na tela.** Os candidatos C1–C10 da `/sondar` de 2026-12-10 viraram a `wo0060` (DEC-045).
 - [ ] **Candidatos da `/sondar` do motor de cálculo** (relatório `261211-1808`, em `notas-arquivadas\`). São hipóteses: nenhum foi conferido na tela.
-  - **C1, C2 e C6:** consertados em 2026-12-12 (CHANGELOG, `[Não lançado]`) e conferidos na tela pelo dono.
-  - **C3 e C7:** aplicadas as propostas em 2026-12-12 (CHANGELOG, `[Não lançado]`), depois da pesquisa na comunidade; falta a conferência na tela. O que ficou sem resposta (se o ×2 do Ofuscado e o Dano Supremo somam ou multiplicam) está no IDEAS.
+  - **C1, C2, C3, C6 e C7:** consertados, conferidos na tela pelo dono e lançados na 1.1.5. O que ficou sem resposta no C3 (se o ×2 do Ofuscado e o Dano Supremo somam ou multiplicam) está no IDEAS.
   - **C4** — a base de HP (100) e de Determinação (3) declarada em três lugares, mais literais `?? 100`/`?? 3` no `App.jsx`. Concordam hoje.
   - **C5** — código morto na cadeia: `applyPropSlot` e `applyPerkFx` (as vivas são as `…WithItem`), `propStep`, quatro funções do `data.js`, `filterStats` (identidade), o valor de `SK_TYPE` nunca lido, o `strikes` do Ronin.
 
@@ -124,3 +123,10 @@ _Nada._
 - Gravado pelo chat: no `computeUltimate`, a Fúria 300% devolve o Dano Supremo; no `UltimateCard`, o bônus aparece na Fúria 300% e ao lado do ×2 do Ofuscado; no `computeGWCooldown`, as Mãos Habilidosas saem do `killCDR` para um `critCDR` próprio, com linha própria nos dois cartões de Arma Fantasma. Na cópia do HEAD: build verde, `medir:link` com a mesma tabela, `medir:texto` sem parte acima de 2.000, prova pelo Node 6/6.
 
 **Pendente:** a conferência na tela do C3 e do C7 (roteiro no log de 2026-12-12). Depois, cortar a 1.1.5 com os consertos do motor, se o dono quiser.
+
+### 2026-12-12 — Chat: versão 1.1.5
+
+- O bloco anterior entrou: `5007a4e` = `origin/main` `[medido pelo chat]`. **Roteiro 1–6 do C3 e do C7: certo** `[relatado pelo dono, 2026-12-12]`. O dono pediu o corte da 1.1.5 `[relatado pelo dono]`. **Fecha o «Pendente» da entrada acima.**
+- CHANGELOG: `[Não lançado]` esvaziado e `[1.1.5] — 2026-12-12` aberto sem reorganizar as subseções; `package.json` e lock em 1.1.5, trocados pelo nome do pacote; tag anotada `v1.1.5` pelo bloco de git. O app não lê a versão: sem build.
+
+**Pendente:** escolher a próxima frente (backlog).
