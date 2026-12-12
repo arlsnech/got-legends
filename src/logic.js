@@ -543,6 +543,8 @@ function computeAbilityCooldown(build, cls, totalCDR) {
  * Calcula cooldown de uma arma fantasma.
  * @param {Object} gwSlot  { itemId, p1, p2, perk1, perk2 }
  * @param {Object} cdrs    { ownCDR, ownCDRonKill, globalCDR, globalKill, deftHands }
+ *   deftHands: Mãos Habilidosas, que disparam com Golpe Crítico e Assassinato,
+ *   não com abate — por isso saem em `critCDR`, separadas do `killCDR`.
  * @returns {Object} info de cooldown ou null
  */
 function computeGWCooldown(gwSlot, cdrs) {
@@ -555,7 +557,9 @@ function computeGWCooldown(gwSlot, cdrs) {
   // % de redução total (própria + global do amuleto)
   const totalPctCDR = Math.min(ownCDR + globalCDR, 0.99);
   // Redução em s ao abater (própria + global)
-  const killCDR = roundCd(ownCDRonKill + globalKill + deftHands);
+  const killCDR = roundCd(ownCDRonKill + globalKill);
+  // Redução em s por Golpe Crítico ou Assassinato (Mãos Habilidosas)
+  const critCDR = roundCd(deftHands);
 
   const baseCd  = item.cd;
   const finalCd = roundCd(baseCd * (1 - totalPctCDR));
@@ -570,6 +574,7 @@ function computeGWCooldown(gwSlot, cdrs) {
     totalPctCDR:round2(totalPctCDR),
     finalCd,
     killCDR:    killCDR > 0 ? killCDR : null,  // null se não há CDR por abate
+    critCDR:    critCDR > 0 ? critCDR : null,  // null sem Mãos Habilidosas
   };
 }
 
@@ -601,6 +606,9 @@ function computeUltimate(build, cls, acc) {
           dmgPct:   300,
           notePT:   'Cada golpe causa 300% de dano.',
           noteEN:   'Each strike deals 300% damage.',
+          // A Fúria 300% é a mesma Fúria com dois golpes: o Dano Supremo vale
+          // nela como no modo normal (C3 da /sondar do motor, 2026-12-12).
+          ultDmgBonus: round2(acc.ultimateDamage),
         };
       }
       const strikes = base.strikes + (acc.ultStrikeBonus || 0);

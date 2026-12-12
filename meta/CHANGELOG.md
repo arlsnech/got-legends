@@ -10,6 +10,8 @@
 ### Corrigido
 - **Os cartões de recarga das Armas Fantasma aparecem no painel mesmo sem redução da recarga da habilidade.** Antes, sem ela, o grupo de recargas sumia e levava os cartões junto, enquanto o texto exportado os mostrava (C1 da `/sondar` do motor de cálculo).
 - **Trocar ou desmarcar a técnica do tier III do Ronin limpa a variante do Sopro que deixou de existir.** Antes, o cartão do Supremo ficava sem variante destacada, e a escolha antiga voltava sozinha ao re-selecionar a técnica (C2).
+- **A Fúria de Hachiman 300% mostra o bônus de Dano Supremo**, no cartão do Supremo, no texto e na imagem exportados; com o Ofuscado do Assassino, o cartão mostra o ×2 e o bônus lado a lado, como o texto já mostrava (C3).
+- **As Mãos Habilidosas não aparecem mais como recarga «ao abater»:** os cartões de Arma Fantasma mostram o −3s numa linha própria, «por crítico ou assassinato», que é quando a técnica dispara (C7).
 - **O limite de Magistrais é contado num lugar só e lê o amuleto pelo item efetivo** (`checkLegendaryLimit`, usado também pela trava de troca de técnica). Sem efeito visível hoje (C6).
 
 ---

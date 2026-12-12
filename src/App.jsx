@@ -711,6 +711,11 @@ function GearSlotCard({ slotName, slotState, classId, build, setBuild, stats, la
                   {' '}(−{gwCd.killCDR}s {lang === 'en' ? 'on kill' : 'ao abater'})
                 </span>
               )}
+              {gwCd.critCDR && (
+                <span style={{ fontSize: 11, color: T.muted }}>
+                  {' '}(−{gwCd.critCDR}s {lang === 'en' ? 'on crit or assassination' : 'por crítico ou assassinato'})
+                </span>
+              )}
             </div>
           )}
 
@@ -1127,6 +1132,7 @@ function UltimateCard({ stats, build, setBuild, lang }) {
       {ult.classId === 'samurai' && ult.mode === 'rage300' && (
         <div style={{ fontSize: 12, color: T.leg }}>
           {lang === 'en' ? '2 strikes × 300% damage' : '2 golpes × 300% de dano'}
+          {ultPct && <span style={{ color: T.accent, fontSize: 11 }}>{ultPct}</span>}
         </div>
       )}
 
@@ -1184,7 +1190,9 @@ function UltimateCard({ stats, build, setBuild, lang }) {
               {' '}× {ult.dmgMult} {lang === 'en' ? 'dmg' : 'dano'}
             </span>
           )}
-          {!ult.dmgMult && ultPct && (
+          {/* ×2 do Ofuscado e o Dano Supremo lado a lado, sem compor: nenhuma
+              fonte da comunidade diz se somam ou multiplicam (C3, 2026-12-12) */}
+          {ultPct && (
             <span style={{ color: T.accent, fontSize: 11 }}>{ultPct}</span>
           )}
         </div>
@@ -1281,6 +1289,11 @@ function StatsPanel({ stats, build, setBuild, lang }) {
                   {gw.killCDR && (
                     <div style={{ fontSize: 11, color: T.muted, marginTop: 2 }}>
                       {lang === 'en' ? 'On kill:' : 'Ao abater:'} −{gw.killCDR}s
+                    </div>
+                  )}
+                  {gw.critCDR && (
+                    <div style={{ fontSize: 11, color: T.muted, marginTop: 2 }}>
+                      {lang === 'en' ? 'On crit or assassination:' : 'Por crítico ou assassinato:'} −{gw.critCDR}s
                     </div>
                   )}
                 </div>

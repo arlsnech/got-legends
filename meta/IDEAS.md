@@ -49,6 +49,9 @@ Ordenar por nome (alfabético), por data de criação ou de edição; agrupar po
 
 ## 🤖 Ideias Ativas — Assistente
 
+### 2026-12-12 — Compor o ×2 do Ofuscado com o Dano Supremo
+Hoje o cartão do Supremo do Assassino mostra «×2» e «+20%» lado a lado, sem juntar os dois num número: a pesquisa na comunidade (C3 da `/sondar` do motor) não achou se os dois somam (+120%) ou multiplicam (×2,4). **Gatilho:** uma fonte que diga a regra — teste de dano medido por jogador, nota de patch ou guia. Aí o cartão e o texto podem mostrar o dano composto.
+
 ### 2026-06-24 — Verificação de completude da build antes de exportar
 Antes de gerar texto/imagem, verificar se a build está "completa" (habilidade selecionada, pelo menos 1 item por slot, props configuradas) e avisar o usuário sobre slots vazios no texto gerado.
 

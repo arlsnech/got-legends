@@ -51,7 +51,7 @@
 
 ## 🔧 Em Progresso
 
-- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: o motor de cálculo. A `/sondar` rodou `[relatório 261211-1808]` e deu sete candidatos; C1, C2 e C6 consertados pelo chat em 2026-12-12, a conferir na tela pelo dono. C3 e C7 pesquisados na comunidade, com proposta (backlog).
+- **Produto:** entrada e saída de builds (DEC-038) **concluída e conferida na tela pelo dono** — Fatia 0 (`wo0036`), Fatia 1 (`wo0038`, `wo0041`, `wo0042`), Fatia 2 (`wo0044`, o link `#b=`) e a regra do nome repetido ao salvar (`wo0043`, DEC-040). Frente atual `[relatado pelo dono, 2026-12-11]`: o motor de cálculo. A `/sondar` rodou `[relatório 261211-1808]` e deu sete candidatos; C1, C2 e C6 consertados e conferidos na tela pelo dono em 2026-12-12; C3 e C7 aplicados pelo chat no mesmo dia, a conferir na tela. Restam C4 e C5 no backlog.
 - **Kit:** template-update v1.172.0 **fechado** (DEC-044, `wo0059`, `12ce38b`), com o **método C** adotado; os seis carimbos dizem v1.172.0. As Instruções fundidas estão no painel do Projeto `[medido pelo chat em 2026-12-04 11:40: o texto do painel no contexto traz a linha «Commit» do método C]`.
 - **Alarme do método C (DEC-044):** erros que chegaram a um commit — 0 por WO, 0 por bloco; WOs seguidas paradas por conteúdo — 0. Um erro no commit, ou duas paradas seguidas, suspende o método.
 
@@ -76,11 +76,10 @@ _Nada._
 - [ ] **Permissão do `npm run medir:texto` no `.claude/settings.json`:** a verificação de segurança barrou o chat de acrescentá-la (2026-12-11). Sem ela, o Code pede aprovação ao rodar o script; o dono pode acrescentar `"Bash(npm run medir:texto:*)"` ao `allow` à mão.
 - [ ] **A falha do botão Imagem nunca foi conferida na tela.** Os candidatos C1–C10 da `/sondar` de 2026-12-10 viraram a `wo0060` (DEC-045).
 - [ ] **Candidatos da `/sondar` do motor de cálculo** (relatório `261211-1808`, em `notas-arquivadas\`). São hipóteses: nenhum foi conferido na tela.
-  - **C1, C2 e C6:** consertados em 2026-12-12 (CHANGELOG, `[Não lançado]`); falta a conferência na tela.
-  - **C3** — o bônus de Dano Supremo some do cartão do Supremo na Fúria do Samurai (o ramo `rage300` do `computeUltimate` não o devolve); com o Ofuscado do Assassino, a tela mostra só «×2» e o texto mostra «×2» e «+20%». **Pesquisa na comunidade (2026-12-12):** o Dano Supremo aumenta o dano da Fúria de Hachiman (LaggyGaming), e a Fúria 300% é a mesma Fúria com dois golpes; nenhuma fonte achada diz como o +100% do Ofuscado se combina com o Dano Supremo (soma ou multiplica). **Proposta** `[proposto pelo assistente]`: o ramo `rage300` devolve o bônus como os outros, e o cartão do Supremo mostra «×2» e «+20%» lado a lado, como o texto já faz, sem compor os dois num número.
+  - **C1, C2 e C6:** consertados em 2026-12-12 (CHANGELOG, `[Não lançado]`) e conferidos na tela pelo dono.
+  - **C3 e C7:** aplicadas as propostas em 2026-12-12 (CHANGELOG, `[Não lançado]`), depois da pesquisa na comunidade; falta a conferência na tela. O que ficou sem resposta (se o ×2 do Ofuscado e o Dano Supremo somam ou multiplicam) está no IDEAS.
   - **C4** — a base de HP (100) e de Determinação (3) declarada em três lugares, mais literais `?? 100`/`?? 3` no `App.jsx`. Concordam hoje.
   - **C5** — código morto na cadeia: `applyPropSlot` e `applyPerkFx` (as vivas são as `…WithItem`), `propStep`, quatro funções do `data.js`, `filterStats` (identidade), o valor de `SK_TYPE` nunca lido, o `strikes` do Ronin.
-  - **C7** — o «Ao abater» do cartão da Arma Fantasma soma o −3s das Mãos Habilidosas. **Pesquisa na comunidade (2026-12-12):** a técnica dispara com Golpes Críticos e Assassinatos, não com abate (a descrição do jogo, a do próprio `data.js` e a LaggyGaming dizem o mesmo; um jogador no ResetEra relata que crítico em inimigo caído também conta). O cartão soma duas coisas que disparam por eventos diferentes. **Proposta** `[proposto pelo assistente]`: o cartão mostra uma linha «Ao abater: −Ns» só com o CDR por abate e outra «Crítico ou assassinato: −3s» para as Mãos Habilidosas, nos dois idiomas, e o texto exportado segue a tela.
 
 
 ---
@@ -118,3 +117,10 @@ _Nada._
 - Gravado pelo chat: `getStatGroups` (C1), `selectTech` (C2), `checkLegendaryLimit` e `canChangeTech` (C6), a armadilha 8 do CONTEXT, CHANGELOG. Na cópia do HEAD: build verde, `medir:link` com a mesma tabela, `medir:texto` sem parte acima de 2.000, prova pelo Node 8/8.
 
 **Pendente:** a conferência na tela de C1, C2 e C6 (roteiro no log de 2026-12-12) e a decisão das propostas do C3 e do C7.
+
+### 2026-12-12 — Chat: as propostas do C3 e do C7 aplicadas
+
+- O bloco anterior entrou: `213afd7` = `origin/main` `[medido pelo chat]`. **Roteiro 1–6 de C1, C2 e C6: certo** `[relatado pelo dono, 2026-12-12]`. O dono aprovou as duas propostas `[relatado pelo dono]`. **Fecha o «Pendente» da entrada acima.**
+- Gravado pelo chat: no `computeUltimate`, a Fúria 300% devolve o Dano Supremo; no `UltimateCard`, o bônus aparece na Fúria 300% e ao lado do ×2 do Ofuscado; no `computeGWCooldown`, as Mãos Habilidosas saem do `killCDR` para um `critCDR` próprio, com linha própria nos dois cartões de Arma Fantasma. Na cópia do HEAD: build verde, `medir:link` com a mesma tabela, `medir:texto` sem parte acima de 2.000, prova pelo Node 6/6.
+
+**Pendente:** a conferência na tela do C3 e do C7 (roteiro no log de 2026-12-12). Depois, cortar a 1.1.5 com os consertos do motor, se o dono quiser.
